@@ -2,7 +2,7 @@ import { DOSSIER } from "./dossier";
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { geoMercator, geoPath, geoInterpolate } from "d3-geo";
-import { clamp, eo, eio, bk, Cam, Slam, Lines, Stamp, Chip, Sky, Embers, Rays, Stars, Waves, Flames, Heart, Vignette, Glow, Rich, fontFor, useTheme, LAT, DEV } from "./fx";
+import { clamp, eo, eio, bk, Cam, Slam, Lines, Stamp, Chip, Sky, Embers, Rays, Stars, Waves, Flames, Heart, Vignette, Glow, Rich, fontFor, useTheme, LAT, DEV, hash } from "./fx";
 import { Soldier, Horse, Boat, Ship, Jet, Fort, Temple, King, Medal, SPRITES } from "./sprites";
 import india from "./india.geo.json";
 import world from "./world.geo.json";
@@ -422,5 +422,116 @@ export const VILLAGE_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
   },
 };
 Object.assign(SCENES, VILLAGE_SCENES, DOSSIER);
+
+/* ---------- epic coastal scenes (Abbakka etc.) ---------- */
+const hz = (n: number) => hash("e" + n);
+const Dhow: React.FC<{ x: number; y: number; s: number; c?: string; sail?: string }> = ({ x, y, s, c = "#3a1a0a", sail = "#f3e3c0" }) =>
+  <g transform={`translate(${x},${y}) scale(${s})`}>
+    <path d="M-90 0 Q-60 30 0 30 Q70 30 100 -8 L-90 -8Z" fill={c} />
+    <line x1={-10} y1={-8} x2={-14} y2={-170} stroke={c} strokeWidth={6} />
+    <path d="M-70 -150 Q20 -190 80 -40 L-14 -30Z" fill={sail} stroke="#0003" strokeWidth={3} />
+  </g>;
+const Carrack: React.FC<{ x: number; y: number; s: number; t: number; dark?: boolean }> = ({ x, y, s, t, dark }) => {
+  const hull = dark ? "#120808" : "#3a2010", sail = dark ? "#cfc3a8" : "#efe3c8", roll = Math.sin(t * 1.6 + x) * 2.5;
+  const crossSail = (cx: number, cy: number, w: number, h: number) => <g>
+    <path d={`M${cx - w / 2} ${cy} Q${cx} ${cy + 18} ${cx + w / 2} ${cy} L${cx + w / 2 + 6} ${cy + h} Q${cx} ${cy + h + 30} ${cx - w / 2 - 6} ${cy + h}Z`} fill={sail} stroke="#0004" strokeWidth={3} />
+    <path d={`M${cx - 10} ${cy + h * 0.2} h20 v${h * 0.22} h${w * 0.18} v20 h${-w * 0.18} v${h * 0.3} h-20 v${-h * 0.3} h${-w * 0.18} v-20 h${w * 0.18}Z`} fill="#b0161a" />
+  </g>;
+  return <g transform={`translate(${x},${y}) scale(${s}) rotate(${roll})`}>
+    <path d="M-170 -20 L-190 -70 L-120 -50 L130 -50 L200 -90 L180 -20 Q0 40 -170 -20Z" fill={hull} />
+    <rect x={-150} y={-90} width={70} height={40} fill={hull} /><rect x={110} y={-110} width={70} height={60} fill={hull} />
+    {[-90, 10, 110].map((mx, i) => <line key={i} x1={mx} y1={-50} x2={mx} y2={-330 + i * 40} stroke={hull} strokeWidth={8} />)}
+    {crossSail(-90, -270, 130, 110)}{crossSail(10, -310, 160, 140)}{crossSail(110, -250, 110, 95)}
+    <path d={`M10 -330 l40 ${8 + Math.sin(t * 8) * 6} l-40 12Z`} fill="#b0161a" />
+  </g>;
+};
+export const EPIC_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
+  /* sunrise spice harbour with dhows, palms, spice sacks, birds */
+  port: ({ p }) => {
+    const { lt, t, len } = p;
+    return <>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg,#2a1a4a 0%,#c8504a 38%,#ffb35a 56%,#ffd98a 62%)" }} />
+      <Glow x={540} y={1060} r={260} c1="#fff3c4" c2="#ffb35a" op={1} />
+      <Rays t={t} cx={540} cy={1060} n={18} op={0.12} />
+      <Cam lt={lt} len={len} kind={p.cam ?? "panR"} oy={1150} amt={1.2}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <rect x={0} y={1120} width={1080} height={800} fill="#1c3a5a" />
+          {Array.from({ length: 26 }, (_, i) => { const y = 1130 + i * 26, w = 200 - i * 4 + Math.sin(t * 2 + i) * 30; return <rect key={i} x={540 - w / 2 + Math.sin(t * 1.3 + i * 2) * 20} y={y} width={w} height={6} rx={3} fill="#ffd98a" opacity={0.75 - i * 0.025} />; })}
+          {Array.from({ length: 14 }, (_, i) => <path key={"w" + i} d={`M${(i * 97 + t * 30) % 1180 - 50} ${1180 + (i % 5) * 120} q30 -12 60 0 t60 0`} stroke="#ffffff40" strokeWidth={4} fill="none" />)}
+          {[[160, 1240, 0.9], [760, 1210, 0.7], [430, 1330, 1.15]].map(([x, y, sc], i) => <Dhow key={i} x={x + Math.sin(t * 0.5 + i) * 30 + lt * (i % 2 ? -18 : 22)} y={y + Math.sin(t * 2 + i) * 6} s={sc} c="#2a120a" sail={i === 2 ? "#ffe8c0" : "#f0d8b0"} />)}
+          {/* palms */}
+          {[[60, 1150, 1], [1000, 1170, 0.9]].map(([x, y, sc], k) => <g key={k} transform={`translate(${x},${y}) scale(${sc})`}><path d="M0 0 Q20 -200 -10 -420" stroke="#1a0a05" strokeWidth={22} fill="none" />
+            {Array.from({ length: 7 }, (_, j) => { const a = -170 + j * 50 + Math.sin(t * 1.5 + j) * 4; return <path key={j} d={`M-10 -420 q${Math.cos(a * Math.PI / 180) * 120} ${Math.sin(a * Math.PI / 180) * 60 - 40} ${Math.cos(a * Math.PI / 180) * 230} ${Math.sin(a * Math.PI / 180) * 150 + 40}`} stroke="#1a0a05" strokeWidth={14} fill="none" strokeLinecap="round" />; })}</g>)}
+          {/* spice sacks foreground */}
+          {[["#c0281e", 120], ["#e0a41a", 330], ["#2a1a10", 560], ["#8a3a10", 780], ["#e0a41a", 960]].map(([c, x], i) => <g key={"s" + i} transform={`translate(${x},${1700 + (i % 2) * 30})`}><path d="M-110 0 Q-120 -150 -60 -170 L60 -170 Q120 -150 110 0Z" fill="#c9a06a" stroke="#5a3a1a" strokeWidth={4} /><ellipse cx={0} cy={-170} rx={70} ry={26} fill={c as string} />{Array.from({ length: 9 }, (_, j) => <circle key={j} cx={-50 + j * 12} cy={-178 + Math.sin(j) * 8} r={6} fill={c as string} />)}</g>)}
+          {/* birds */}
+          {Array.from({ length: 7 }, (_, i) => { const bx = (i * 160 + t * 70) % 1200 - 60, by = 620 + (i % 3) * 70 + Math.sin(t * 2 + i) * 15, f = Math.sin(t * 10 + i) * 10; return <path key={"b" + i} d={`M${bx - 22} ${by - f} Q${bx - 10} ${by - 8} ${bx} ${by} Q${bx + 10} ${by - 8} ${bx + 22} ${by - f}`} stroke="#2a1020" strokeWidth={4} fill="none" />; })}
+        </svg>
+      </Cam>
+      <Head p={p} />
+    </>;
+  },
+  /* stormy sea; Portuguese carracks approaching */
+  armada: ({ p }) => {
+    const { lt, t, len, s } = p; const q = clamp(lt / len); const fl = (Math.floor(t * 3) % 7 === 0 && (t * 3) % 1 < 0.25) ? 1 : 0;
+    return <>
+      <AbsoluteFill style={{ background: s.calm ? "linear-gradient(180deg,#1a2a4a,#5a7a9a 55%)" : "linear-gradient(180deg,#05070f,#1a2438 45%,#2a3448 60%)" }} />
+      {!s.calm && <AbsoluteFill style={{ background: "#dfe8ff", opacity: fl * 0.35 }} />}
+      {!s.calm && fl > 0 && <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}><path d={`M${700 + hz(Math.floor(t)) * 200} 0 l-40 180 l50 10 l-70 220`} stroke="#fff" strokeWidth={6} fill="none" /></svg>}
+      <Cam lt={lt} len={len} kind={p.cam ?? "push"} oy={1100} amt={1.3}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <rect x={0} y={1050} width={1080} height={900} fill="#0e1a2a" />
+          {(s.n ? Array.from({ length: s.n }, (_, i) => i) : [0, 1, 2, 3, 4]).map((i) => { const d = (i % 3) * 0.25; const sc = (0.6 + (i % 3) * 0.18 + q * 0.4) * (1 - d * 0.5); return <Carrack key={i} x={120 + i * 210 + Math.sin(i * 3) * 50} y={1120 + (i % 3) * 70 + q * 60} s={sc} t={t} dark />; })}
+          {Array.from({ length: 4 }, (_, k) => <path key={k} d={`M0 ${1180 + k * 110} ${Array.from({ length: 13 }, (_, j) => `Q${j * 90 + 45} ${1180 + k * 110 - 40 - Math.sin(t * 2 + j + k) * 25} ${(j + 1) * 90} ${1180 + k * 110}`).join(" ")} L1080 1920 L0 1920Z`} fill={["#14263a", "#10202f", "#0b1824", "#07111a"][k]} opacity={0.95} />)}
+          {!s.calm && Array.from({ length: 70 }, (_, i) => { const rx = (hz(i) * 1300 + t * 600) % 1300 - 100, ry = (hz(i + 50) * 1900 + t * 1400) % 1920; return <line key={"r" + i} x1={rx} y1={ry} x2={rx - 18} y2={ry + 50} stroke="#9ab" strokeWidth={2} opacity={0.4} />; })}
+        </svg>
+      </Cam>
+      <Head p={p} />
+    </>;
+  },
+  /* queen on horseback atop fort wall at sunset */
+  queen: ({ p }) => {
+    const T = useTheme(); const { lt, t, len, s } = p; const rise = eo(clamp(lt / 0.9));
+    return <>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg,#2a0a1a 0%,#a8281e 40%,#ff8a3a 62%,#ffc36a 70%)" }} />
+      <Glow x={540} y={1000} r={330} c1="#fff0c0" c2="#ff8a3a" op={1} />
+      <Rays t={t} cx={540} cy={1000} n={20} op={0.14} />
+      <Embers t={t} n={30} />
+      <Cam lt={lt} len={len} kind={p.cam ?? "pull"} oy={1150} amt={1.2}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <path d={`M0 1220 ${Array.from({ length: 12 }, (_, i) => `L${i * 90} 1220 L${i * 90} 1170 L${i * 90 + 50} 1170 L${i * 90 + 50} 1220`).join(" ")} L1080 1220 L1080 1920 L0 1920Z`} fill="#120406" />
+          <g transform={`translate(0 ${(1 - rise) * 200})`}>
+            <g transform="translate(520 1172) scale(1.45)" fill="#0b0203">
+              {/* horse body, neck, head */}
+              <path d="M-120 -150 Q-125 -195 -80 -205 L60 -210 Q95 -212 110 -240 L135 -300 Q140 -318 160 -322 L178 -330 L186 -318 Q205 -300 212 -282 L206 -270 Q190 -276 178 -270 L160 -232 Q150 -200 140 -170 Q130 -140 100 -138 L-90 -132 Q-118 -134 -120 -150Z" />
+              <path d="M170 -326 L176 -350 L186 -330Z" />
+              {/* mane */}
+              <path d={`M162 -320 Q130 ${-300 + Math.sin(t * 5) * 6} 112 -248 Q130 -280 150 -300Z`} />
+              {/* legs */}
+              <path d="M-95 -140 L-108 -60 L-102 0 L-86 0 L-90 -60 L-72 -138Z" />
+              <path d="M-60 -138 L-52 -60 L-66 0 L-50 0 L-36 -62 L-38 -136Z" />
+              <path d="M70 -140 L84 -64 L74 0 L90 0 L100 -66 L94 -142Z" />
+              <path d="M104 -150 L130 -80 L132 0 L148 0 L146 -84 L124 -160Z" />
+              {/* tail */}
+              <path d={`M-118 -190 Q-170 ${-170 + Math.sin(t * 4) * 12} -175 ${-90 + Math.sin(t * 3) * 10} Q-150 -140 -116 -168Z`} />
+              {/* rider */}
+              <path d="M-10 -205 Q-20 -260 0 -300 L30 -300 Q40 -260 32 -205Z" />
+              <path d="M-4 -230 L30 -228 L60 -170 L44 -164 L20 -205Z" />
+              <circle cx={14} cy={-322} r={20} />
+              <path d="M2 -336 Q14 -356 30 -338 L26 -330 Q14 -340 6 -328Z" />
+              <path d={`M-2 -300 Q-60 ${-292 + Math.sin(t * 6) * 10} -110 ${-262 + Math.sin(t * 5) * 14} Q-60 -270 -6 -280Z`} opacity={0.92} />
+              {/* raised sword arm */}
+              <path d="M26 -296 L70 -350 L80 -342 L36 -286Z" />
+              <path d="M74 -348 L130 -440 L136 -436 L82 -342Z" fill="#0b0203" />
+              <line x1={66} y1={-352} x2={88} y2={-336} stroke="#0b0203" strokeWidth={6} />
+            </g>
+          </g>
+        </svg>
+      </Cam>
+      <Head p={p} />
+    </>;
+  },
+};
+Object.assign(SCENES, EPIC_SCENES);
 
 export const SCENE_TYPES = Object.keys(SCENES);
