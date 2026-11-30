@@ -105,3 +105,10 @@
 - Queued: posts id 1e2e7517-cfe4-475b-bcc0-807c7bbe17c3, 30 Nov 15:00 IST, keyword null.
 - Engine: new `src/Flat.tsx` scenes (intro/five/merge/speed/memory/dial/clean/files), `picker`, `save`, `spec.endStyle="save"`; three.js test kept (`src/Neon3D.tsx`, `Test3D`), render.sh uses --gl=swangle.
 - Open: claude-video reel (29 Nov) caption still says "Comment SKILL… link DM mein" but no ReplyKaro rule was set.
+
+## 2026-11-30 handoff
+- Abbakka Part 1 posted 30 Nov; Part 2 (`yoddha-ep2-abbakka-part2`, 51.5 s) queued IG/YT/X 1 Dec 08:00 UTC.
+- Bharat Decoded Ep 2 (owner-supplied, AI) queued 3 Dec 09:00 UTC: YT long + IG/X reel (cover `bharat-decoded-ep02-cover-alt.jpg`; owner's map cover rejected for wrong labels).
+- Owner long videos >100 MB: 2-pass x264 to ~90 MB before committing (GitHub limit).
+- New scenes: `port`, `armada` (calm/n), `queen`, `escape`, `nightraid`, `firefleet`, `coastguard` (hull), `stamp` (original art only). cover.py: cleanAt must be < 4 s.
+- Plan: 2 Dec Rajendra Prasad (twist) · 3 Dec BD Ep2 · 4 Dec Navy Day / Op Trident · 5–6 Dec Bhangarh 1–2. Scripts need approval.
