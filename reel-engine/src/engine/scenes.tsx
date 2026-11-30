@@ -534,4 +534,161 @@ export const EPIC_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
 };
 Object.assign(SCENES, EPIC_SCENES);
 
+/* ---------- night-battle scenes (Abbakka Part 2) ---------- */
+const Flame: React.FC<{ x: number; y: number; s: number; t: number; k: number }> = ({ x, y, s, t, k }) => {
+  const f = 1 + Math.sin(t * 22 + k) * 0.12 + Math.sin(t * 13 + k * 2) * 0.08;
+  return <g transform={`translate(${x},${y}) scale(${s * f},${s})`}>
+    <circle r={60} fill="#ff8a2a" opacity={0.18} />
+    <path d="M0 -46 Q18 -18 14 0 Q10 14 0 16 Q-10 14 -14 0 Q-18 -18 0 -46Z" fill="#ff6a1a" />
+    <path d="M0 -28 Q9 -10 7 2 Q4 10 0 10 Q-4 10 -7 2 Q-9 -10 0 -28Z" fill="#ffd36a" />
+  </g>;
+};
+const Moon: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 80 }) => <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+  <defs><radialGradient id="mg"><stop offset="0" stopColor="#fff6dc" stopOpacity="0.6" /><stop offset="1" stopColor="#fff6dc" stopOpacity="0" /></radialGradient></defs>
+  <circle cx={x} cy={y} r={r * 3} fill="url(#mg)" /><circle cx={x} cy={y} r={r} fill="#f5ecd2" /><circle cx={x - r * 0.3} cy={y - r * 0.2} r={r * 0.18} fill="#e2d6b4" /><circle cx={x + r * 0.35} cy={y + r * 0.3} r={r * 0.12} fill="#e2d6b4" /></svg>;
+export const NIGHT_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
+  /* moonlit mosque silhouette, queen walking with a lantern */
+  escape: ({ p }) => {
+    const { lt, t, len } = p; const q = lt / len; const qx = 120 + q * 520;
+    return <>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg,#05061a,#141a3a 55%,#1e1630)" }} /><Stars t={t} />
+      <Moon x={820} y={640} r={70} />
+      <Cam lt={lt} len={len} kind={p.cam ?? "panR"} oy={1200} amt={1.2}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <g fill="#05040c">
+            <rect x={360} y={980} width={520} height={360} />
+            <path d="M470 980 Q620 760 770 980Z" /><rect x={612} y={740} width={16} height={40} /><circle cx={620} cy={735} r={10} />
+            <path d="M380 980 Q430 900 480 980Z" /><path d="M760 980 Q810 900 860 980Z" />
+            <rect x={880} y={700} width={56} height={640} /><path d="M872 700 L944 700 L908 600Z" /><rect x={874} y={860} width={68} height={14} />
+            {[420, 540, 700, 820].map((x, i) => <path key={i} d={`M${x} 1340 L${x} 1220 Q${x + 30} 1180 ${x + 60} 1220 L${x + 60} 1340Z`} fill="#2a1a08" opacity={0.0} />)}
+            <rect x={0} y={1340} width={1080} height={600} />
+          </g>
+          {[[470, 1130], [600, 1130], [730, 1130]].map(([x, y], i) => <path key={i} d={`M${x} ${y + 120} L${x} ${y + 20} Q${x + 30} ${y - 20} ${x + 60} ${y + 20} L${x + 60} ${y + 120}Z`} fill="#ffb04a" opacity={0.55 + 0.2 * Math.sin(t * 3 + i)} />)}
+          <g transform={`translate(${qx} ${1340 + Math.abs(Math.sin(lt * 5)) * -6})`} fill="#05040c">
+            <circle cx={0} cy={-170} r={18} /><path d="M-16 -150 L16 -150 L34 0 L-34 0Z" /><path d={`M-14 -150 Q-60 ${-120 + Math.sin(t * 5) * 8} -80 ${-60 + Math.sin(t * 4) * 8} Q-40 -100 -10 -110Z`} />
+            <line x1={14} y1={-120} x2={44} y2={-80} stroke="#05040c" strokeWidth={6} /><line x1={44} y1={-80} x2={44} y2={-56} stroke="#05040c" strokeWidth={3} />
+            <rect x={34} y={-56} width={20} height={28} rx={4} fill="#ffcf6a" /><circle cx={44} cy={-42} r={60} fill="#ffb04a" opacity={0.25} />
+          </g>
+        </svg>
+      </Cam>
+      <Head p={p} />
+    </>;
+  },
+  /* torch-lit night counter-attack on the occupied fort */
+  nightraid: ({ p }) => {
+    const { lt, t, len, s } = p; const q = clamp(lt / len);
+    return <>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg,#05040e,#1a0c18 50%,#3a140e)" }} /><Stars t={t} />
+      <Moon x={240} y={620} r={60} />
+      <Cam lt={lt} len={len} kind={p.cam ?? "push"} oy={1150} amt={1.25}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <g fill="#07040a">
+            <path d={`M520 1150 L520 820 ${Array.from({ length: 9 }, (_, i) => `L${520 + i * 60} 820 L${520 + i * 60} 790 L${550 + i * 60} 790 L${550 + i * 60} 820`).join(" ")} L1080 820 L1080 1150Z`} />
+            <rect x={700} y={680} width={120} height={140} /><path d="M690 680 L830 680 L760 610Z" />
+            <line x1={760} y1={610} x2={760} y2={520} stroke="#07040a" strokeWidth={6} />
+          </g>
+          <path d={`M760 524 l70 ${10 + Math.sin(t * 7) * 6} l-70 18Z`} fill="#e8e0d0" /><path d={`M786 530 h14 v24 h-14Z`} fill="#b0161a" />
+          <rect x={0} y={1150} width={1080} height={800} fill="#0a0508" />
+          {Array.from({ length: s.n ?? 26 }, (_, i) => { const row = i % 4, x = -200 + ((i * 53) % 420) + q * 700 + row * 40, y = 1250 + row * 120; const bob = Math.abs(Math.sin(t * 9 + i)) * -10;
+            return <g key={i} transform={`translate(${x} ${y + bob}) scale(${0.8 + row * 0.25})`}>
+              <g fill="#030203"><circle cx={0} cy={-100} r={13} /><path d="M-12 -86 L12 -86 L22 -20 L10 0 L4 0 L0 -24 L-4 0 L-10 0 L-22 -20Z" /><line x1={10} y1={-80} x2={34} y2={-120} stroke="#030203" strokeWidth={6} /><line x1={-8} y1={-70} x2={-40} y2={-40} stroke="#030203" strokeWidth={5} /><line x1={-40} y1={-40} x2={-60} y2={-90} stroke="#030203" strokeWidth={3} /></g>
+              <Flame x={36} y={-130} s={0.7} t={t} k={i} />
+            </g>; })}
+        </svg>
+      </Cam>
+      <Embers t={t} n={60} />
+      <Head p={p} />
+    </>;
+  },
+  /* fishing boats close in; flaming arrows arc onto carracks; sails catch fire */
+  firefleet: ({ p }) => {
+    const { lt, t, len } = p; const q = clamp(lt / len);
+    const ships = [[220, 1140, 1.05], [580, 1090, 0.8], [900, 1150, 1.1]];
+    const arrows = Array.from({ length: 22 }, (_, i) => i);
+    return <>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg,#05040e,#12102a 45%,${q > 0.4 ? "#4a1a10" : "#1a1430"} 62%)` }} /><Stars t={t} />
+      <Moon x={880} y={640} r={50} />
+      <Cam lt={lt} len={len} kind={p.cam ?? "push"} oy={1050} amt={1.3}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <rect x={0} y={1060} width={1080} height={900} fill="#070814" />
+          {ships.map(([x, y, sc], i) => <Carrack key={i} x={x} y={y} s={sc} t={t} dark />)}
+          {/* sails on fire */}
+          {ships.map(([x, y, sc], i) => { const fire = clamp((q - 0.35 - i * 0.12) * 3); if (fire <= 0) return null;
+            return <g key={"f" + i}>{Array.from({ length: 9 }, (_, k) => <Flame key={k} x={x + (-90 + (k % 3) * 100) * sc} y={y + (-230 - Math.floor(k / 3) * 70) * sc} s={sc * (0.9 + fire * 1.6)} t={t} k={k + i * 9} />)}
+              <circle cx={x} cy={y - 220 * sc} r={260 * sc * fire} fill="#ff7a2a" opacity={0.18 * fire} /></g>; })}
+          {/* reflections */}
+          {Array.from({ length: 22 }, (_, i) => { const y = 1100 + i * 30; return <rect key={i} x={120 + Math.sin(t * 1.4 + i) * 40} y={y} width={840 - i * 10} height={5} fill={q > 0.4 ? "#ff8a3a" : "#7a86c8"} opacity={(q > 0.4 ? 0.35 : 0.15) - i * 0.01} />; })}
+          {/* small boats */}
+          {Array.from({ length: 6 }, (_, i) => { const x = 60 + i * 170 + Math.sin(i) * 30, y = 1500 - q * 280 + (i % 2) * 70; return <g key={"b" + i} transform={`translate(${x} ${y + Math.sin(t * 3 + i) * 6})`}>
+            <path d="M-70 0 Q0 30 70 0 L60 -10 L-60 -10Z" fill="#030308" /><circle cx={-20} cy={-34} r={9} fill="#030308" /><path d="M-30 -24 L-10 -24 L-6 -10 L-34 -10Z" fill="#030308" /><circle cx={20} cy={-34} r={9} fill="#030308" /><path d="M10 -24 L30 -24 L34 -10 L6 -10Z" fill="#030308" />
+            <Flame x={42} y={-52} s={0.45} t={t} k={i * 3} /></g>; })}
+          {/* arrows */}
+          {arrows.map((i) => { const st = 0.12 + (i % 11) * 0.06 + Math.floor(i / 11) * 0.03, dur = 0.22; const a = clamp((q - st) / dur); if (a <= 0 || a >= 1) return null;
+            const sx = 60 + (i * 97) % 960, sy = 1460 - q * 250, tx = ships[i % 3][0] + ((i * 37) % 160) - 80, ty = ships[i % 3][1] - 240 * ships[i % 3][2];
+            const x = sx + (tx - sx) * a, y = sy + (ty - sy) * a - Math.sin(a * Math.PI) * 360; const x0 = sx + (tx - sx) * (a - 0.06), y0 = sy + (ty - sy) * (a - 0.06) - Math.sin((a - 0.06) * Math.PI) * 360;
+            return <g key={"a" + i}><line x1={x0} y1={y0} x2={x} y2={y} stroke="#ffb04a" strokeWidth={5} strokeLinecap="round" /><circle cx={x} cy={y} r={9} fill="#ffe08a" /><circle cx={x} cy={y} r={28} fill="#ff8a2a" opacity={0.35} /></g>; })}
+          {/* smoke */}
+          {q > 0.5 && Array.from({ length: 14 }, (_, i) => { const sm = (q - 0.5) * 2; return <circle key={"s" + i} cx={ships[i % 3][0] + Math.sin(t + i) * 80} cy={ships[i % 3][1] - 400 - i * 30 * sm} r={60 + i * 8} fill="#1a1418" opacity={0.25 * sm} />; })}
+        </svg>
+      </Cam>
+      <Embers t={t} n={90} />
+      <Head p={p} />
+    </>;
+  },
+  /* modern Coast Guard patrol vessel at sea */
+  coastguard: ({ p }) => {
+    const { lt, t, len, s } = p;
+    return <>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg,#5aa0e0,#a8d4f4 55%,#e8f4ff 62%)" }} />
+      <Glow x={860} y={820} r={120} c1="#fffbe8" c2="#ffffff" op={0.9} />
+      <Cam lt={lt} len={len} kind={p.cam ?? "panL"} oy={1150} amt={1.2}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <rect x={0} y={1180} width={1080} height={800} fill="#1e5a8a" />
+          {Array.from({ length: 18 }, (_, i) => <path key={i} d={`M${(i * 131 + t * 40) % 1180 - 60} ${1210 + (i % 6) * 110} q40 -14 80 0`} stroke="#ffffff60" strokeWidth={5} fill="none" />)}
+          <g transform={`translate(${520 + Math.sin(t * 0.6) * 20} ${1200 + Math.sin(t * 1.4) * 6})`}>
+            <path d="M-420 -10 L-440 -110 L380 -110 Q470 -100 500 -60 L460 -10Z" fill="#f4f4f2" stroke="#1a2a3a" strokeWidth={4} />
+            <path d="M-430 -60 L470 -60 L462 -40 L-426 -40Z" fill="#e8521a" /><path d="M-428 -40 L462 -40 L460 -10 L-420 -10Z" fill="#1a3a6a" />
+            <rect x={-260} y={-210} width={360} height={100} fill="#f4f4f2" stroke="#1a2a3a" strokeWidth={4} /><rect x={-200} y={-300} width={220} height={90} fill="#f4f4f2" stroke="#1a2a3a" strokeWidth={4} />
+            {Array.from({ length: 6 }, (_, i) => <rect key={i} x={-190 + i * 34} y={-280} width={24} height={26} fill="#1a3a5a" />)}
+            <line x1={-90} y1={-300} x2={-90} y2={-430} stroke="#1a2a3a" strokeWidth={8} /><line x1={-150} y1={-390} x2={-30} y2={-390} stroke="#1a2a3a" strokeWidth={5} />
+            <g transform="translate(-90 -430)"><rect x={0} y={0} width={66} height={14} fill="#ff9933" /><rect x={0} y={14} width={66} height={14} fill="#ffffff" /><rect x={0} y={28} width={66} height={14} fill="#138808" /><circle cx={33} cy={21} r={5} fill="#000080" /></g>
+            <text x={150} y={-74} fontFamily={LAT} fontWeight={900} fontSize={44} fill="#1a2a3a">77</text>
+            <text x={-20} y={-148} fontFamily={LAT} fontWeight={800} fontSize={30} fill="#1a2a3a">{s.hull ?? "COAST GUARD"}</text>
+            <path d={`M-440 -10 Q-560 ${10 + Math.sin(t * 3) * 6} -760 0`} stroke="#ffffff" strokeWidth={18} fill="none" opacity={0.7} />
+          </g>
+          {Array.from({ length: 5 }, (_, i) => { const bx = (i * 230 + t * 60) % 1200 - 60, by = 640 + (i % 3) * 60, f = Math.sin(t * 8 + i) * 10; return <path key={"g" + i} d={`M${bx - 20} ${by - f} Q${bx - 8} ${by - 8} ${bx} ${by} Q${bx + 8} ${by - 8} ${bx + 20} ${by - f}`} stroke="#2a3a4a" strokeWidth={4} fill="none" />; })}
+        </svg>
+      </Cam>
+      {s.label && <Chip lt={lt} text={s.label} top={s.labelTop ?? 1180} delay={0.3} />}
+      <Head p={p} />
+    </>;
+  },
+  /* original illustrated commemorative stamp drops in and gets a postmark */
+  stamp: ({ p }) => {
+    const T = useTheme(); const { lt, t, s } = p; const q = bk(clamp(lt / 0.5)); const pm = clamp((lt - 0.9) / 0.15);
+    const W = 640, H = 780;
+    return <><AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%,#3a2a18,#0e0806 80%)" }} />
+      <div style={{ position: "absolute", left: 540 - W / 2, top: 840 - H / 2, width: W, height: H, transform: `scale(${0.4 + 0.6 * q}) rotate(${(1 - q) * 30 - 4}deg)`, filter: "drop-shadow(0 30px 40px #000c)" }}>
+        <svg width={W} height={H}>
+          <defs><mask id="perf"><rect width={W} height={H} fill="#fff" />{Array.from({ length: 16 }, (_, i) => <><circle key={"a" + i} cx={i * (W / 15)} cy={0} r={14} fill="#000" /><circle key={"b" + i} cx={i * (W / 15)} cy={H} r={14} fill="#000" /></>)}{Array.from({ length: 19 }, (_, i) => <><circle key={"c" + i} cx={0} cy={i * (H / 18)} r={14} fill="#000" /><circle key={"d" + i} cx={W} cy={i * (H / 18)} r={14} fill="#000" /></>)}</mask>
+            <linearGradient id="stg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a8281e" /><stop offset="0.6" stopColor="#ff8a3a" /><stop offset="1" stopColor="#ffc36a" /></linearGradient></defs>
+          <g mask="url(#perf)"><rect width={W} height={H} fill="#fbf3e0" /><rect x={40} y={40} width={W - 80} height={H - 200} fill="url(#stg)" />
+            <circle cx={W / 2} cy={420} r={120} fill="#fff0c0" opacity={0.85} />
+            <g transform={`translate(${W / 2 - 10} 560) scale(0.8)`} fill="#2a0a0a">
+              <path d="M-120 -150 Q-125 -195 -80 -205 L60 -210 Q95 -212 110 -240 L135 -300 Q140 -318 160 -322 L178 -330 L186 -318 Q205 -300 212 -282 L206 -270 Q190 -276 178 -270 L160 -232 Q150 -200 140 -170 Q130 -140 100 -138 L-90 -132 Q-118 -134 -120 -150Z" />
+              <path d="M-95 -140 L-108 -60 L-102 0 L-86 0 L-90 -60 L-72 -138Z" /><path d="M-60 -138 L-52 -60 L-66 0 L-50 0 L-36 -62 L-38 -136Z" /><path d="M70 -140 L84 -64 L74 0 L90 0 L100 -66 L94 -142Z" /><path d="M104 -150 L130 -80 L132 0 L148 0 L146 -84 L124 -160Z" />
+              <path d="M-118 -190 Q-170 -170 -175 -90 Q-150 -140 -116 -168Z" /><path d="M-10 -205 Q-20 -260 0 -300 L30 -300 Q40 -260 32 -205Z" /><circle cx={14} cy={-322} r={20} />
+              <path d="M26 -296 L70 -350 L80 -342 L36 -286Z" /><path d="M74 -348 L130 -440 L136 -436 L82 -342Z" />
+            </g>
+            <text x={60} y={110} fontFamily={DEV} fontWeight={800} fontSize={44} fill="#fff">भारत</text><text x={60} y={150} fontFamily={LAT} fontWeight={800} fontSize={30} fill="#fff">INDIA</text>
+            <text x={W / 2} y={H - 110} textAnchor="middle" fontFamily={DEV} fontWeight={800} fontSize={58} fill="#2a1a10">{s.name ?? "रानी अब्बक्का"}</text>
+            <text x={W / 2} y={H - 60} textAnchor="middle" fontFamily={LAT} fontWeight={700} fontSize={30} fill="#7a5420">{s.sub ?? "ILLUSTRATIVE · 2023"}</text></g>
+        </svg>
+        {pm > 0 && <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.75 * pm }}><circle cx={W - 120} cy={150} r={90} fill="none" stroke="#1a1a3a" strokeWidth={6} />{[0, 1, 2, 3].map((k) => <path key={k} d={`M${W - 380} ${120 + k * 22} q40 -14 80 0 t80 0 t80 0`} stroke="#1a1a3a" strokeWidth={5} fill="none" />)}<text x={W - 120} y={160} textAnchor="middle" fontFamily={LAT} fontWeight={800} fontSize={30} fill="#1a1a3a">{s.year ?? "2023"}</text></svg>}
+      </div>
+      <Head p={p} /></>;
+  },
+};
+Object.assign(SCENES, NIGHT_SCENES);
+
 export const SCENE_TYPES = Object.keys(SCENES);
