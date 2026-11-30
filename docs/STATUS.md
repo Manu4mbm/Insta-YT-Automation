@@ -98,3 +98,10 @@
 - Owner supplied video (32.5 s) + thumbnail. Uploaded `reels/aiwithdevansh/claude-video-watch.mp4` + `-cover.jpg` (verified).
 - Queued: posts id 7b9e4219-ea6e-4438-9861-60d1a57a183e, 29 Nov 13:30 IST, keyword SKILL. DM link: https://github.com/bradautomates/claude-video (checked: MIT, ~21.8k stars, Claude Code only).
 - ReplyKaro: owner deleted REEL automation (2 of 3 used). New SKILL "Next Post" automation must be created AFTER the 28 Nov Mods reel publishes (else it attaches to the Mods reel). Reminder set in session for 28 Nov 14:00 IST.
+
+## 2026-11-30 — aiwithdevansh: Gemini 4 Neon reel
+- Owner rules from now on: NO ReplyKaro / comment-to-DM / follow CTA; end with "Save kar lo". No 3D (owner found it cringe); 2D app-style mockups in code.
+- Voice: Vikram eleven_v3, 1 take (750 credits). Reel 53.3 s, uploaded `reels/aiwithdevansh/gemini-4-neon.mp4` + `-cover.jpg` (verified identical).
+- Queued: posts id 1e2e7517-cfe4-475b-bcc0-807c7bbe17c3, 30 Nov 15:00 IST, keyword null.
+- Engine: new `src/Flat.tsx` scenes (intro/five/merge/speed/memory/dial/clean/files), `picker`, `save`, `spec.endStyle="save"`; three.js test kept (`src/Neon3D.tsx`, `Test3D`), render.sh uses --gl=swangle.
+- Open: claude-video reel (29 Nov) caption still says "Comment SKILL… link DM mein" but no ReplyKaro rule was set.
