@@ -1,0 +1,128 @@
+{
+ "slug": "gemini-skills-devansh",
+ "voice": "gemini-skills-devansh.wav",
+ "voiceEnd": 27.51,
+ "endCard": 3,
+ "handle": "@aiwithdevansh",
+ "keyword": "SKILL",
+ "captions": [
+  [
+   0.0,
+   "Google Gemini mein naya feature aaya hai,"
+  ],
+  [
+   2.76,
+   "jiska naam hai Skills."
+  ],
+  [
+   3.5,
+   "Ab har baar lamba prompt likhne ki zaroorat nahi."
+  ],
+  [
+   6.4,
+   "Prompt box mein slash lagaiye,"
+  ],
+  [
+   8.52,
+   "saved skill ka naam likhiye,"
+  ],
+  [
+   10.22,
+   "aur kaam ho jaayega."
+  ],
+  [
+   11.58,
+   "Ek baar banaiye, baar baar use kariye."
+  ],
+  [
+   13.28,
+   "Pehle Gems the, ab Skills unki jagah le rahe hain."
+  ],
+  [
+   16.94,
+   "Gemini chat mein sabke liye available hai."
+  ],
+  [
+   19.74,
+   "Mera tip: apna writing style ek skill mein save kar lijiye,"
+  ],
+  [
+   24.14,
+   "phir har message mein wahi tone milega."
+  ],
+  [
+   25.04,
+   "Comment SKILL,"
+  ],
+  [
+   26.14,
+   "follow,"
+  ],
+  [
+   26.54,
+   "guide DM mein."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 2.8,
+   "kind": "stack",
+   "head": "Gemini ka naya *Skills*"
+  },
+  {
+   "a": 2.8,
+   "b": 5.0,
+   "kind": "checks",
+   "head": "*Skills* aa gaye"
+  },
+  {
+   "a": 5.0,
+   "b": 8.0,
+   "kind": "type",
+   "head": "Prompt box mein *slash*"
+  },
+  {
+   "a": 8.0,
+   "b": 10.2,
+   "kind": "type",
+   "head": "*slash* lagao, kaam ho"
+  },
+  {
+   "a": 10.2,
+   "b": 13.24,
+   "kind": "stack",
+   "head": "*Ek baar* banao, *baar baar* use"
+  },
+  {
+   "a": 13.24,
+   "b": 16.94,
+   "kind": "compare",
+   "head": "Gems vs *Skills*"
+  },
+  {
+   "a": 16.94,
+   "b": 20.44,
+   "kind": "chat",
+   "head": "Chat mein *seedha*"
+  },
+  {
+   "a": 20.44,
+   "b": 24.14,
+   "kind": "progress",
+   "head": "Ab *sabke liye*"
+  },
+  {
+   "a": 24.14,
+   "b": 26.14,
+   "kind": "cta",
+   "head": "Comment *SKILL*"
+  },
+  {
+   "a": 26.14,
+   "b": 27.51,
+   "kind": "follow",
+   "head": ""
+  }
+ ]
+}

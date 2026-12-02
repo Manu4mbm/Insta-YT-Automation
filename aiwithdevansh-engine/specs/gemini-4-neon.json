@@ -1,0 +1,164 @@
+{
+ "slug": "gemini-4-neon",
+ "voice": "gemini-4-neon.wav",
+ "voiceEnd": 50.26,
+ "endCard": 3,
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "captions": [
+  [
+   0.0,
+   "Google ka naya model aa gaya: Gemini 4 Neon."
+  ],
+  [
+   2.96,
+   "Ye baaki models se alag kyun hai?"
+  ],
+  [
+   4.92,
+   "Paanch points mein samjhiye."
+  ],
+  [
+   6.22,
+   "Ek: dimaag Carbon jaisa, speed Flash jaisi."
+  ],
+  [
+   9.8,
+   "Google ke mutabik unke top model ki takkar ka,"
+  ],
+  [
+   12.8,
+   "par tez aur sasta."
+  ],
+  [
+   14.46,
+   "Do: lamba material yaad rakhta hai."
+  ],
+  [
+   16.96,
+   "Lambe documents ke test mein 95% sahi,"
+  ],
+  [
+   20.18,
+   "GPT-6.2 Sol 80% pe tha. (Google ka test)"
+  ],
+  [
+   23.74,
+   "Teen: aap chuniye kitna sochna hai:"
+  ],
+  [
+   26.18,
+   "Low, Medium, High ya Extra High."
+  ],
+  [
+   29.24,
+   "Chaar: Google ke test mein sabse kam galat jaankari."
+  ],
+  [
+   33.42,
+   "Paanch: Excel, PDF aur photos zyada sahi padhta hai,"
+  ],
+  [
+   37.64,
+   "Gmail aur Docs se details nikaal leta hai."
+  ],
+  [
+   40.72,
+   "Kahan milega?"
+  ],
+  [
+   41.68,
+   "Gemini app mein model picker kholiye,"
+  ],
+  [
+   43.92,
+   "Deeper analysis chuniye."
+  ],
+  [
+   45.42,
+   "Abhi sirf AI Pro aur Ultra users ke liye."
+  ],
+  [
+   48.32,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 2.96,
+   "kind": "flat",
+   "scene": "intro",
+   "head": "Gemini 4 *Neon*"
+  },
+  {
+   "a": 2.96,
+   "b": 6.22,
+   "kind": "flat",
+   "scene": "five",
+   "head": "*5 points* mein"
+  },
+  {
+   "a": 6.22,
+   "b": 9.8,
+   "kind": "flat",
+   "scene": "merge",
+   "head": "1: *Carbon* dimaag, *Flash* speed"
+  },
+  {
+   "a": 9.8,
+   "b": 14.46,
+   "kind": "flat",
+   "scene": "speed",
+   "head": "Top model ki *takkar*"
+  },
+  {
+   "a": 14.46,
+   "b": 18.0,
+   "kind": "flat",
+   "scene": "memory",
+   "head": "2: *Lambi* yaad"
+  },
+  {
+   "a": 18.0,
+   "b": 23.74,
+   "kind": "flat",
+   "scene": "memory",
+   "head": "*95%* vs 80%"
+  },
+  {
+   "a": 23.74,
+   "b": 29.24,
+   "kind": "flat",
+   "scene": "dial",
+   "head": "3: *Sochne* ka level"
+  },
+  {
+   "a": 29.24,
+   "b": 33.42,
+   "kind": "flat",
+   "scene": "clean",
+   "head": "4: Sabse *kam* galti"
+  },
+  {
+   "a": 33.42,
+   "b": 40.72,
+   "kind": "flat",
+   "scene": "files",
+   "head": "5: Excel, PDF, *photos*"
+  },
+  {
+   "a": 40.72,
+   "b": 48.32,
+   "kind": "picker",
+   "head": "Kahan *milega*?"
+  },
+  {
+   "a": 48.32,
+   "b": 50.26,
+   "kind": "save",
+   "head": ""
+  }
+ ],
+ "endStyle": "save"
+}

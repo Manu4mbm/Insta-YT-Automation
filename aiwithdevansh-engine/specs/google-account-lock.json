@@ -1,0 +1,152 @@
+{
+ "slug": "google-account-lock",
+ "voice": "google-account-lock.wav",
+ "voiceEnd": 48.38,
+ "endCard": 3,
+ "endStyle": "save",
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "captions": [
+  [
+   0.0,
+   "Ek developer ka poora Google account achanak band ho gaya:"
+  ],
+  [
+   3.44,
+   "Gmail, Photos aur Antigravity."
+  ],
+  [
+   6.2,
+   "Post viral hua,"
+  ],
+  [
+   7.44,
+   "aur Sundar Pichai ne khud jawab diya."
+  ],
+  [
+   9.54,
+   "Google ne maana, galti unki thi."
+  ],
+  [
+   11.84,
+   "Automated security ka false alarm."
+  ],
+  [
+   14.04,
+   "Antigravity ya Gemini use karne se nahi hua."
+  ],
+  [
+   16.94,
+   "Ab kya badla?"
+  ],
+  [
+   17.88,
+   "Ek: account lock ho jaaye,"
+  ],
+  [
+   19.8,
+   "to SMS verification se seconds mein wapas."
+  ],
+  [
+   22.74,
+   "Do: Gemini ya Antigravity ke rule tode,"
+  ],
+  [
+   25.94,
+   "to sirf wahi service band hogi,"
+  ],
+  [
+   27.64,
+   "wo bhi pehle warning ke saath."
+  ],
+  [
+   29.44,
+   "Gmail safe."
+  ],
+  [
+   30.8,
+   "Teen: 1 December ko Antigravity mein"
+  ],
+  [
+   33.74,
+   "sabka Gemini quota reset hua."
+  ],
+  [
+   35.84,
+   "Gemini 3.8 Flash aur 4 Argon hataaye gaye,"
+  ],
+  [
+   39.94,
+   "focus ab Neon pe."
+  ],
+  [
+   41.44,
+   "Tip: apne Google account mein"
+  ],
+  [
+   42.4,
+   "phone number aur recovery email aaj hi check kar lijiye."
+  ],
+  [
+   46.44,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 6.2,
+   "kind": "flat",
+   "scene": "locked",
+   "head": "Account *band*!"
+  },
+  {
+   "a": 6.2,
+   "b": 9.54,
+   "kind": "flat",
+   "scene": "viral",
+   "head": "Post *viral*"
+  },
+  {
+   "a": 9.54,
+   "b": 16.94,
+   "kind": "flat",
+   "scene": "mistake",
+   "head": "Google ne *maana*"
+  },
+  {
+   "a": 16.94,
+   "b": 22.74,
+   "kind": "flat",
+   "scene": "sms",
+   "head": "1: *SMS* se wapas"
+  },
+  {
+   "a": 22.74,
+   "b": 30.8,
+   "kind": "flat",
+   "scene": "scope",
+   "head": "2: Sirf *wahi* service"
+  },
+  {
+   "a": 30.8,
+   "b": 41.44,
+   "kind": "flat",
+   "scene": "models",
+   "head": "3: *Quota* reset"
+  },
+  {
+   "a": 41.44,
+   "b": 46.44,
+   "kind": "flat",
+   "scene": "secure",
+   "head": "*Tip*: account check"
+  },
+  {
+   "a": 46.44,
+   "b": 48.38,
+   "kind": "save",
+   "head": ""
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+# @aiwithdevansh — "Code Sketchbook" style (v1, 3 Dec 2026)
+
+Owner asked to study 3 reference reels (all made with Claude Code + MCPs, music only, ~35–40 s, 4:5) and blend them into one unique house style for showcase reels.
+
+## References (contact sheets in docs/reference/)
+| File | What it does | What we take |
+|---|---|---|
+| ref-wire-notebook.png | Blue wire 3D objects (red accents) on a lined maths notebook, warm window-light shadows, outlined stamp title + yellow sticky URL + handwritten line; ~2 s per tool; ends on an index page | Wire objects, paper, stamp title, sticky label, 2 s rhythm, index-page ending |
+| ref-night-sketchbook.png | Open sketchbooks on a dark desk at night, coloured tape tabs, UI mock pops out above each page | Night desk mood, page-flip between tools, UI card popping out of the page |
+| ref-code-particles.png | Dark scene, lines of code fly and form glowing shapes (whale, sphere, cathedral), bookended by a code editor | Code characters that fly in and assemble the object; editor bookends |
+
+## The blend: Code Sketchbook
+1. **Open:** a Claude Code terminal; the prompt types itself. Code lines lift off the screen as glowing characters.
+2. **Each beat (~2.5 s):** the characters rain onto a lined notebook page on a dark wooden desk and assemble into a **blue wire 3D object** (red accents) that casts a real shadow under warm window light. Stamp title (Bungee, lavender fill, ink outline), handwritten line (Caveat), yellow sticky with the repo/URL (JetBrains Mono).
+3. **Transition:** page turns / camera glides to the next page; washi-tape colour tab marks the topic.
+4. **Close:** index page "N tools, one sketchbook" + "Save kar lo" (no follow / comment / DM CTA — owner rule since 29 Nov).
+
+## Palette & type
+- Ink #2A2E9E, accent red #D2332F, paper #F6F0E1, desk #4A2C14, sticky #F7D84A, stamp fill #B9B6F0.
+- Fonts (public/fonts): Bungee (stamp), Caveat 700 (handwriting), JetBrains Mono 500 (code/URLs), Inter (captions).
+
+## Engine (src/Sketch.tsx)
+- `PageScene` (three.js page + desk + warm directional light with soft shadows, eased camera via `CamRig`), `usePaper(title, sub, url)` canvas texture, `Wire` tube helper with hand wobble, `WireRocket` sample, `Beams` window-light overlay.
+- Render with `--gl=swangle` (software WebGL; ~7–8 s per second of video at concurrency 2).
+- Limits: no photoreal/GPU effects (bloom, ray-traced light); keep objects simple wire forms.
+- Owner found plain neon 3D "cringe" (30 Nov). This style is different (paper + wire + light) and was requested on 3 Dec; show a test before a full render.
+- Only our own wording, objects and layouts — copy the formula, never a reference's video, script or artwork.

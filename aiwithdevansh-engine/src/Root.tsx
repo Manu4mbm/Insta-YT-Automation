@@ -1,0 +1,23 @@
+import { Test3D } from "./Test3D";
+import { SketchTest } from "./Sketch";
+import React from "react";
+import { Composition, continueRender, delayRender, staticFile } from "remotion";
+import { Reel, Spec } from "./Reel";
+import demo from "../specs/gemini-skills-devansh.json";
+const fh = typeof window !== "undefined" ? delayRender("fonts") : 0;
+if (typeof window !== "undefined") {
+  const ffs = [...["600", "800"].map((w) => new FontFace("Inter", `url(${staticFile(`fonts/inter-latin-${w}-normal.woff2`)})`, { weight: w })),
+    new FontFace("Caveat", `url(${staticFile("fonts/caveat-latin-700-normal.woff2")})`, { weight: "700" }),
+    new FontFace("JetBrains Mono", `url(${staticFile("fonts/jetbrains-mono-latin-500-normal.woff2")})`, { weight: "500" }),
+    new FontFace("Bungee", `url(${staticFile("fonts/bungee-latin-400-normal.woff2")})`, { weight: "400" })];
+  Promise.all(ffs.map((ff) => ff.load().then((x) => (document as any).fonts.add(x)))).then(() => continueRender(fh));
+}
+export const Root: React.FC = () => (
+  <>
+    <Composition id="Reel" component={Reel as any} fps={30} width={1080} height={1920} durationInFrames={900}
+      defaultProps={{ spec: demo as unknown as Spec }}
+      calculateMetadata={({ props }: any) => ({ durationInFrames: Math.ceil(((props.spec.voiceEnd ?? 27.6) + (props.spec.endCard ?? 3)) * 30) })} />
+    <Composition id="SketchTest" component={SketchTest} width={1080} height={1920} fps={30} durationInFrames={120} />
+    <Composition id="Test3D" component={Test3D} width={1080} height={1920} fps={30} durationInFrames={150} />
+  </>
+);

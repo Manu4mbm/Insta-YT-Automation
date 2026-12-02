@@ -1,0 +1,184 @@
+{
+ "slug": "claude-code-mods",
+ "voice": "claude-code-mods.wav",
+ "voiceEnd": 49.35,
+ "endCard": 5,
+ "handle": "@aiwithdevansh",
+ "keyword": "MOD",
+ "captions": [
+  [
+   0.0,
+   "Claude Code ab aapki marzi se chalega."
+  ],
+  [
+   2.0,
+   "Naya feature aaya hai: Mods."
+  ],
+  [
+   3.62,
+   "Mod ek chhota add-on hai,"
+  ],
+  [
+   5.3,
+   "jo Claude Code ka kaam aur look badal deta hai."
+  ],
+  [
+   7.5,
+   "Code likhne ki zaroorat nahi."
+  ],
+  [
+   9.6,
+   "Bas Claude ko boliye, make a mod jo…"
+  ],
+  [
+   12.0,
+   "aur woh khud bana deta hai."
+  ],
+  [
+   13.74,
+   "Pehla mod: undo button."
+  ],
+  [
+   15.64,
+   "Delete se pehle backup bana lo."
+  ],
+  [
+   18.76,
+   "Galti se folder delete hua, to ek click mein wapas."
+  ],
+  [
+   21.8,
+   "Doosra: memory meter."
+  ],
+  [
+   23.56,
+   "Chat ki memory kitni bhar gayi, ye dikhata hai,"
+  ],
+  [
+   26.76,
+   "taaki Claude cheezein na bhoole."
+  ],
+  [
+   28.56,
+   "Teesra: secret lock."
+  ],
+  [
+   30.34,
+   "Claude password wali .env file padhne jaaye,"
+  ],
+  [
+   33.9,
+   "to mod use rok de."
+  ],
+  [
+   35.56,
+   "Dhyan rahe: mod ko poora access milta hai."
+  ],
+  [
+   39.14,
+   "Sirf bharosemand mods install kijiye,"
+  ],
+  [
+   41.56,
+   "aur Claude Code update rakhiye."
+  ],
+  [
+   43.0,
+   "Teeno mods ke copy-paste prompts chahiye?"
+  ],
+  [
+   45.52,
+   "Comment kijiye MOD,"
+  ],
+  [
+   46.92,
+   "follow kijiye, guide DM mein."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 3.6,
+   "kind": "addon",
+   "head": "Claude Code mein *Mods*",
+   "lines": [
+    "Panel",
+    "Command",
+    "Lock"
+   ]
+  },
+  {
+   "a": 3.6,
+   "b": 7.5,
+   "kind": "stack",
+   "head": "Ek chhota *add-on*"
+  },
+  {
+   "a": 7.5,
+   "b": 13.74,
+   "kind": "term",
+   "head": "Bas *bolo*, Claude banaye",
+   "text": "make a mod jo har reply ke baad memory dikhaye",
+   "reply": "Mod ready · installed"
+  },
+  {
+   "a": 13.74,
+   "b": 17.0,
+   "kind": "term",
+   "head": "Mod 1: *Undo*",
+   "title": "Claude Code · new mod",
+   "text": "delete se pehle backup bana lo",
+   "reply": "Undo point added"
+  },
+  {
+   "a": 17.0,
+   "b": 21.8,
+   "kind": "backup",
+   "head": "Ek click mein *wapas*"
+  },
+  {
+   "a": 21.8,
+   "b": 28.56,
+   "kind": "meter",
+   "head": "Mod 2: *Memory meter*"
+  },
+  {
+   "a": 28.56,
+   "b": 31.5,
+   "kind": "term",
+   "head": "Mod 3: *Secret lock*",
+   "title": "Claude Code · new mod",
+   "text": ".env files padhna block karo",
+   "reply": "Secret lock on"
+  },
+  {
+   "a": 31.5,
+   "b": 35.5,
+   "kind": "lock",
+   "head": "Secret file *safe*"
+  },
+  {
+   "a": 35.5,
+   "b": 43.0,
+   "kind": "warn",
+   "head": "*Dhyan* rahe",
+   "lines": [
+    "Mod ko poora access milta hai",
+    "Sirf bharosemand mods",
+    "Claude Code update rakho"
+   ]
+  },
+  {
+   "a": 43.0,
+   "b": 47.0,
+   "kind": "cta",
+   "head": "Comment *MOD*"
+  },
+  {
+   "a": 47.0,
+   "b": 49.35,
+   "kind": "follow",
+   "head": ""
+  }
+ ]
+}
