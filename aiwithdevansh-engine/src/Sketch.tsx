@@ -21,7 +21,7 @@ export function usePaper(title: string, sub: string, url: string, seed = 1) {
     for (let i = 0; i < 16; i++) { const m = MATHS[(i * 7 + seed) % MATHS.length]; g.save(); g.translate(180 + ((i * 397 + seed * 131) % 900), 200 + i * 108); g.rotate(-0.04 + ((i % 3) - 1) * 0.02); g.fillText(m, 0, 0); g.restore(); }
     // stamp title (outlined, lavender fill)
     g.save(); g.translate(W / 2, 1300); g.rotate(-0.06); g.textAlign = "center";
-    const fs = Math.min(170, 1650 / Math.max(6, title.length)); g.font = `400 ${fs}px Bungee`;
+    const fs = Math.min(170, 1350 / Math.max(6, title.length)); g.font = `400 ${fs}px Bungee`;
     g.lineJoin = "round"; g.lineWidth = 16; g.strokeStyle = INK; g.strokeText(title, 0, 0); g.fillStyle = "#B9B6F0"; g.fillText(title, 0, 0);
     g.lineWidth = 3; g.strokeStyle = "rgba(255,255,255,0.6)"; g.strokeText(title, -3, -3); g.restore();
     // handwritten subtitle
@@ -34,7 +34,7 @@ export function usePaper(title: string, sub: string, url: string, seed = 1) {
 }
 
 // ---------- wire helpers ----------
-const Wire: React.FC<{ pts: [number, number, number][]; r?: number; color?: string; closed?: boolean; smooth?: boolean }> = ({ pts, r = 0.032, color = INK, closed = false, smooth = false }) => {
+export const Wire: React.FC<{ pts: [number, number, number][]; r?: number; color?: string; closed?: boolean; smooth?: boolean }> = ({ pts, r = 0.032, color = INK, closed = false, smooth = false }) => {
   const geo = useMemo(() => {
     const wob = (p: number[], i: number) => p.map((x, k) => x + Math.sin(i * 12.9898 + k * 78.233 + x * 3) * 0.018);
     const v = pts.map((p, i) => new THREE.Vector3(...(wob(p, i) as [number, number, number])));
@@ -43,7 +43,7 @@ const Wire: React.FC<{ pts: [number, number, number][]; r?: number; color?: stri
   }, [JSON.stringify(pts), r, closed, smooth]);
   return <mesh geometry={geo} castShadow><meshStandardMaterial color={color} metalness={0.35} roughness={0.35} /></mesh>;
 };
-const ring = (rad: number, y: number, n = 24): [number, number, number][] => Array.from({ length: n }, (_, i) => [Math.cos((i / n) * Math.PI * 2) * rad, y, Math.sin((i / n) * Math.PI * 2) * rad]);
+export const ring = (rad: number, y: number, n = 24): [number, number, number][] => Array.from({ length: n }, (_, i) => [Math.cos((i / n) * Math.PI * 2) * rad, y, Math.sin((i / n) * Math.PI * 2) * rad]);
 
 export const WireRocket: React.FC<{ t: number }> = ({ t }) => {
   const prof: [number, number][] = [[0, 2.4], [0.35, 1.9], [0.55, 1.2], [0.6, 0.2], [0.5, -0.5]];

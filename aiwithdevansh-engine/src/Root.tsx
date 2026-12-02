@@ -1,5 +1,6 @@
 import { Test3D } from "./Test3D";
 import { SketchTest } from "./Sketch";
+import { SketchReel } from "./SketchReel";
 import React from "react";
 import { Composition, continueRender, delayRender, staticFile } from "remotion";
 import { Reel, Spec } from "./Reel";
@@ -16,6 +17,9 @@ export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel as any} fps={30} width={1080} height={1920} durationInFrames={900}
       defaultProps={{ spec: demo as unknown as Spec }}
+      calculateMetadata={({ props }: any) => ({ durationInFrames: Math.ceil(((props.spec.voiceEnd ?? 27.6) + (props.spec.endCard ?? 3)) * 30) })} />
+    <Composition id="SketchReel" component={SketchReel as any} fps={30} width={1080} height={1920} durationInFrames={900}
+      defaultProps={{ spec: { voice: "", voiceEnd: 1, endCard: 0, captions: [], beats: [] } }}
       calculateMetadata={({ props }: any) => ({ durationInFrames: Math.ceil(((props.spec.voiceEnd ?? 27.6) + (props.spec.endCard ?? 3)) * 30) })} />
     <Composition id="SketchTest" component={SketchTest} width={1080} height={1920} fps={30} durationInFrames={120} />
     <Composition id="Test3D" component={Test3D} width={1080} height={1920} fps={30} durationInFrames={150} />

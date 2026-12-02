@@ -1,0 +1,18 @@
+{ "voice": "claude-code-pipeline.wav", "voiceEnd": 37.5, "endCard": 2.5,
+  "captions": [[0.0,"Ye poori reel Claude Code ne banayi hai"],[2.2,"Na editor, na camera"],[4.08,"Dekhiye kaise"],
+    [5.12,"Step 1"],[5.92,"Claude Code script likhta hai"],[7.8,"aur har fact web pe check karta hai"],
+    [9.92,"Step 2"],[10.88,"ElevenLabs se awaaz banti hai"],[12.88,"bas ek take mein"],
+    [14.32,"Step 3"],[15.12,"Remotion aur three.js se"],[17.0,"har frame code mein banta hai"],[18.96,"ye 3D kaagaz aur wire bhi"],
+    [21.28,"Step 4"],[22.16,"ffmpeg"],[24.08,"final MP4 nikaalta hai"],
+    [26.4,"Step 5"],[27.44,"video Supabase pe upload hota hai"],[29.6,"aur tay time pe Instagram pe khud post"],
+    [32.48,"Aapka kaam?"],[33.44,"Bas idea dena, aur approve karna"],[35.6,"Kaam ki lagi?"],[36.56,"Save kar lijiye"]],
+  "beats": [
+    {"a":0,"b":5.12,"kind":"terminal","prompt":"is reel ko poora khud banao","lines":["script + fact check","voice · ElevenLabs","frames · Remotion + three.js","render · ffmpeg","post · Supabase → Instagram"]},
+    {"a":5.12,"b":9.92,"kind":"page","obj":"laptop","title":"SCRIPT","sub":"har fact web pe check","url":"claude code","tab":"","step":"Step 1","seed":1},
+    {"a":9.92,"b":14.32,"kind":"page","obj":"mic","title":"VOICE","sub":"ek take, bas","url":"elevenlabs","step":"Step 2","seed":2},
+    {"a":14.32,"b":21.28,"kind":"page","obj":"clapper","title":"ANIMATE","sub":"har frame = code","url":"remotion + three.js","step":"Step 3","seed":3},
+    {"a":21.28,"b":26.4,"kind":"page","obj":"reel","title":"FFMPEG","sub":"final MP4","url":"ffmpeg","step":"Step 4","seed":4},
+    {"a":26.4,"b":32.48,"kind":"page","obj":"phone","title":"AUTO-POST","sub":"tay time pe khud","url":"supabase → instagram","step":"Step 5","seed":5},
+    {"a":32.48,"b":35.6,"kind":"page","obj":"bulb","title":"AAPKA KAAM","sub":"idea + approve","url":"@aiwithdevansh","step":"Aap","seed":6},
+    {"a":35.6,"b":99,"kind":"index","items":["Script + fact check","Voice","Animate","Render","Auto-post"]}
+  ] }

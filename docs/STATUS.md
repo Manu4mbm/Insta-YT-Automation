@@ -117,3 +117,7 @@
 - Facts checked: Pichai X reply (29–30 Nov), Google statement (service-only ban with warning), SMS verification expansion, 1 Dec Antigravity quota reset + Gemini 3.8 Flash / 4 Argon removed. "3x weekly quota" claims this week are a May 2026 post re-reported — NOT used.
 - Voice: Vikram eleven_v3, 1 take (702 credits). Reel 51.4 s; uploaded `reels/aiwithdevansh/google-account-lock.mp4` + `-cover.jpg` (verified identical).
 - Queued: posts id 508304a2-308c-45b9-96cb-7618bd2c7222, 2 Dec 18:00 IST, no keyword. New Flat scenes: locked/viral/mistake/sms/scope/models/secure.
+
+## 2026-12-03 — @aiwithdevansh "Claude Code pipeline" (Code Sketchbook style, first reel)
+- New composition `SketchReel` (src/SketchReel.tsx, src/WireObjs.tsx, src/Sketch.tsx); spec specs/claude-code-pipeline.json; render: `COMP=SketchReel bash tools/render.sh specs/<slug>.json`.
+- Vikram voice, one take (~514 credits). 40 s. Uploaded to Storage (verified by cmp); posts id 199678cb… scheduled 3 Dec 13:30 IST. No follow/DM CTA.
