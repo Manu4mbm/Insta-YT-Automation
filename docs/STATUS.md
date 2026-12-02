@@ -112,3 +112,8 @@
 - Owner long videos >100 MB: 2-pass x264 to ~90 MB before committing (GitHub limit).
 - New scenes: `port`, `armada` (calm/n), `queen`, `escape`, `nightraid`, `firefleet`, `coastguard` (hull), `stamp` (original art only). cover.py: cleanAt must be < 4 s.
 - Plan: 2 Dec Rajendra Prasad (twist) · 3 Dec BD Ep2 · 4 Dec Navy Day / Op Trident · 5–6 Dec Bhangarh 1–2. Scripts need approval.
+
+## 2026-12-02 — aiwithdevansh: Google account lock / Antigravity quota reel
+- Facts checked: Pichai X reply (29–30 Nov), Google statement (service-only ban with warning), SMS verification expansion, 1 Dec Antigravity quota reset + Gemini 3.8 Flash / 4 Argon removed. "3x weekly quota" claims this week are a May 2026 post re-reported — NOT used.
+- Voice: Vikram eleven_v3, 1 take (702 credits). Reel 51.4 s; uploaded `reels/aiwithdevansh/google-account-lock.mp4` + `-cover.jpg` (verified identical).
+- Queued: posts id 508304a2-308c-45b9-96cb-7618bd2c7222, 2 Dec 18:00 IST, no keyword. New Flat scenes: locked/viral/mistake/sms/scope/models/secure.
