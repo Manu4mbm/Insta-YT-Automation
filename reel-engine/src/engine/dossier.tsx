@@ -32,6 +32,9 @@ export const Pic: React.FC<{ kind: string; t: number; q?: number }> = ({ kind, t
     case "people": return <svg viewBox="0 0 300 240"><rect width={300} height={240} fill="#f3e3c0" />
       {Array.from({ length: 24 }, (_, i) => { const gone = i / 24 > 1 - q * 0.95; return <g key={i} opacity={gone ? 0.12 : 1} transform={`translate(${30 + (i % 8) * 34} ${50 + Math.floor(i / 8) * 62})`}><circle r={9} fill="#5a3010" /><path d="M-10 12 L10 12 L13 40 L-13 40Z" fill="#5a3010" /></g>; })}</svg>;
     case "curse": return <svg viewBox="0 0 300 240"><rect width={300} height={240} fill="#140204" /><text x={150} y={150} textAnchor="middle" fontFamily={DEV} fontWeight={800} fontSize={90} fill="#d8312a" opacity={0.75 + 0.25 * Math.sin(t * 13)}>श्राप</text></svg>;
+    case "champaran": return <svg viewBox="0 0 300 240">{defs}{sky}<path d="M0 140 Q150 120 300 140 L300 240 L0 240Z" fill="#4a7a2a" />
+      {Array.from({ length: 30 }, (_, i) => <g key={i} transform={`translate(${(i * 23) % 300} ${150 + Math.floor(i / 13) * 30})`}><path d="M0 0 Q-6 -20 0 -34 Q6 -20 0 0" fill="#3a5aa8" /><path d="M0 -10 Q-12 -22 -14 -30" stroke="#2a6a2a" strokeWidth={3} fill="none" /></g>)}
+      {[70, 160, 230].map((x, i) => <g key={"f" + i} transform={`translate(${x} 175)`} fill="#2a140a"><circle cx={0} cy={-46} r={8} /><path d="M-9 -38 L9 -38 L12 -6 L-12 -6Z" /><path d="M-16 -50 L16 -50 L0 -62Z" /></g>)}</svg>;
     case "question": return <svg viewBox="0 0 300 240"><rect width={300} height={240} fill="#1a1030" /><text x={150} y={185} textAnchor="middle" fontFamily={LAT} fontWeight={900} fontSize={190} fill="#f6c36b">?</text></svg>;
     default: return <svg viewBox="0 0 300 240"><rect width={300} height={240} fill="#555" /></svg>;
   }

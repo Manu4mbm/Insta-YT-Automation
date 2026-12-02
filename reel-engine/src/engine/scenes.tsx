@@ -691,4 +691,67 @@ export const NIGHT_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
 };
 Object.assign(SCENES, NIGHT_SCENES);
 
+/* ---------- biography scenes (Rajendra Prasad etc.) ---------- */
+export const BIO_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
+  /* aged answer sheet under a lamp; examiner's red-ink remark writes itself */
+  answersheet: ({ p }) => {
+    const T = useTheme(); const { lt, t, len, s } = p; const remark: string = s.remark ?? ""; const w = clamp((lt - (s.at ?? 0.6)) / (s.dur ?? 1.6));
+    return <><AbsoluteFill style={{ background: "radial-gradient(circle at 60% 30%,#5a3a1a,#140a04 75%)" }} />
+      <Glow x={760} y={420} r={260} c1="#ffe0a0" c2="#ff9a3a" op={0.55} />
+      <Cam lt={lt} len={len} kind={p.cam ?? "push"} oy={950} amt={1.3}>
+        <div style={{ position: "absolute", left: 120, top: 360, width: 840, height: 1150, background: "linear-gradient(180deg,#f4e6c4,#e6d0a0)", transform: "rotate(-4deg)", boxShadow: "0 30px 60px #000c", borderRadius: 6 }}>
+          <div style={{ position: "absolute", left: 60, top: 0, bottom: 0, width: 3, background: "#d06a6a88" }} />
+          {Array.from({ length: 22 }, (_, i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 120 + i * 46, height: 2, background: "#9ab4d488" }} />)}
+          <div style={{ position: "absolute", left: 90, top: 40, fontFamily: LAT, fontWeight: 800, fontSize: 36, color: "#3a2a1a" }}>{s.top ?? "UNIVERSITY OF CALCUTTA · ENTRANCE"}</div>
+          <svg width="840" height="1150" style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M90 ${150 + i * 46} ${Array.from({ length: 14 }, (_, j) => `q${20 + hash("x" + i + j) * 15} ${-10 - hash("y" + i + j) * 10} ${40 + hash("z" + i + j) * 10} 0`).join(" ")}`} stroke="#1a2a5a" strokeWidth={3} fill="none" opacity={0.75} strokeDasharray={1400} strokeDashoffset={1400 * (1 - clamp(lt * 1.5 - i * 0.05))} />)}
+          </svg>
+          {remark && <div style={{ position: "absolute", left: 70, right: 50, top: 470, fontFamily: fontFor(remark), fontWeight: 800, fontSize: s.remarkSize ?? 62, color: "#c81e1e", transform: "rotate(-6deg)", clipPath: `inset(0 ${100 - w * 100}% 0 0)`, lineHeight: 1.25, textShadow: "0 0 1px #c81e1e" }}>“{remark}”</div>}
+          {remark && w > 0.98 && <svg width="840" height="1150" style={{ position: "absolute", inset: 0 }}><path d={`M60 ${640} q300 30 700 -20`} stroke="#c81e1e" strokeWidth={6} fill="none" strokeDasharray={760} strokeDashoffset={760 * (1 - clamp((lt - (s.at ?? 0.6) - (s.dur ?? 1.6)) / 0.3))} /></svg>}
+        </div>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <g transform={`translate(${200 + w * 560} ${900 - Math.sin(w * 30) * 10}) rotate(-35)`} opacity={remark && w < 1 ? 1 : 0}><rect x={-10} y={-200} width={20} height={200} rx={6} fill="#2a1a10" /><path d="M-10 0 L10 0 L0 30Z" fill="#c8a040" /></g>
+        </svg>
+      </Cam>
+      <Head p={p} /></>;
+  },
+  /* salary notes stacks shrinking: full -> half -> quarter */
+  salary: ({ p }) => {
+    const T = useTheme(); const { lt, t, len, s } = p; const steps: [string, number][] = s.steps ?? [["₹10,000", 1], ["₹5,000", 0.5], ["₹2,500", 0.25]];
+    const k = Math.min(steps.length - 1, Math.floor(lt / (len / steps.length))); const sub = (lt % (len / steps.length)) / (len / steps.length);
+    const prev = k > 0 ? steps[k - 1][1] : steps[0][1]; const cur = prev + (steps[k][1] - prev) * eo(clamp(sub * 3));
+    const n = Math.round(cur * 24);
+    return <><BG p={p} def="rays" />
+      <Cam lt={lt} len={len} kind={p.cam ?? "push"} oy={1100}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          {Array.from({ length: n }, (_, i) => <g key={i} transform={`translate(540 ${1300 - i * 26}) rotate(${Math.sin(i * 1.7) * 3})`}><rect x={-230} y={-22} width={460} height={44} rx={6} fill={i % 2 ? "#7ab07a" : "#8ac08a"} stroke="#3a6a3a" strokeWidth={3} /><circle cx={0} cy={0} r={14} fill="none" stroke="#3a6a3a" strokeWidth={3} /></g>)}
+          {Array.from({ length: Math.round((1 - cur) * 24) }, (_, i) => { const fy = (lt * 500 + i * 120) % 1900; return <g key={"f" + i} transform={`translate(${150 + (i * 137) % 780} ${fy}) rotate(${lt * 90 + i * 40})`} opacity={0.5}><rect x={-80} y={-16} width={160} height={32} rx={4} fill="#8ac08a" /></g>; })}
+        </svg>
+        <div style={{ position: "absolute", top: 470, width: "100%", textAlign: "center", fontFamily: LAT, fontWeight: 900, fontSize: 130, color: T.gold, textShadow: "0 8px 30px #000" }}>{steps[k][0]}</div>
+      </Cam>
+      <Head p={p} /></>;
+  },
+  /* tricolour waving at sunrise with petals */
+  flag: ({ p }) => {
+    const { lt, t, len } = p; const rise = eo(clamp(lt / 1.2));
+    const W = 620, H = 410, cols = 30;
+    const wave = (x: number, y: number) => Math.sin(x / 70 - t * 4) * 18 * (x / W) + Math.sin(y / 90 + t * 2) * 4;
+    const band = (y0: number, c: string) => { const pts: string[] = []; for (let i = 0; i <= cols; i++) { const x = (i / cols) * W; pts.push(`${x},${y0 + wave(x, y0)}`); } for (let i = cols; i >= 0; i--) { const x = (i / cols) * W; pts.push(`${x},${y0 + H / 3 + wave(x, y0 + H / 3)}`); } return <polygon points={pts.join(" ")} fill={c} />; };
+    return <><AbsoluteFill style={{ background: "linear-gradient(180deg,#1a3a6a,#e08a4a 60%,#ffd08a 75%)" }} />
+      <Glow x={540} y={1300} r={300} c1="#fff3c4" c2="#ffb35a" op={1} /><Rays t={t} cx={540} cy={1300} n={22} op={0.14} />
+      <Cam lt={lt} len={len} kind={p.cam ?? "pull"} oy={900} amt={1.15}>
+        <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+          <rect x={196} y={420} width={16} height={1200} fill="#d8d0c0" /><circle cx={204} cy={416} r={16} fill="#e8c060" />
+          <g transform={`translate(212 ${440 + (1 - rise) * 700})`}>
+            {band(0, "#FF9933")}{band(H / 3, "#FFFFFF")}{band((2 * H) / 3, "#138808")}
+            <g transform={`translate(${W / 2} ${H / 2 + wave(W / 2, H / 2)})`}><circle r={52} fill="none" stroke="#000080" strokeWidth={6} />{Array.from({ length: 24 }, (_, i) => <line key={i} x1={0} y1={0} x2={Math.cos((i * 15 * Math.PI) / 180) * 50} y2={Math.sin((i * 15 * Math.PI) / 180) * 50} stroke="#000080" strokeWidth={2.5} />)}<circle r={9} fill="#000080" /></g>
+          </g>
+          {Array.from({ length: 40 }, (_, i) => { const px = (hash("p" + i) * 1200 + t * 40) % 1200 - 60, py = (hash("q" + i) * 1900 + t * 160) % 1920; return <ellipse key={i} cx={px} cy={py} rx={9} ry={5} fill={["#FF9933", "#ffffff", "#138808", "#ffd36a"][i % 4]} transform={`rotate(${t * 120 + i * 30} ${px} ${py})`} opacity={0.8} />; })}
+        </svg>
+      </Cam>
+      <Head p={p} /></>;
+  },
+};
+Object.assign(SCENES, BIO_SCENES);
+
 export const SCENE_TYPES = Object.keys(SCENES);
