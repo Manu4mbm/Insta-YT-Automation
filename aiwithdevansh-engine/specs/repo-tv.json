@@ -1,0 +1,21 @@
+{ "voice": "repo-tv.wav", "voiceEnd": 37.7, "endCard": 2.8,
+  "captions": [[0.0,"Claude Code se video banana hai?"],[2.18,"Toh TV on kijiye"],
+    [3.56,"Channel 1: Remotion"],[5.42,"React code se video"],
+    [6.88,"Channel 2: HyperFrames"],[8.82,"HTML likho, video ban jaata hai"],
+    [11.38,"Channel 3: Manim"],[13.1,"3Blue1Brown jaise maths animation"],
+    [15.76,"Channel 4: three.js"],[17.62,"Browser mein 3D"],
+    [19.3,"Channel 5: pixelfx"],[21.5,"Retro pixel-art effects"],
+    [23.24,"Channel 6: FFmpeg"],[25.7,"Cutting, captions aur final MP4"],
+    [28.8,"Bonus channel:"],[29.88,"awesome-claude-video-skills"],[31.72,"lagbhag 180 video repos ki list"],
+    [35.24,"Kaunsa channel pasand aaya?"],[36.58,"Save kar lijiye"]],
+  "chans": [
+    {"a":0,"b":3.5,"kind":"on"},
+    {"a":3.5,"b":6.82,"kind":"remotion","ch":"01","repo":"remotion-dev/remotion"},
+    {"a":6.82,"b":11.32,"kind":"hyper","ch":"02","repo":"heygen-com/hyperframes"},
+    {"a":11.32,"b":15.7,"kind":"manim","ch":"03","repo":"ManimCommunity/manim"},
+    {"a":15.7,"b":19.24,"kind":"three","ch":"04","repo":"mrdoob/three.js"},
+    {"a":19.24,"b":23.18,"kind":"pixel","ch":"05","repo":"patch-gg/pixelfx"},
+    {"a":23.18,"b":28.74,"kind":"ffmpeg","ch":"06","repo":"FFmpeg/FFmpeg"},
+    {"a":28.74,"b":35.2,"kind":"bonus","ch":"★","repo":"awesome-claude-video-skills"},
+    {"a":35.2,"b":99,"kind":"guide"}
+  ] }

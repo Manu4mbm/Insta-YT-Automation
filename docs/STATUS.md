@@ -121,3 +121,8 @@
 ## 2026-12-03 — @aiwithdevansh "Claude Code pipeline" (Code Sketchbook style, first reel)
 - New composition `SketchReel` (src/SketchReel.tsx, src/WireObjs.tsx, src/Sketch.tsx); spec specs/claude-code-pipeline.json; render: `COMP=SketchReel bash tools/render.sh specs/<slug>.json`.
 - Vikram voice, one take (~514 credits). 40 s. Uploaded to Storage (verified by cmp); posts id 199678cb… scheduled 3 Dec 13:30 IST. No follow/DM CTA.
+
+## 2026-12-07 — @aiwithdevansh "Repo TV" (channel-surfing CRT; each channel in a repo's look)
+- Composition `RepoTV` (aiwithdevansh-engine/src/RepoTV.tsx), spec specs/repo-tv.json; `COMP=RepoTV bash tools/render.sh specs/repo-tv.json`. Vikram voice, 506 credits, 40.5 s.
+- Uploaded + verified; posts id 9d132c1d… status `queued`, 8 Dec 13:30 IST.
+- BUG FOUND: the publisher only picks status `queued`. claude-code-pipeline (id 199678cb…) was inserted as `scheduled` on 3 Dec → never posted (0 attempts). Awaiting owner decision on a new time. Always insert posts with status 'queued'.
