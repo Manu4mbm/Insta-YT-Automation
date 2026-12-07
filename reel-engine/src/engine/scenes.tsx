@@ -754,4 +754,41 @@ export const BIO_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
 };
 Object.assign(SCENES, BIO_SCENES);
 
+/* ---------- AI-image "living photo" scene (hybrid reels) ---------- */
+const FogLayer: React.FC<{ t: number; op?: number }> = ({ t, op = 0.35 }) => <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, mixBlendMode: "screen" }}>
+  <defs><filter id="fogb"><feGaussianBlur stdDeviation="40" /></filter></defs>
+  <g filter="url(#fogb)" opacity={op}>{Array.from({ length: 9 }, (_, i) => <ellipse key={i} cx={((i * 260 + t * (30 + i * 6)) % 1500) - 200} cy={1100 + (i % 4) * 180} rx={360} ry={90} fill="#cfd4dc" />)}</g></svg>;
+const DustLayer: React.FC<{ t: number; c?: string }> = ({ t, c = "#ffe6b0" }) => <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+  {Array.from({ length: 60 }, (_, i) => { const x = (hash("d" + i) * 1080 + t * (8 + (i % 5) * 4)) % 1080, y = (hash("e" + i) * 1920 + Math.sin(t + i) * 30 - t * 12 * (1 + (i % 3))) % 1920; return <circle key={i} cx={x} cy={(y + 1920) % 1920} r={1.5 + (i % 3)} fill={c} opacity={0.35 + 0.3 * Math.sin(t * 2 + i)} />; })}</svg>;
+export const PHOTO_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
+  photo: ({ p }) => {
+    const { lt, t, len, s } = p; const q = eio(clamp(lt / len));
+    const mv = s.move ?? "push"; const W = s.wide ? 1920 * (1920 / 1080) : 1080;
+    let sc = 1.08, tx = 0, ty = 0;
+    if (mv === "push") sc = 1.06 + q * 0.16; else if (mv === "pull") sc = 1.22 - q * 0.16;
+    else if (mv === "panL") { sc = 1.12; tx = (0.5 - q) * 80; } else if (mv === "panR") { sc = 1.12; tx = (q - 0.5) * 80; }
+    else if (mv === "tiltU") { sc = 1.14; ty = (q - 0.5) * 110; } else if (mv === "tiltD") { sc = 1.14; ty = (0.5 - q) * 110; }
+    const wideX = s.wide ? -(W - 1080) * (s.wideFrom ?? 0.15 + q * 0.5) : 0;
+    const shk = s.shake ? Math.sin(t * 50) * 6 * (1 - q) : 0;
+    const grade = s.grade === "cold" ? "saturate(0.8) hue-rotate(-10deg) brightness(0.9)" : s.grade === "dark" ? "brightness(0.7) contrast(1.15)" : s.grade === "sepia" ? "sepia(0.6) contrast(1.1)" : s.grade === "warm" ? "saturate(1.15) contrast(1.05)" : "none";
+    return <>
+      <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+        <Img src={staticFile(s.src)} style={{ position: "absolute", left: wideX, top: 0, width: s.wide ? W : 1080, height: 1920, objectFit: "cover", transform: `translate(${tx + shk}px, ${ty}px) scale(${sc})`, transformOrigin: `${s.ox ?? 50}% ${s.oy ?? 45}%`, filter: grade }} />
+      </AbsoluteFill>
+      {s.flicker && <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 55%, rgba(255,160,60,0.25), transparent 55%)", opacity: 0.6 + 0.4 * Math.sin(t * 17) * Math.sin(t * 7) }} />}
+      {s.fog && <FogLayer t={t} op={s.fog === true ? 0.35 : s.fog} />}
+      {s.dust && <DustLayer t={t} />}
+      {s.embers && <Embers t={t} n={40} />}
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.7) 100%)" }} />
+      {s.sign && <div style={{ position: "absolute", left: s.sign.x ?? 140, top: s.sign.y ?? 980, width: s.sign.w ?? 520, transform: `rotate(${s.sign.rot ?? -2}deg) scale(${bk(clamp((lt - (s.sign.at ?? 0.4)) / 0.35))})`, transformOrigin: "50% 100%", background: "#0b3a8a", border: "6px solid #e8e8e8", borderRadius: 6, padding: "18px 22px", boxShadow: "0 16px 40px #000c" }}>
+        <div style={{ fontFamily: DEV, fontWeight: 800, fontSize: s.sign.f1 ?? 30, color: "#fff", lineHeight: 1.35 }}>{s.sign.l1 ?? "भारतीय पुरातत्व सर्वेक्षण"}</div>
+        <div style={{ height: 3, background: "#ffffff88", margin: "10px 0" }} />
+        <div style={{ fontFamily: DEV, fontWeight: 800, fontSize: s.sign.f2 ?? 34, color: "#ffd24a", lineHeight: 1.3 }}>{s.sign.l2 ?? "सूर्योदय से पहले और सूर्यास्त के बाद प्रवेश वर्जित"}</div>{s.sign.l3 && <div style={{ fontFamily: DEV, fontWeight: 600, fontSize: 22, color: "#ffffffaa", marginTop: 8 }}>{s.sign.l3}</div>}
+      </div>}
+      <Head p={p} />
+    </>;
+  },
+};
+Object.assign(SCENES, PHOTO_SCENES);
+
 export const SCENE_TYPES = Object.keys(SCENES);
