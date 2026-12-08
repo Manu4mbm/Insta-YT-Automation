@@ -126,3 +126,8 @@
 - Composition `RepoTV` (aiwithdevansh-engine/src/RepoTV.tsx), spec specs/repo-tv.json; `COMP=RepoTV bash tools/render.sh specs/repo-tv.json`. Vikram voice, 506 credits, 40.5 s.
 - Uploaded + verified; posts id 9d132c1d… status `queued`, 8 Dec 13:30 IST.
 - BUG FOUND: the publisher only picks status `queued`. claude-code-pipeline (id 199678cb…) was inserted as `scheduled` on 3 Dec → never posted (0 attempts). Awaiting owner decision on a new time. Always insert posts with status 'queued'.
+
+## Handoff 8 Dec 2026
+- First hybrid reels (ElevenLabs voice + AI stills on the engine `photo` scene): about 1,760 credits per 45–50 s reel.
+- Bhangarh Part 1: posted 8 Dec, late (about 14:50 IST). The rows had been inserted with status 'scheduled'. **Cron jobs only pick up `status='queued'`** (posts, yt_posts, x_posts, linkedin_posts).
+- Bhangarh Part 2 (`rajasthan-bhangarh-part2`, 51 s) is queued for IG/YT Short/X at 9 Dec 08:00 UTC.
