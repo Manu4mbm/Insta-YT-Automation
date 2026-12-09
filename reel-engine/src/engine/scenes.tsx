@@ -1,6 +1,6 @@
 import { DOSSIER } from "./dossier";
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
+import { AbsoluteFill, Img, staticFile, OffthreadVideo, Sequence } from "remotion";
 import { geoMercator, geoPath, geoInterpolate } from "d3-geo";
 import { clamp, eo, eio, bk, Cam, Slam, Lines, Stamp, Chip, Sky, Embers, Rays, Stars, Waves, Flames, Heart, Vignette, Glow, Rich, fontFor, useTheme, LAT, DEV, hash } from "./fx";
 import { Soldier, Horse, Boat, Ship, Jet, Fort, Temple, King, Medal, SPRITES } from "./sprites";
@@ -761,6 +761,22 @@ const FogLayer: React.FC<{ t: number; op?: number }> = ({ t, op = 0.35 }) => <sv
 const DustLayer: React.FC<{ t: number; c?: string }> = ({ t, c = "#ffe6b0" }) => <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
   {Array.from({ length: 60 }, (_, i) => { const x = (hash("d" + i) * 1080 + t * (8 + (i % 5) * 4)) % 1080, y = (hash("e" + i) * 1920 + Math.sin(t + i) * 30 - t * 12 * (1 + (i % 3))) % 1920; return <circle key={i} cx={x} cy={(y + 1920) % 1920} r={1.5 + (i % 3)} fill={c} opacity={0.35 + 0.3 * Math.sin(t * 2 + i)} />; })}</svg>;
 export const PHOTO_SCENES: Record<string, React.FC<{ p: SceneP }>> = {
+  /* AI video clip (Kling etc.): s.src mp4 in public/, s.from = seconds into the clip, s.rate playback rate */
+  clip: ({ p }) => {
+    const { t, lt, len, s } = p; const q = eio(clamp(lt / len)); const sc = 1.02 + q * (s.zoom ?? 0.06);
+    const grade = s.grade === "dark" ? "brightness(0.75) contrast(1.1)" : s.grade === "warm" ? "saturate(1.12) contrast(1.05)" : "none";
+    return <>
+      <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+        <Sequence from={Math.round((t - lt) * 30)} layout="none">
+          <OffthreadVideo src={staticFile(s.src)} muted startFrom={Math.round((s.from ?? 0) * 30)} playbackRate={s.rate ?? 1}
+            style={{ position: "absolute", inset: 0, width: 1080, height: 1920, objectFit: "cover", transform: `scale(${sc})`, filter: grade }} />
+        </Sequence>
+      </AbsoluteFill>
+      {s.dust && <DustLayer t={t} />}
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.7) 100%)" }} />
+      <Head p={p} />
+    </>;
+  },
   photo: ({ p }) => {
     const { lt, t, len, s } = p; const q = eio(clamp(lt / len));
     const mv = s.move ?? "push"; const W = s.wide ? 1920 * (1920 / 1080) : 1080;
