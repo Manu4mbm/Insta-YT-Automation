@@ -131,3 +131,13 @@
 - First hybrid reels (ElevenLabs voice + AI stills on the engine `photo` scene): about 1,760 credits per 45–50 s reel.
 - Bhangarh Part 1: posted 8 Dec, late (about 14:50 IST). The rows had been inserted with status 'scheduled'. **Cron jobs only pick up `status='queued'`** (posts, yt_posts, x_posts, linkedin_posts).
 - Bhangarh Part 2 (`rajasthan-bhangarh-part2`, 51 s) is queued for IG/YT Short/X at 9 Dec 08:00 UTC.
+
+## Handoff — 13 Dec 2026 (India by Bharat, week 14–19 Dec pre-approved by owner)
+- Queued (status 'queued', 13:30 IST = 08:00 UTC, IG + YT short + X): Mon great-hedge-of-india, Tue operation-polo-1948,
+  Wed vijay-diwas-1971 (IG trial), Thu saragarhi-1897, Fri roopkund-skeleton-lake (IG trial), Sat goa-liberation-1961.
+- Sat 19 Dec 14:30 IST (09:00 UTC): yt_posts long `goa-liberation-long` (4:55, 16:9, ASS Hindi captions + chapter cards, AI visuals flagged synthetic).
+- Sun 20 Dec: owner's own content (not built here).
+- Trend upgrades applied: hook text at frame 0, 36–43 s single-story shorts, Kling cinematic clips + `clip` scene type, map routes/counters.
+- Long-video pipeline (no Remotion): work/goalong/build — build.py (ffmpeg Ken Burns + clip segments), subs.py (ASS via libass;
+  Devanagari needs Spacing 0 or shaping breaks), music.py reused with minimal spec. Whisper: use vad_filter + condition_on_previous_text=False.
+- Still open: IG insights permission (instagram_business_manage_insights) missing — owner must re-authorise.
