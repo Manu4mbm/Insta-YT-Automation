@@ -1,0 +1,153 @@
+{
+ "slug": "w-gemini-home",
+ "voice": "w-gemini-home.wav",
+ "voiceEnd": 31.2,
+ "endCard": 2.5,
+ "endStyle": "save",
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "captions": [
+  [
+   0,
+   "Aapke ghar ka Google speaker"
+  ],
+  [
+   1.4,
+   "ab aur smart ho sakta hai"
+  ],
+  [
+   3.2,
+   "Aaj, 15 December se"
+  ],
+  [
+   5.2,
+   "Gemini for Home ka early access"
+  ],
+  [
+   7.7,
+   "India mein shuru"
+  ],
+  [
+   8.4,
+   "Google Assistant ki jagah Gemini"
+  ],
+  [
+   11.3,
+   "jo baat zyada natural tarike se samajhta hai"
+  ],
+  [
+   14.0,
+   "Kaise milega?"
+  ],
+  [
+   15.2,
+   "Google Home app kholiye"
+  ],
+  [
+   16.4,
+   "profile photo pe tap kijiye"
+  ],
+  [
+   18.3,
+   "Home settings, phir Early access"
+  ],
+  [
+   20.6,
+   "Wahan request kar dijiye"
+  ],
+  [
+   22.0,
+   "Rollout dheere-dheere hoga"
+  ],
+  [
+   23.5,
+   "invite mein kuch hafte lag sakte hain"
+  ],
+  [
+   25.9,
+   "Aur ek baat:"
+  ],
+  [
+   26.7,
+   "abhi language list mein Hindi nahi hai"
+  ],
+  [
+   29.0,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 3.2,
+   "kind": "kit",
+   "head": "Speaker ab *aur smart*",
+   "scene": "note",
+   "items": [
+    "🔊"
+   ],
+   "text": "Ghar ka Google speaker",
+   "sub": "ab Gemini ke saath"
+  },
+  {
+   "a": 3.2,
+   "b": 8.4,
+   "kind": "kit",
+   "head": "*Aaj* se India mein",
+   "scene": "date",
+   "text": "15 DEC",
+   "sub": "Gemini for Home · early access"
+  },
+  {
+   "a": 8.4,
+   "b": 14.0,
+   "kind": "kit",
+   "head": "Assistant → *Gemini*",
+   "scene": "speaker"
+  },
+  {
+   "a": 14.0,
+   "b": 22.0,
+   "kind": "kit",
+   "head": "Kaise *milega*?",
+   "scene": "path",
+   "items": [
+    "Profile photo",
+    "Home settings",
+    "Early access"
+   ],
+   "text": "Request early access",
+   "delay": 1.8,
+   "pace": 1.4
+  },
+  {
+   "a": 22.0,
+   "b": 25.9,
+   "kind": "kit",
+   "head": "*Thoda* sabr",
+   "scene": "note",
+   "items": [
+    "⏳"
+   ],
+   "text": "Rollout dheere-dheere",
+   "sub": "invite mein kuch hafte lag sakte hain"
+  },
+  {
+   "a": 25.9,
+   "b": 29.0,
+   "kind": "kit",
+   "head": "Ek *baat*",
+   "scene": "note",
+   "items": [
+    "🗣️"
+   ],
+   "text": "Hindi abhi language list mein nahi"
+  },
+  {
+   "a": 29.0,
+   "b": 31.2,
+   "kind": "save",
+   "head": ""
+  }
+ ]
+}

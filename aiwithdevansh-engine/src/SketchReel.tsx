@@ -41,11 +41,11 @@ const Terminal: React.FC<{ lt: number; prompt: string; lines: string[]; dur: num
 const TAPES = ["#F28B82", "#8AB4F8", "#81C995", "#FDD663", "#C58AF9", "#78D9EC"];
 const Tape: React.FC<{ label: string; i: number; lt: number }> = ({ label, i, lt }) => <div style={{ position: "absolute", right: -20, top: 150, transform: `rotate(6deg) translateX(${(1 - eo(lt / 0.4)) * 300}px)`, background: TAPES[i % TAPES.length], opacity: 0.92, padding: "16px 60px 16px 34px", fontFamily: "Caveat", fontWeight: 700, fontSize: 64, color: "#1E1A3A", boxShadow: "0 6px 16px rgba(0,0,0,0.35)" }}>{label}</div>;
 
-const IndexPage: React.FC<{ lt: number; items: string[]; t: number }> = ({ lt, items, t }) => <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, #5A3518 0%, #2A170A 80%)" }}>
+const IndexPage: React.FC<{ lt: number; items: string[]; t: number; title?: string }> = ({ lt, items, t, title }) => <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, #5A3518 0%, #2A170A 80%)" }}>
   <div style={{ position: "absolute", left: 80, right: 80, top: 230, height: 1360, background: PAPER, borderRadius: 10, transform: `rotate(-2deg) translateY(${(1 - eo(lt / 0.6)) * 400}px)`, boxShadow: "0 40px 100px rgba(0,0,0,0.6)",
     backgroundImage: "repeating-linear-gradient(transparent 0 66px, rgba(90,130,200,0.35) 66px 68px)", backgroundPosition: "0 40px" }}>
     <div style={{ position: "absolute", left: 120, top: 0, bottom: 0, width: 3, background: "rgba(210,60,60,0.55)" }} />
-    <div style={{ position: "absolute", left: 170, top: 70, fontFamily: "Bungee", fontSize: 92, color: "#B9B6F0", WebkitTextStroke: `5px ${INK}`, lineHeight: 1.05, transform: "rotate(-3deg)" }}>5 STEPS.<br />1 PROMPT.</div>
+    <div style={{ position: "absolute", left: 170, top: 70, fontFamily: "Bungee", fontSize: 92, color: "#B9B6F0", WebkitTextStroke: `5px ${INK}`, lineHeight: 1.05, transform: "rotate(-3deg)", whiteSpace: "pre-line" }}>{title ?? "5 STEPS.\n1 PROMPT."}</div>
     <div style={{ position: "absolute", left: 175, top: 380 }}>{items.map((x, i) => <div key={x} style={{ fontFamily: "Caveat", fontWeight: 700, fontSize: 70, lineHeight: "68px", height: 68, color: INK, opacity: eo((lt - 0.4 - i * 0.22) / 0.3) }}><span style={{ color: RED }}>0{i + 1}</span>&nbsp; {x}</div>)}</div>
     <div style={{ position: "absolute", right: 70, bottom: 110, background: "#F7D84A", padding: "22px 34px", transform: `rotate(-4deg) scale(${bk(cl((lt - 1.9) / 0.4))})`, fontFamily: "Caveat", fontWeight: 700, fontSize: 76, color: "#3A2F05", boxShadow: "0 10px 24px rgba(0,0,0,0.3)" }}>Save kar lo 🔖</div>
     <div style={{ position: "absolute", left: 175, bottom: 120, fontFamily: "'JetBrains Mono'", fontSize: 34, color: INK, opacity: 0.8 }}>@aiwithdevansh</div>
@@ -66,7 +66,7 @@ export const SketchReel: React.FC<{ spec: SketchSpec }> = ({ spec }) => {
       <CodeRain lt={lt} />
       {bt.step && <Tape label={bt.step} i={bi} lt={lt} />}
     </>}
-    {bt.kind === "index" && <IndexPage lt={lt} items={bt.items ?? []} t={t} />}
+    {bt.kind === "index" && <IndexPage lt={lt} items={bt.items ?? []} t={t} title={bt.title} />}
     {t < spec.voiceEnd + 0.2 && cap && <CaptionPill text={cap} start={cs} t={t} keyword="" />}
     <Audio src={staticFile(spec.voice)} />
   </AbsoluteFill>;

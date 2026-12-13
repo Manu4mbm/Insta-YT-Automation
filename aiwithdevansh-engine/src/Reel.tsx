@@ -5,8 +5,9 @@ import { clamp, ramp, eo, bk, hash, Rich } from "./fx";
 import { Card, Tile, Window, Check, Bar, CaptionPill } from "./scenes";
 import { Neon3D } from "./Neon3D";
 import { Flat } from "./Flat";
+import { Kit } from "./Kit";
 
-export type Shot = { a: number; b: number; kind: "stack" | "checks" | "type" | "compare" | "chat" | "progress" | "cta" | "follow" | "term" | "backup" | "meter" | "lock" | "warn" | "addon" | "three" | "picker" | "save" | "flat"; head?: string; text?: string; reply?: string; lines?: string[]; title?: string; scene?: string; labels?: string[] };
+export type Shot = { a: number; b: number; kind: "stack" | "checks" | "type" | "compare" | "chat" | "progress" | "cta" | "follow" | "term" | "backup" | "meter" | "lock" | "warn" | "addon" | "three" | "picker" | "save" | "flat" | "kit"; head?: string; sub?: string; items?: string[]; pairs?: [string, string][]; text?: string; reply?: string; lines?: string[]; title?: string; scene?: string; labels?: string[] };
 export type Spec = { endStyle?: "follow" | "save"; slug: string; voice: string; voiceEnd: number; endCard: number; handle: string; keyword: string;
   captions: [number, string][]; shots: Shot[] };
 
@@ -136,6 +137,8 @@ export const Reel: React.FC<{ spec: Spec }> = ({ spec }) => {
             <div style={{ fontSize: 120, textAlign: "center", transform: `scale(${bk(ramp(lt, 0, 0.4))})` }}>🛡️</div>
             {(sh.lines ?? []).map((l, i) => <Check key={l} text={l} at={0.5 + i * 0.8} lt={lt} color={[C.key, C.cyan, C.lime][i % 3]} />)}
           </Window></div>; break;
+      case "kit":
+        body = <Kit sh={sh as any} lt={lt} t={t} />; break;
       case "flat":
         body = <Flat scene={sh.scene ?? "intro"} lt={lt} t={t} labels={sh.labels} />; break;
       case "three":

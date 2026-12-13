@@ -1,0 +1,137 @@
+{
+ "voice": "w-claude-duet.wav",
+ "voiceEnd": 31.1,
+ "endCard": 2.5,
+ "captions": [
+  [
+   0,
+   "Ek AI jo aapke kehne ka intezaar nahi karta"
+  ],
+  [
+   2.4,
+   "Naam hai Claude Duet"
+  ],
+  [
+   4.1,
+   "10 December se research preview se bahar"
+  ],
+  [
+   6.8,
+   "Ab koi waitlist nahi"
+  ],
+  [
+   8.1,
+   "aur 150 se zyada deshon mein"
+  ],
+  [
+   10.5,
+   "Ye aapke connected apps dekhta hai"
+  ],
+  [
+   12.9,
+   "batata hai kis cheez pe dhyan dena hai"
+  ],
+  [
+   14.8,
+   "aur aapka diya kaam pura karta hai"
+  ],
+  [
+   16.9,
+   "chahe aap phone rakh dein"
+  ],
+  [
+   18.3,
+   "Jo kaam wapas na ho sake"
+  ],
+  [
+   20.0,
+   "uske pehle ye aapse poochta hai"
+  ],
+  [
+   22.1,
+   "Pro, Max, Ultra aur Team plans mein"
+  ],
+  [
+   25.4,
+   "bina extra charge"
+  ],
+  [
+   27.0,
+   "par usage limits wahi share karta hai"
+  ],
+  [
+   29.0,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "beats": [
+  {
+   "a": 0,
+   "b": 4.1,
+   "kind": "page",
+   "obj": "phone",
+   "title": "CLAUDE DUET",
+   "sub": "AI jo intezaar nahi karta",
+   "url": "Claude Duet app",
+   "step": "Naya",
+   "seed": 1
+  },
+  {
+   "a": 4.1,
+   "b": 10.5,
+   "kind": "page",
+   "obj": "bulb",
+   "title": "NO WAITLIST",
+   "sub": "150+ desh · 10 Dec se",
+   "url": "Pro · Max · Ultra · Team",
+   "step": "Open",
+   "seed": 2
+  },
+  {
+   "a": 10.5,
+   "b": 18.3,
+   "kind": "page",
+   "obj": "laptop",
+   "title": "PROACTIVE",
+   "sub": "apps dekhta, kaam karta",
+   "url": "connected apps",
+   "step": "Kaam",
+   "seed": 3
+  },
+  {
+   "a": 18.3,
+   "b": 22.1,
+   "kind": "page",
+   "obj": "phone",
+   "title": "PEHLE POOCHE",
+   "sub": "wapas na ho sake? pehle sawaal",
+   "url": "aapki marzi",
+   "step": "Safety",
+   "seed": 4
+  },
+  {
+   "a": 22.1,
+   "b": 29.0,
+   "kind": "page",
+   "obj": "bulb",
+   "title": "NO EXTRA ₹",
+   "sub": "usage limits same",
+   "url": "Pro · Max · Ultra · Team",
+   "step": "Plan",
+   "seed": 5
+  },
+  {
+   "a": 29.0,
+   "b": 99,
+   "kind": "index",
+   "title": "CLAUDE\nDUET",
+   "items": [
+    "Proactive agent",
+    "No waitlist",
+    "150+ desh",
+    "Pehle poochta hai",
+    "No extra charge"
+   ]
+  }
+ ]
+}

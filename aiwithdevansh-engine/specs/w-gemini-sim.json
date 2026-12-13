@@ -1,0 +1,127 @@
+{
+ "slug": "w-gemini-sim",
+ "voice": "w-gemini-sim.wav",
+ "voiceEnd": 29.6,
+ "endCard": 2.5,
+ "endStyle": "save",
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "captions": [
+  [
+   0,
+   "Physics ka concept samajh nahi aa raha?"
+  ],
+  [
+   1.9,
+   "Gemini se simulation banwa lijiye"
+  ],
+  [
+   3.8,
+   "Gemini app mein likhiye:"
+  ],
+  [
+   5.4,
+   "show me, ya help me visualize"
+  ],
+  [
+   7.8,
+   "Jaise: show me pendulum kaise jhoolta hai"
+  ],
+  [
+   10.3,
+   "Gemini chat mein hi"
+  ],
+  [
+   11.4,
+   "interactive model bana deta hai"
+  ],
+  [
+   13.7,
+   "Slider khiskaiye, value badliye"
+  ],
+  [
+   15.8,
+   "aur turant dekhiye kya hota hai"
+  ],
+  [
+   17.8,
+   "Waves, double slit ya planets"
+  ],
+  [
+   20.6,
+   "haath se chala ke sab samajh aata hai"
+  ],
+  [
+   23.1,
+   "Ye feature Gemini app users ke liye hai"
+  ],
+  [
+   25.7,
+   "bas usage limits lagti hain"
+  ],
+  [
+   27.5,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 3.8,
+   "kind": "kit",
+   "head": "*Simulation* banwao",
+   "scene": "note",
+   "items": [
+    "🤯"
+   ],
+   "text": "Physics samajh nahi aa rahi?",
+   "sub": "Gemini se model banwaiye"
+  },
+  {
+   "a": 3.8,
+   "b": 10.3,
+   "kind": "kit",
+   "head": "Bas *likhiye*",
+   "scene": "prompt",
+   "text": "show me: pendulum kaise jhoolta hai"
+  },
+  {
+   "a": 10.3,
+   "b": 17.8,
+   "kind": "kit",
+   "head": "Chat mein *model*",
+   "scene": "sim"
+  },
+  {
+   "a": 17.8,
+   "b": 23.1,
+   "kind": "kit",
+   "head": "Sab *haath se*",
+   "scene": "grid",
+   "items": [
+    "Waves",
+    "Double slit",
+    "Planets",
+    "Pendulum"
+   ]
+  },
+  {
+   "a": 23.1,
+   "b": 27.5,
+   "kind": "kit",
+   "head": "Kiske *liye*?",
+   "scene": "note",
+   "items": [
+    "📱"
+   ],
+   "text": "Gemini app users",
+   "sub": "usage limits lagti hain"
+  },
+  {
+   "a": 27.5,
+   "b": 29.6,
+   "kind": "save",
+   "head": ""
+  }
+ ]
+}

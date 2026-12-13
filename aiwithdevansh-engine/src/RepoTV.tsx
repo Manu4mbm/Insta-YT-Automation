@@ -4,8 +4,8 @@ import { ThreeCanvas } from "@remotion/three";
 import { CaptionPill } from "./scenes";
 
 // "Repo TV" — a CRT you channel-surf; every channel is drawn in the look of one repo.
-type Ch = { a: number; b: number; kind: string; ch?: string; repo?: string; tag?: string };
-export type TVSpec = { voice: string; voiceEnd: number; endCard: number; captions: [number, string][]; chans: Ch[] };
+type Ch = { a: number; b: number; kind: string; ch?: string; repo?: string; tag?: string; emoji?: string; title?: string; sub?: string; bg?: string };
+export type TVSpec = { tvTitle?: string; tvSub?: string; guideTitle?: string; voice: string; voiceEnd: number; endCard: number; captions: [number, string][]; chans: Ch[] };
 
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const eo = (x: number) => 1 - Math.pow(1 - cl(x), 3);
@@ -121,22 +121,28 @@ const Bonus: React.FC<{ lt: number }> = ({ lt }) => {
   </AbsoluteFill>;
 };
 
-const Guide: React.FC<{ lt: number; list: Ch[] }> = ({ lt, list }) => <AbsoluteFill style={{ background: "#1B2A6B", fontFamily: SANS, padding: "34px 46px" }}>
-  <div style={{ fontSize: 42, fontWeight: 800, color: "#FFD23F", letterSpacing: 2 }}>TV GUIDE · CLAUDE CODE</div>
+const Guide: React.FC<{ lt: number; list: Ch[]; title?: string }> = ({ lt, list, title }) => <AbsoluteFill style={{ background: "#1B2A6B", fontFamily: SANS, padding: "34px 46px" }}>
+  <div style={{ fontSize: 42, fontWeight: 800, color: "#FFD23F", letterSpacing: 2 }}>{title ?? "TV GUIDE · CLAUDE CODE"}</div>
   {list.map((c, i) => <div key={i} style={{ marginTop: 12, display: "flex", gap: 20, fontSize: 31, color: "#fff", opacity: cl((lt - 0.2 - i * 0.14) / 0.2), background: i % 2 ? "transparent" : "rgba(255,255,255,0.07)", padding: "6px 12px", borderRadius: 8 }}>
     <span style={{ color: "#FFD23F", fontFamily: MONO, width: 70 }}>{c.ch}</span><span style={{ fontFamily: MONO, fontSize: 27 }}>{c.repo}</span></div>)}
   <div style={{ position: "absolute", right: 40, bottom: 34, background: "#FFD23F", color: "#1B2A6B", fontWeight: 800, fontSize: 40, padding: "10px 26px", borderRadius: 14, transform: `rotate(-4deg) scale(${bk(cl((lt - 1.4) / 0.4))})` }}>Save kar lo 🔖</div>
 </AbsoluteFill>;
 
-const OnLine: React.FC<{ lt: number }> = ({ lt }) => { const p = cl(lt / 0.5); const h = p < 0.5 ? 4 : 4 + (SH - 4) * eo((p - 0.5) * 2);
+const OnLine: React.FC<{ lt: number; title?: string; sub?: string }> = ({ lt, title, sub }) => { const p = cl(lt / 0.5); const h = p < 0.5 ? 4 : 4 + (SH - 4) * eo((p - 0.5) * 2);
   return <AbsoluteFill style={{ background: "#050505", alignItems: "center", justifyContent: "center" }}>
     <div style={{ width: SW * eo(p * 2), height: h, background: p < 1 ? "#E8F4FF" : "transparent", boxShadow: "0 0 40px #CFE8FF" }} />
-    {lt > 0.6 && <div style={{ position: "absolute", fontFamily: SANS, fontWeight: 800, fontSize: 92, color: "#fff", textAlign: "center", opacity: cl((lt - 0.6) / 0.3) }}>REPO TV<div style={{ fontSize: 34, fontWeight: 600, color: "#9AA7B8", marginTop: 10 }}>video banane wale repos</div></div>}
+    {lt > 0.6 && <div style={{ position: "absolute", fontFamily: SANS, fontWeight: 800, fontSize: 92, color: "#fff", textAlign: "center", opacity: cl((lt - 0.6) / 0.3) }}>{title ?? "REPO TV"}<div style={{ fontSize: 34, fontWeight: 600, color: "#9AA7B8", marginTop: 10 }}>{sub ?? "video banane wale repos"}</div></div>}
   </AbsoluteFill>; };
 
 const Static: React.FC<{ f: number; o: number }> = ({ f, o }) => o <= 0 ? null : <svg width={SW} height={SH} style={{ position: "absolute", inset: 0, opacity: o }}>
   <filter id={`n${f}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f} /><feColorMatrix type="saturate" values="0" /></filter>
   <rect width={SW} height={SH} filter={`url(#n${f})`} /></svg>;
+
+const Card: React.FC<{ lt: number; c: Ch }> = ({ lt, c }) => <AbsoluteFill style={{ background: c.bg ?? "linear-gradient(135deg,#1B2A6B,#3B1F6E)", alignItems: "center", justifyContent: "center", fontFamily: SANS, textAlign: "center", padding: 40 }}>
+  <div style={{ fontSize: 150, transform: `scale(${bk(lt / 0.5)})` }}>{c.emoji}</div>
+  <div style={{ fontSize: 66, fontWeight: 800, color: "#fff", marginTop: 10, lineHeight: 1.1, opacity: cl((lt - 0.3) / 0.3) }}>{c.title}</div>
+  <div style={{ fontSize: 36, color: "#FFD23F", marginTop: 18, fontWeight: 600, opacity: cl((lt - 0.7) / 0.3) }}>{c.sub}</div>
+</AbsoluteFill>;
 
 // ---------- the TV ----------
 export const RepoTV: React.FC<{ spec: TVSpec }> = ({ spec }) => {
@@ -146,15 +152,15 @@ export const RepoTV: React.FC<{ spec: TVSpec }> = ({ spec }) => {
   const knob = spec.chans.slice(0, ci + 1).reduce((s, _, i) => s + (i ? 1 : 0), 0) * 40 + 40 * eo(lt / 0.25) - 40;
   let cap = "", cs = 0; for (const [st, txt] of spec.captions) if (t >= st) { cap = txt; cs = st; }
   const chList = spec.chans.filter((x) => x.repo);
-  const body = c.kind === "on" ? <OnLine lt={lt} /> : c.kind === "remotion" ? <Remotion lt={lt} /> : c.kind === "hyper" ? <Hyper lt={lt} /> : c.kind === "manim" ? <Manim lt={lt} />
-    : c.kind === "three" ? <Three lt={lt} t={t} /> : c.kind === "pixel" ? <Pixel lt={lt} /> : c.kind === "ffmpeg" ? <FF lt={lt} /> : c.kind === "bonus" ? <Bonus lt={lt} /> : <Guide lt={lt} list={chList} />;
+  const body = c.kind === "on" ? <OnLine lt={lt} title={c.title} sub={c.sub} /> : c.kind === "remotion" ? <Remotion lt={lt} /> : c.kind === "hyper" ? <Hyper lt={lt} /> : c.kind === "manim" ? <Manim lt={lt} />
+    : c.kind === "three" ? <Three lt={lt} t={t} /> : c.kind === "pixel" ? <Pixel lt={lt} /> : c.kind === "ffmpeg" ? <FF lt={lt} /> : c.kind === "bonus" ? <Bonus lt={lt} /> : c.kind === "card" ? <Card lt={lt} c={c} /> : <Guide lt={lt} list={chList} title={spec.guideTitle} />;
   const wob = staticO > 0 ? Math.sin(f * 3) * 6 * staticO : 0;
   return <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 38%, #4A3424 0%, #1E140D 70%, #120B07 100%)" }}>
     {/* wall + shelf */}
     <div style={{ position: "absolute", left: 0, right: 0, top: 1330, height: 600, background: "linear-gradient(#5B3A22, #2B1A0E)" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 1318, height: 18, background: "#7A5132" }} />
-    <div style={{ position: "absolute", top: 170, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 64, color: "#F5E6C8", letterSpacing: 6 }}>REPO TV</div>
-    <div style={{ position: "absolute", top: 255, left: 0, right: 0, textAlign: "center", fontFamily: MONO, fontSize: 30, color: "#C9AD86" }}>Claude Code ke video channels</div>
+    <div style={{ position: "absolute", top: 170, left: 0, right: 0, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 64, color: "#F5E6C8", letterSpacing: 6 }}>{spec.tvTitle ?? "REPO TV"}</div>
+    <div style={{ position: "absolute", top: 255, left: 0, right: 0, textAlign: "center", fontFamily: MONO, fontSize: 30, color: "#C9AD86" }}>{spec.tvSub ?? "Claude Code ke video channels"}</div>
     {/* antenna */}
     <svg width={1080} height={420} style={{ position: "absolute", top: 0 }}><line x1={540} y1={400} x2={380} y2={330} stroke="#999" strokeWidth={6} /><line x1={540} y1={400} x2={700} y2={320} stroke="#999" strokeWidth={6} /></svg>
     {/* cabinet */}

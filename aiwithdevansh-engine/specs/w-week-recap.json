@@ -1,0 +1,139 @@
+{
+ "tvTitle": "AI NEWS TV",
+ "tvSub": "is hafte ki 5 khabrein",
+ "guideTitle": "IS HAFTE KI 5 KHABREIN",
+ "voice": "w-week-recap.wav",
+ "voiceEnd": 32.4,
+ "endCard": 2.8,
+ "captions": [
+  [
+   0,
+   "Is hafte AI mein kya hua?"
+  ],
+  [
+   1.8,
+   "Chaliye, channel badalte hain"
+  ],
+  [
+   3.1,
+   "Channel 1: Google ka Nano Banana 3"
+  ],
+  [
+   6.0,
+   "photo ko layers mein todta hai"
+  ],
+  [
+   8.1,
+   "Channel 2: Gemini for Home"
+  ],
+  [
+   10.4,
+   "early access, ab India mein"
+  ],
+  [
+   11.4,
+   "Channel 3: Claude Duet"
+  ],
+  [
+   14.6,
+   "bina waitlist, 150+ deshon mein"
+  ],
+  [
+   17.6,
+   "Channel 4: ChatGPT ki purani voice band"
+  ],
+  [
+   21.1,
+   "ab GPT-Live"
+  ],
+  [
+   22.1,
+   "Channel 5: AI wale gaane"
+  ],
+  [
+   24.5,
+   "YouTube ne subscription ka paisa roka"
+  ],
+  [
+   27.1,
+   "aur Tidal ne gaane hataye"
+  ],
+  [
+   29.0,
+   "Kaunsi khabar sabse kaam ki lagi?"
+  ],
+  [
+   31.4,
+   "Save kar lijiye"
+  ]
+ ],
+ "chans": [
+  {
+   "a": 0,
+   "b": 3.1,
+   "kind": "on",
+   "title": "AI NEWS TV",
+   "sub": "is hafte ki 5 khabrein"
+  },
+  {
+   "a": 3.1,
+   "b": 8.1,
+   "kind": "card",
+   "ch": "01",
+   "emoji": "🍌",
+   "title": "Nano Banana 3",
+   "sub": "photo → layers",
+   "repo": "Nano Banana 3 · Google",
+   "bg": "linear-gradient(135deg,#FF9A5A,#B83B7E)"
+  },
+  {
+   "a": 8.1,
+   "b": 11.4,
+   "kind": "card",
+   "ch": "02",
+   "emoji": "🏠",
+   "title": "Gemini for Home",
+   "sub": "early access: India",
+   "repo": "Gemini for Home · Google",
+   "bg": "linear-gradient(135deg,#4285F4,#6B3FA0)"
+  },
+  {
+   "a": 11.4,
+   "b": 17.6,
+   "kind": "card",
+   "ch": "03",
+   "emoji": "🤖",
+   "title": "Claude Duet",
+   "sub": "no waitlist · 150+ desh",
+   "repo": "Claude Duet · Anthropic",
+   "bg": "linear-gradient(135deg,#C96442,#5A2A1A)"
+  },
+  {
+   "a": 17.6,
+   "b": 22.1,
+   "kind": "card",
+   "ch": "04",
+   "emoji": "🎙️",
+   "title": "GPT-Live",
+   "sub": "purani voice band",
+   "repo": "GPT-Live · ChatGPT",
+   "bg": "linear-gradient(135deg,#10A37F,#0B3D33)"
+  },
+  {
+   "a": 22.1,
+   "b": 29.0,
+   "kind": "card",
+   "ch": "05",
+   "emoji": "🎵",
+   "title": "AI wale gaane",
+   "sub": "YouTube: payout ✕ · Tidal: hataye",
+   "repo": "AI music · YouTube + Tidal",
+   "bg": "linear-gradient(135deg,#FF3D8B,#3B1F6E)"
+  },
+  {
+   "a": 29.0,
+   "b": 99,
+   "kind": "guide"
+  }
+ ]
+}
