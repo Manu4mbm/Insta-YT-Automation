@@ -141,3 +141,9 @@
 - Long-video pipeline (no Remotion): work/goalong/build — build.py (ffmpeg Ken Burns + clip segments), subs.py (ASS via libass;
   Devanagari needs Spacing 0 or shaping breaks), music.py reused with minimal spec. Whisper: use vad_filter + condition_on_previous_text=False.
 - Still open: IG insights permission (instagram_business_manage_insights) missing — owner must re-authorise.
+
+## 2026-12-13/14 — @aiwithdevansh week 14–20 Dec (7 reels, Instagram only)
+- New `src/Kit.tsx` app-style scene kit (layers, fill, sticker, edit, where, date, speaker, path, retire, orb, button, money, stat, pairs, prompt, sim, grid, note) used via shot kind "kit"; RepoTV gained "card" channels + configurable titles; SketchReel index title configurable.
+- Specs specs/w-*.json; voices ~1,980 credits (Fri retaken: first take misread 27 as 87).
+- All 14 files uploaded + verified; 7 posts status `queued`, 13:30 IST daily 14–20 Dec.
+- Calendar sheet: https://claude.ai/artifact/Tefy7HTVp12KsD5MmaodbB. YouTube channel for aiwithdevansh still not linked (Shorts not automatic).
