@@ -6,9 +6,11 @@ import { Card, Tile, Window, Check, Bar, CaptionPill } from "./scenes";
 import { Neon3D } from "./Neon3D";
 import { Flat } from "./Flat";
 import { Kit } from "./Kit";
+import { Mascot, Mood } from "./Mascot";
+import { Pixel, Vhs, Grain, nearCut, vhsJitter, TransKind } from "./Transitions";
 
-export type Shot = { a: number; b: number; kind: "stack" | "checks" | "type" | "compare" | "chat" | "progress" | "cta" | "follow" | "term" | "backup" | "meter" | "lock" | "warn" | "addon" | "three" | "picker" | "save" | "flat" | "kit"; head?: string; sub?: string; items?: string[]; pairs?: [string, string][]; text?: string; reply?: string; lines?: string[]; title?: string; scene?: string; labels?: string[] };
-export type Spec = { endStyle?: "follow" | "save"; slug: string; voice: string; voiceEnd: number; endCard: number; handle: string; keyword: string;
+export type Shot = { a: number; b: number; kind: "stack" | "checks" | "type" | "compare" | "chat" | "progress" | "cta" | "follow" | "term" | "backup" | "meter" | "lock" | "warn" | "addon" | "three" | "picker" | "save" | "flat" | "kit"; head?: string; sub?: string; bot?: Mood; botSay?: string; botX?: number; botY?: number; botSize?: number; items?: string[]; pairs?: [string, string][]; text?: string; reply?: string; lines?: string[]; title?: string; scene?: string; labels?: string[] };
+export type Spec = { trans?: TransKind[]; grain?: boolean; mascot?: boolean; endStyle?: "follow" | "save"; slug: string; voice: string; voiceEnd: number; endCard: number; handle: string; keyword: string;
   captions: [number, string][]; shots: Shot[] };
 
 export const Reel: React.FC<{ spec: Spec }> = ({ spec }) => {
@@ -181,7 +183,20 @@ export const Reel: React.FC<{ spec: Spec }> = ({ spec }) => {
       return <div key={i} style={{ position: "absolute", left: hash("x" + i) * 1080, top: hash("y" + i) * 1920, width: 10, height: 10, borderRadius: 5, background: "#FFF3C4", opacity: tw * 0.8, boxShadow: `0 0 14px ${C.key}` }} />; })}
     <div style={{ position: "absolute", top: 70, width: "100%", textAlign: "center", color: C.key, fontFamily: FONT, fontSize: 40, fontWeight: 800, letterSpacing: 3 }}>{spec.handle}</div>
     {sh?.head && t < spec.voiceEnd && <div style={{ position: "absolute", top: 150, width: "100%", textAlign: "center", fontFamily: FONT, fontSize: (sh.head.replace(/\*/g, "").length > 18 ? 100 : 120), padding: "0 50px", boxSizing: "border-box", fontWeight: 900, lineHeight: 1.05, color: C.ink, opacity: headP, transform: `scale(${0.9 + 0.1 * headP})` }}><Rich s={sh.head} kc={C.key} /></div>}
-    {body}
+    {(() => {
+      const cuts = spec.shots.map((x) => x.a).filter((a) => a > 0).concat([spec.voiceEnd]);
+      const nc = spec.trans && spec.trans.length ? nearCut(t, cuts, spec.trans) : null;
+      const j = nc && nc.kind === "vhs" ? vhsJitter(nc.p, f) : null;
+      const endP = eo(ramp(t, spec.voiceEnd, spec.voiceEnd + 0.5));
+      return <>
+        <AbsoluteFill style={j ? { transform: `translateX(${j.x}px) skewX(${j.skew}deg)`, filter: `hue-rotate(${j.hue}deg) saturate(1.3)` } : undefined}>{body}</AbsoluteFill>
+        {spec.mascot && sh && t < spec.voiceEnd && sh.bot && <Mascot t={t} mood={sh.bot} say={lt > 0.3 && lt < 2.6 ? sh.botSay : undefined} x={sh.botX ?? 905} y={sh.botY ?? 1430} size={sh.botSize ?? 260} enter={(t - sh.a) / 0.35 + (idx > 0 && spec.shots[idx - 1].bot ? 1 : 0)} flip={(sh.botX ?? 905) < 540} />}
+        {spec.mascot && t >= spec.voiceEnd && <Mascot t={t} mood="wink" x={540} y={1500} size={300} enter={endP} />}
+        {nc && nc.kind === "vhs" && <Vhs p={nc.p} f={f} />}
+        {nc && nc.kind === "pixel" && <Pixel p={nc.p} seed={nc.i + 1} />}
+        {spec.grain && <Grain f={f} />}
+      </>;
+    })()}
     {capOn && <CaptionPill text={cap} start={cs} t={t} keyword={spec.keyword} />}
   </AbsoluteFill>;
 };

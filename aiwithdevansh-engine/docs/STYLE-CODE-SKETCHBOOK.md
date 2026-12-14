@@ -25,3 +25,10 @@ Owner asked to study 3 reference reels (all made with Claude Code + MCPs, music 
 - Limits: no photoreal/GPU effects (bloom, ray-traced light); keep objects simple wire forms.
 - Owner found plain neon 3D "cringe" (30 Nov). This style is different (paper + wire + light) and was requested on 3 Dec; show a test before a full render.
 - Only our own wording, objects and layouts — copy the formula, never a reference's video, script or artwork.
+
+## Mascot "Devu" + transitions (added 14 Dec 2026)
+Inspired by the *format* of a style-hopping character video (one consistent character, many looks); nothing copied from it.
+- `src/Mascot.tsx` — Devu: original 2D SVG mascot (violet squircle body, dark visor face with cyan eyes, yellow spark antenna, hover arms, "AI" badge; no wheels, no 3D). Moods: happy, wow, think, wink, point, sad. Optional speech bubble.
+  Use in a Reel spec: `"mascot": true` and per shot `"bot": "<mood>"`, optional `"botSay"`, `"botX"`, `"botY"`, `"botSize"`. End card shows Devu winking.
+- `src/Transitions.tsx` — code transitions on every cut: `"trans": ["pixel", "vhs"]` (cycles). Pixel = coloured block mosaic that covers the cut; VHS = colour bands, scanlines, jitter + "▶ PLAY". `"grain": true` adds light film grain.
+- All off by default, so older specs render unchanged.

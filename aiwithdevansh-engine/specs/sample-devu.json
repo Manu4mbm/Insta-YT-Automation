@@ -1,0 +1,144 @@
+{
+ "slug": "sample-devu",
+ "voice": "w-nano-banana-3.wav",
+ "voiceEnd": 30.1,
+ "endCard": 2.5,
+ "endStyle": "save",
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "captions": [
+  [
+   0,
+   "Gemini mein aaya Nano Banana 3"
+  ],
+  [
+   2.4,
+   "aur ye photo ko layers mein tod deta hai"
+  ],
+  [
+   5.3,
+   "Ek photo dijiye"
+  ],
+  [
+   6.7,
+   "background, objects aur text"
+  ],
+  [
+   9.1,
+   "sab alag-alag layers mein"
+  ],
+  [
+   11.6,
+   "Peeche jo chhupa tha, wo bhi khud bhar deta hai"
+  ],
+  [
+   14.5,
+   "Sticker ya logo chahiye?"
+  ],
+  [
+   15.9,
+   "Seedha transparent background ke saath"
+  ],
+  [
+   18.6,
+   "Sirf ek cheez badalni hai?"
+  ],
+  [
+   20.5,
+   "Poori image dobara nahi banegi"
+  ],
+  [
+   22.3,
+   "sirf wahi cheez badlegi"
+  ],
+  [
+   24.5,
+   "Gemini app aur Google Search mein"
+  ],
+  [
+   26.6,
+   "sabke liye aa chuka hai"
+  ],
+  [
+   27.3,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 5.3,
+   "kind": "kit",
+   "head": "Nano Banana *3*",
+   "scene": "note",
+   "items": [
+    "🍌"
+   ],
+   "text": "Gemini ka naya image model",
+   "sub": "photo → layers",
+   "bot": "wow",
+   "botSay": "Naya aaya!"
+  },
+  {
+   "a": 5.3,
+   "b": 11.6,
+   "kind": "kit",
+   "head": "Ek photo, *3 layers*",
+   "scene": "layers",
+   "bot": "point",
+   "botSay": "Dekho!"
+  },
+  {
+   "a": 11.6,
+   "b": 14.5,
+   "kind": "kit",
+   "head": "Peeche ka *khud bhare*",
+   "scene": "fill",
+   "bot": "think"
+  },
+  {
+   "a": 14.5,
+   "b": 18.6,
+   "kind": "kit",
+   "head": "*Transparent* background",
+   "scene": "sticker",
+   "bot": "happy",
+   "botSay": "Sticker ready!"
+  },
+  {
+   "a": 18.6,
+   "b": 24.5,
+   "kind": "kit",
+   "head": "Sirf *ek cheez* badlo",
+   "scene": "edit",
+   "bot": "wink"
+  },
+  {
+   "a": 24.5,
+   "b": 27.3,
+   "kind": "kit",
+   "head": "Kahan *milega*?",
+   "scene": "where",
+   "items": [
+    "Gemini app",
+    "Google Search"
+   ],
+   "sub": "Sabke liye",
+   "bot": "point",
+   "botSay": "Sabke liye!",
+   "botX": 180
+  },
+  {
+   "a": 27.3,
+   "b": 30.1,
+   "kind": "save",
+   "head": ""
+  }
+ ],
+ "mascot": true,
+ "grain": true,
+ "trans": [
+  "pixel",
+  "vhs"
+ ]
+}
