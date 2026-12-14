@@ -13,12 +13,12 @@ import { KT } from "./Kit";
 import { CAP } from "./scenes";
 
 export type Shot = { a: number; b: number; kind: "stack" | "checks" | "type" | "compare" | "chat" | "progress" | "cta" | "follow" | "term" | "backup" | "meter" | "lock" | "warn" | "addon" | "three" | "picker" | "save" | "flat" | "kit"; head?: string; sub?: string; bot?: Mood; botSay?: string; botX?: number; botY?: number; botSize?: number; items?: string[]; pairs?: [string, string][]; text?: string; reply?: string; lines?: string[]; title?: string; scene?: string; labels?: string[] };
-export type Spec = { theme?: "pop"; trans?: TransKind[]; grain?: boolean; mascot?: boolean; endStyle?: "follow" | "save"; slug: string; voice: string; voiceEnd: number; endCard: number; handle: string; keyword: string;
+export type Spec = { theme?: "pop" | "classic"; trans?: TransKind[]; grain?: boolean; mascot?: boolean; endStyle?: "follow" | "save"; slug: string; voice: string; voiceEnd: number; endCard: number; handle: string; keyword: string;
   captions: [number, string][]; shots: Shot[] };
 
 export const Reel: React.FC<{ spec: Spec }> = ({ spec }) => {
   const f = useCurrentFrame(), t = f / 30;
-  const pop = spec.theme === "pop";
+  const pop = (spec.theme ?? "pop") === "pop"; // pop is the default since 14 Dec 2026; "classic" = old dark look
   CAP.pop = pop;
   Object.assign(KT, pop ? { panel: "#17112B", solid: "#17112B", border: `5px solid ${INK}`, shadow: `10px 10px 0 ${INK}`, text: `4px 4px 0 ${INK}` } : { panel: "rgba(255,255,255,0.07)", solid: "#14141C", border: "2px solid rgba(255,255,255,0.16)", shadow: "none", text: "none" });
   const idx = spec.shots.findIndex((s) => t >= s.a && t < s.b);
@@ -194,15 +194,16 @@ export const Reel: React.FC<{ spec: Spec }> = ({ spec }) => {
     {!pop && sh?.head && t < spec.voiceEnd && <div style={{ position: "absolute", top: 150, width: "100%", textAlign: "center", fontFamily: FONT, fontSize: (sh.head.replace(/\*/g, "").length > 18 ? 100 : 120), padding: "0 50px", boxSizing: "border-box", fontWeight: 900, lineHeight: 1.05, color: C.ink, opacity: headP, transform: `scale(${0.9 + 0.1 * headP})` }}><Rich s={sh.head} kc={C.key} /></div>}
     {(() => {
       const cuts = spec.shots.map((x) => x.a).filter((a) => a > 0).concat([spec.voiceEnd]);
-      const nc = spec.trans && spec.trans.length ? nearCut(t, cuts, spec.trans) : null;
+      const trans = spec.trans ?? (pop ? (["slab", "iris", "slab", "vhs"] as TransKind[]) : []);
+      const nc = trans.length ? nearCut(t, cuts, trans) : null;
       const j = nc && nc.kind === "vhs" ? vhsJitter(nc.p, f) : null;
       const endP = eo(ramp(t, spec.voiceEnd, spec.voiceEnd + 0.5));
       const pu = pop && sh && t < spec.voiceEnd ? punch(lt) : { s: 1, r: 0 };
       const nextCol = nc ? POPS[(nc.i + 1) % POPS.length] : POPS[0];
       return <>
         <AbsoluteFill style={j ? { transform: `translateX(${j.x}px) skewX(${j.skew}deg)`, filter: `hue-rotate(${j.hue}deg) saturate(1.3)` } : { transform: `scale(${pu.s}) rotate(${pu.r}deg)` }}>{body}</AbsoluteFill>
-        {spec.mascot && sh && t < spec.voiceEnd && sh.bot && <Mascot t={t} mood={sh.bot} say={lt > 0.3 && lt < 2.6 ? sh.botSay : undefined} x={sh.botX ?? 905} y={sh.botY ?? 1430} size={sh.botSize ?? 260} enter={(t - sh.a) / 0.35 + (idx > 0 && spec.shots[idx - 1].bot ? 1 : 0)} flip={(sh.botX ?? 905) < 540} />}
-        {spec.mascot && t >= spec.voiceEnd && <Mascot t={t} mood="wink" x={540} y={1500} size={300} enter={endP} />}
+        {(spec.mascot ?? pop) && sh && t < spec.voiceEnd && <Mascot t={t} mood={sh.bot ?? "happy"} say={lt > 0.3 && lt < 2.6 ? sh.botSay : undefined} x={sh.botX ?? 905} y={sh.botY ?? 1430} size={sh.botSize ?? 260} enter={(t - sh.a) / 0.35 + (idx > 0 ? 1 : 0)} flip={(sh.botX ?? 905) < 540} />}
+        {(spec.mascot ?? pop) && t >= spec.voiceEnd && <Mascot t={t} mood="wink" x={540} y={1500} size={300} enter={endP} />}
         {nc && nc.kind === "vhs" && <Vhs p={nc.p} f={f} />}
         {nc && nc.kind === "pixel" && <Pixel p={nc.p} seed={nc.i + 1} />}
         {nc && nc.kind === "slab" && <Slab p={nc.p} color={nextCol[0]} color2={nextCol[1]} />}

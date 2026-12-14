@@ -124,5 +124,6 @@
    "kind": "follow",
    "head": ""
   }
- ]
+ ],
+ "theme": "classic"
 }

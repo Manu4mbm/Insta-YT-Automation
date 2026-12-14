@@ -39,3 +39,4 @@ Spec: `"theme": "pop"`, `"trans": ["slab","iris","slab","vhs"]`, `"mascot": true
 - Kit cards become solid with black keylines + hard offset shadow; captions become white pill with black keyline.
 - `src/Transitions.tsx`: + `slab` (diagonal colour slab wipe) and `iris` (circle iris in next shot colour).
 - Built from guidance in open-source repos (read, not copied): iart-ai/motion-skills (MIT; "Energetic" motion preset), Vincentwei1021/video-shotcraft (Apache-2.0; crash-zoom-punch, iris/wipe transition cards), remotion-dev/skills (official Remotion agent skills), charlie947/motion-graphics-skills (MIT).
+- **Default since 14 Dec 2026:** a Reel spec with no `theme` renders in pop, with Devu and slab/iris/VHS transitions. Set `"theme": "classic"` for the old dark look (all reels made before 14 Dec are pinned to classic). Motion skills now live in `aiwithdevansh-engine/.claude/skills` (see SOURCES.md there).

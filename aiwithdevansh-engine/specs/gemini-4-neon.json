@@ -160,5 +160,6 @@
    "head": ""
   }
  ],
- "endStyle": "save"
+ "endStyle": "save",
+ "theme": "classic"
 }
