@@ -7,14 +7,20 @@ import { Neon3D } from "./Neon3D";
 import { Flat } from "./Flat";
 import { Kit } from "./Kit";
 import { Mascot, Mood } from "./Mascot";
-import { Pixel, Vhs, Grain, nearCut, vhsJitter, TransKind } from "./Transitions";
+import { Pixel, Vhs, Grain, nearCut, vhsJitter, TransKind, Slab, Iris } from "./Transitions";
+import { PopBg, PopHead, punch, POPS, INK } from "./Pop";
+import { KT } from "./Kit";
+import { CAP } from "./scenes";
 
 export type Shot = { a: number; b: number; kind: "stack" | "checks" | "type" | "compare" | "chat" | "progress" | "cta" | "follow" | "term" | "backup" | "meter" | "lock" | "warn" | "addon" | "three" | "picker" | "save" | "flat" | "kit"; head?: string; sub?: string; bot?: Mood; botSay?: string; botX?: number; botY?: number; botSize?: number; items?: string[]; pairs?: [string, string][]; text?: string; reply?: string; lines?: string[]; title?: string; scene?: string; labels?: string[] };
-export type Spec = { trans?: TransKind[]; grain?: boolean; mascot?: boolean; endStyle?: "follow" | "save"; slug: string; voice: string; voiceEnd: number; endCard: number; handle: string; keyword: string;
+export type Spec = { theme?: "pop"; trans?: TransKind[]; grain?: boolean; mascot?: boolean; endStyle?: "follow" | "save"; slug: string; voice: string; voiceEnd: number; endCard: number; handle: string; keyword: string;
   captions: [number, string][]; shots: Shot[] };
 
 export const Reel: React.FC<{ spec: Spec }> = ({ spec }) => {
   const f = useCurrentFrame(), t = f / 30;
+  const pop = spec.theme === "pop";
+  CAP.pop = pop;
+  Object.assign(KT, pop ? { panel: "#17112B", solid: "#17112B", border: `5px solid ${INK}`, shadow: `10px 10px 0 ${INK}`, text: `4px 4px 0 ${INK}` } : { panel: "rgba(255,255,255,0.07)", solid: "#14141C", border: "2px solid rgba(255,255,255,0.16)", shadow: "none", text: "none" });
   const idx = spec.shots.findIndex((s) => t >= s.a && t < s.b);
   const sh = spec.shots[idx];
   const lt = sh ? t - sh.a : 0;
@@ -174,6 +180,7 @@ export const Reel: React.FC<{ spec: Spec }> = ({ spec }) => {
 
   return <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
     <Audio src={staticFile(spec.voice)} />
+    {pop ? <PopBg t={t} i={t >= spec.voiceEnd ? spec.shots.length : Math.max(0, idx)} /> : <>
     <AbsoluteFill style={{ background: `linear-gradient(170deg, #120A2E 0%, #0B0614 55%, #06040D 100%)` }} />
     <div style={{ position: "absolute", width: 900, height: 900, left: -300 + Math.sin(t * 0.6) * 80, top: 180 + Math.cos(t * 0.5) * 60, borderRadius: 450, background: `radial-gradient(circle, ${C.cyan}66 0%, transparent 65%)`, filter: "blur(40px)" }} />
     <div style={{ position: "absolute", width: 980, height: 980, right: -380 + Math.cos(t * 0.45) * 70, top: 900 + Math.sin(t * 0.55) * 80, borderRadius: 490, background: `radial-gradient(circle, ${C.magenta}59 0%, transparent 65%)`, filter: "blur(50px)" }} />
@@ -181,19 +188,25 @@ export const Reel: React.FC<{ spec: Spec }> = ({ spec }) => {
     <AbsoluteFill style={{ backgroundImage: `linear-gradient(${C.glassLine} 1px, transparent 1px), linear-gradient(90deg, ${C.glassLine} 1px, transparent 1px)`, backgroundSize: "90px 90px", opacity: 0.35, maskImage: "radial-gradient(circle at 50% 40%, #000 0%, transparent 75%)" }} />
     {Array.from({ length: 30 }).map((_, i) => { const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.4 + i * 1.7));
       return <div key={i} style={{ position: "absolute", left: hash("x" + i) * 1080, top: hash("y" + i) * 1920, width: 10, height: 10, borderRadius: 5, background: "#FFF3C4", opacity: tw * 0.8, boxShadow: `0 0 14px ${C.key}` }} />; })}
-    <div style={{ position: "absolute", top: 70, width: "100%", textAlign: "center", color: C.key, fontFamily: FONT, fontSize: 40, fontWeight: 800, letterSpacing: 3 }}>{spec.handle}</div>
-    {sh?.head && t < spec.voiceEnd && <div style={{ position: "absolute", top: 150, width: "100%", textAlign: "center", fontFamily: FONT, fontSize: (sh.head.replace(/\*/g, "").length > 18 ? 100 : 120), padding: "0 50px", boxSizing: "border-box", fontWeight: 900, lineHeight: 1.05, color: C.ink, opacity: headP, transform: `scale(${0.9 + 0.1 * headP})` }}><Rich s={sh.head} kc={C.key} /></div>}
+    </>}
+    <div style={{ position: "absolute", top: 70, width: "100%", textAlign: "center", color: pop ? INK : C.key, fontFamily: FONT, fontSize: 40, fontWeight: 800, letterSpacing: 3 }}>{spec.handle}</div>
+    {pop && sh?.head && t < spec.voiceEnd && <PopHead head={sh.head} lt={lt} />}
+    {!pop && sh?.head && t < spec.voiceEnd && <div style={{ position: "absolute", top: 150, width: "100%", textAlign: "center", fontFamily: FONT, fontSize: (sh.head.replace(/\*/g, "").length > 18 ? 100 : 120), padding: "0 50px", boxSizing: "border-box", fontWeight: 900, lineHeight: 1.05, color: C.ink, opacity: headP, transform: `scale(${0.9 + 0.1 * headP})` }}><Rich s={sh.head} kc={C.key} /></div>}
     {(() => {
       const cuts = spec.shots.map((x) => x.a).filter((a) => a > 0).concat([spec.voiceEnd]);
       const nc = spec.trans && spec.trans.length ? nearCut(t, cuts, spec.trans) : null;
       const j = nc && nc.kind === "vhs" ? vhsJitter(nc.p, f) : null;
       const endP = eo(ramp(t, spec.voiceEnd, spec.voiceEnd + 0.5));
+      const pu = pop && sh && t < spec.voiceEnd ? punch(lt) : { s: 1, r: 0 };
+      const nextCol = nc ? POPS[(nc.i + 1) % POPS.length] : POPS[0];
       return <>
-        <AbsoluteFill style={j ? { transform: `translateX(${j.x}px) skewX(${j.skew}deg)`, filter: `hue-rotate(${j.hue}deg) saturate(1.3)` } : undefined}>{body}</AbsoluteFill>
+        <AbsoluteFill style={j ? { transform: `translateX(${j.x}px) skewX(${j.skew}deg)`, filter: `hue-rotate(${j.hue}deg) saturate(1.3)` } : { transform: `scale(${pu.s}) rotate(${pu.r}deg)` }}>{body}</AbsoluteFill>
         {spec.mascot && sh && t < spec.voiceEnd && sh.bot && <Mascot t={t} mood={sh.bot} say={lt > 0.3 && lt < 2.6 ? sh.botSay : undefined} x={sh.botX ?? 905} y={sh.botY ?? 1430} size={sh.botSize ?? 260} enter={(t - sh.a) / 0.35 + (idx > 0 && spec.shots[idx - 1].bot ? 1 : 0)} flip={(sh.botX ?? 905) < 540} />}
         {spec.mascot && t >= spec.voiceEnd && <Mascot t={t} mood="wink" x={540} y={1500} size={300} enter={endP} />}
         {nc && nc.kind === "vhs" && <Vhs p={nc.p} f={f} />}
         {nc && nc.kind === "pixel" && <Pixel p={nc.p} seed={nc.i + 1} />}
+        {nc && nc.kind === "slab" && <Slab p={nc.p} color={nextCol[0]} color2={nextCol[1]} />}
+        {nc && nc.kind === "iris" && <Iris p={nc.p} color={nextCol[0]} />}
         {spec.grain && <Grain f={f} />}
       </>;
     })()}

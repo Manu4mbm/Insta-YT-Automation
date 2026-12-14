@@ -45,12 +45,13 @@ export const Bar: React.FC<{ lt: number; at: number; to: number }> = ({ lt, at, 
 );
 
 // Caption pill, word by word; keyword in key colour
+export const CAP = { pop: false };
 export const CaptionPill: React.FC<{ text: string; start: number; t: number; keyword: string }> = ({ text, start, t, keyword }) => {
   const words = text.split(" ");
   return <div style={{ position: "absolute", left: 0, right: 0, top: 1600, display: "flex", justifyContent: "center" }}>
-    <div style={{ background: "rgba(10,6,20,0.85)", borderRadius: 60, padding: "26px 48px", fontFamily: FONT, fontSize: 60, fontWeight: 800, color: C.ink, textAlign: "center", maxWidth: 940, boxShadow: `0 0 40px ${C.magenta}55` }}>
+    <div style={CAP.pop ? { background: "#FFFFFF", borderRadius: 26, padding: "22px 44px", fontFamily: FONT, fontSize: 62, fontWeight: 900, color: "#0B0614", textAlign: "center", maxWidth: 940, border: "6px solid #0B0614", boxShadow: "10px 10px 0 #0B0614" } : { background: "rgba(10,6,20,0.85)", borderRadius: 60, padding: "26px 48px", fontFamily: FONT, fontSize: 60, fontWeight: 800, color: C.ink, textAlign: "center", maxWidth: 940, boxShadow: `0 0 40px ${C.magenta}55` }}>
       {words.map((w, i) => { const pop = clamp((t - start - i * 0.12) / 0.12);
         const isKey = w.replace(/[^A-Za-z]/g, "") === keyword;
-        return <span key={i} style={{ display: "inline-block", marginRight: 14, opacity: pop, transform: `scale(${0.7 + 0.3 * bk(pop)})`, color: isKey ? C.key : C.ink }}>{w}</span>; })}
+        return <span key={i} style={{ display: "inline-block", marginRight: 14, opacity: pop, transform: `scale(${0.7 + 0.3 * bk(pop)})`, color: isKey ? (CAP.pop ? "#E0157A" : C.key) : (CAP.pop ? "#0B0614" : C.ink) }}>{w}</span>; })}
     </div></div>;
 };

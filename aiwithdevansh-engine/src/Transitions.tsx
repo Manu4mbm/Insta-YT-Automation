@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 
 // Code-built transitions placed on shot boundaries, plus a light film grain.
 const rnd = (i: number, k: number) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
-export type TransKind = "pixel" | "vhs" | "none";
+export type TransKind = "pixel" | "vhs" | "slab" | "iris" | "none";
 export const HALF = 0.28; // seconds before/after a cut
 
 // p runs 0 → 1 across the cut; 0.5 is the cut itself
@@ -48,4 +48,27 @@ export const Grain: React.FC<{ f: number; o?: number }> = ({ f, o = 0.07 }) => <
 export const nearCut = (t: number, cuts: number[], kinds: TransKind[]) => {
   for (let i = 0; i < cuts.length; i++) { const c = cuts[i]; if (t > c - HALF && t < c + HALF) return { kind: kinds[i % kinds.length], p: (t - (c - HALF)) / (2 * HALF), i }; }
   return null;
+};
+
+const io = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c < 0.5 ? 16 * c ** 5 : 1 - Math.pow(-2 * c + 2, 5) / 2; };
+// diagonal colour slab with a black leading edge: sweeps in, covers the cut, sweeps out the other side
+export const Slab: React.FC<{ p: number; color: string; color2: string }> = ({ p, color, color2 }) => {
+  const x = -1700 + io(p) * 3400;
+  return <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+    <div style={{ position: "absolute", top: -600, height: 3100, width: 1500, left: x - 200, transform: "rotate(18deg)", background: "#0B0614" }} />
+    <div style={{ position: "absolute", top: -600, height: 3100, width: 1300, left: x - 100, transform: "rotate(18deg)", background: color }} />
+    <div style={{ position: "absolute", top: -600, height: 3100, width: 260, left: x + 1000, transform: "rotate(18deg)", background: color2 }} />
+    {Array.from({ length: 10 }).map((_, i) => <div key={i} style={{ position: "absolute", left: x + 1300 + rnd(i, 4) * 300, top: rnd(i, 5) * 1920, width: 180 + rnd(i, 6) * 260, height: 10, borderRadius: 5, background: "#0B0614", opacity: 1 - Math.abs(p - 0.5) * 2 }} />)}
+  </AbsoluteFill>;
+};
+// circle iris in the next shot's colour: opens from the centre, then opens onward to reveal
+export const Iris: React.FC<{ p: number; color: string }> = ({ p, color }) => {
+  const r1 = io(Math.min(1, p * 2)) * 1300; // fill circle grows to cover
+  const r2 = p < 0.5 ? 0 : io((p - 0.5) * 2) * 1300; // hole grows to reveal
+  if (p >= 1) return null;
+  return <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <defs><mask id="irisM"><rect width={1080} height={1920} fill="#fff" /><circle cx={540} cy={960} r={r2} fill="#000" /></mask></defs>
+      <circle cx={540} cy={960} r={r1} fill={color} stroke="#0B0614" strokeWidth={18} mask="url(#irisM)" />
+    </svg></AbsoluteFill>;
 };

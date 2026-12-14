@@ -9,6 +9,7 @@ const r = (lt: number, a: number, b: number) => eo((lt - a) / (b - a));
 const G = "linear-gradient(90deg,#4285F4,#9B72CB,#D96570)";
 const MONO = "'JetBrains Mono'";
 
+export const KT = { panel: "rgba(255,255,255,0.07)", solid: "#14141C", border: "2px solid rgba(255,255,255,0.16)", shadow: "none" as string, text: "none" as string };
 export type KitShot = { scene?: string; text?: string; sub?: string; items?: string[]; pairs?: [string, string][]; delay?: number; pace?: number };
 
 const Phone: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 470 }) => (
@@ -17,7 +18,7 @@ const Phone: React.FC<{ children: React.ReactNode; top?: number }> = ({ children
     <div style={{ height: 70, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 46px", fontSize: 28, color: "#9AA0A6" }}><span>13:30</span><span>▮▮▮ ◔</span></div>
     {children}
   </div>);
-const Box: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 560 }) => <div style={{ position: "absolute", left: 90, right: 90, top, fontFamily: FONT, color: C.ink }}>{children}</div>;
+const Box: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 560 }) => <div style={{ position: "absolute", left: 90, right: 90, top, fontFamily: FONT, color: C.ink, textShadow: KT.text }}>{children}</div>;
 const Spark: React.FC<{ size: number; t: number }> = ({ size, t }) => <div style={{ width: size, height: size, background: G, transform: `rotate(${t * 40}deg)`, clipPath: "polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%)" }} />;
 const checker = { backgroundColor: "#fff", backgroundImage: "linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%)", backgroundSize: "40px 40px", backgroundPosition: "0 0,20px 20px" };
 
@@ -72,7 +73,7 @@ export const Kit: React.FC<{ sh: KitShot; lt: number; t: number }> = ({ sh, lt, 
   if (s === "where") { // where it is available: app chips
     return <Box top={640}><div style={{ display: "flex", flexDirection: "column", gap: 34, alignItems: "center" }}>
       {items.map((x, i) => { const p = r(lt, 0.2 + i * 0.35, 0.6 + i * 0.35);
-        return <div key={x} style={{ width: 760, padding: "38px 44px", borderRadius: 40, background: "rgba(255,255,255,0.07)", border: "2px solid rgba(255,255,255,0.16)", display: "flex", alignItems: "center", gap: 30, opacity: p, transform: `translateX(${(1 - p) * 200}px)` }}>
+        return <div key={x} style={{ width: 760, padding: "38px 44px", borderRadius: 40, background: KT.panel, border: KT.border, boxShadow: KT.shadow, display: "flex", alignItems: "center", gap: 30, opacity: p, transform: `translateX(${(1 - p) * 200}px)` }}>
           <Spark size={70} t={t + i} /><span style={{ fontSize: 56, fontWeight: 800 }}>{x}</span><span style={{ marginLeft: "auto", fontSize: 50, color: C.lime }}>✓</span></div>; })}
       {sh.sub && <div style={{ fontSize: 44, color: C.key, fontWeight: 800, marginTop: 20, opacity: r(lt, 1.6, 2.0) }}>{sh.sub}</div>}
     </div></Box>;
@@ -111,7 +112,7 @@ export const Kit: React.FC<{ sh: KitShot; lt: number; t: number }> = ({ sh, lt, 
       </div></Phone>;
   }
   if (s === "lang") { // language list with a missing item
-    return <Box top={620}><div style={{ background: "#14141C", border: "2px solid rgba(255,255,255,0.14)", borderRadius: 40, padding: "34px 40px" }}>
+    return <Box top={620}><div style={{ background: KT.solid, border: KT.border, boxShadow: KT.shadow, borderRadius: 40, padding: "34px 40px" }}>
       <div style={{ fontSize: 36, color: C.mute, marginBottom: 20 }}>{sh.sub ?? "Languages"}</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>{items.map((x, i) => <span key={x} style={{ fontSize: 40, padding: "12px 24px", borderRadius: 24, background: "rgba(255,255,255,0.08)", opacity: r(lt, 0.1 + i * 0.08, 0.3 + i * 0.08) }}>{x}</span>)}</div>
       <div style={{ marginTop: 40, fontSize: 60, fontWeight: 900, color: "#F28B82", opacity: r(lt, 1.4, 1.8), transform: `scale(${bk(r(lt, 1.4, 1.8))})`, transformOrigin: "left" }}>{sh.text ?? "Hindi ✕ abhi nahi"}</div>
@@ -120,7 +121,7 @@ export const Kit: React.FC<{ sh: KitShot; lt: number; t: number }> = ({ sh, lt, 
   if (s === "retire") { // old items stamped RETIRED, new one slides in
     const st = bk(r(lt, sh.delay ?? 0.9, (sh.delay ?? 0.9) + 0.4)), nw = r(lt, 2.0, 2.6);
     return <Box top={600}>
-      {items.map((x, i) => <div key={x} style={{ position: "relative", padding: "40px 44px", borderRadius: 36, background: "#1A1A22", marginTop: i ? 26 : 0, fontSize: 52, fontWeight: 800, color: C.mute, opacity: 1 - nw * 0.5 }}>🎙️ {x}
+      {items.map((x, i) => <div key={x} style={{ position: "relative", padding: "40px 44px", borderRadius: 36, background: KT.solid, marginTop: i ? 26 : 0, fontSize: 52, fontWeight: 800, color: C.mute, opacity: 1 - nw * 0.5 }}>🎙️ {x}
         <div style={{ position: "absolute", right: 30, top: 26, border: "6px solid #F28B82", color: "#F28B82", borderRadius: 14, padding: "4px 20px", fontSize: 44, fontWeight: 900, transform: `rotate(-8deg) scale(${st})`, opacity: st > 0.05 ? 1 : 0 }}>RETIRED</div></div>)}
       {sh.text && <div style={{ marginTop: 50, padding: "44px", borderRadius: 40, background: "linear-gradient(120deg,#10A37F,#22D3EE)", fontSize: 64, fontWeight: 900, color: "#06140F", opacity: nw, transform: `translateY(${(1 - nw) * 120}px)` }}>✨ {sh.text ?? "New"}{sh.sub && <div style={{ fontSize: 38, fontWeight: 700, marginTop: 8 }}>{sh.sub}</div>}</div>}
     </Box>;
@@ -146,11 +147,11 @@ export const Kit: React.FC<{ sh: KitShot; lt: number; t: number }> = ({ sh, lt, 
   }
   if (s === "money") { // revenue streams with on/off
     return <Box top={600}>
-      <div style={{ padding: "36px 40px", borderRadius: 40, background: "#14141C", border: "2px solid rgba(255,255,255,0.14)", display: "flex", alignItems: "center", gap: 30 }}>
+      <div style={{ padding: "36px 40px", borderRadius: 40, background: KT.solid, border: KT.border, boxShadow: KT.shadow, display: "flex", alignItems: "center", gap: 30 }}>
         <div style={{ width: 150, height: 150, borderRadius: 24, background: "linear-gradient(135deg,#FF3D8B,#7C3AED)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 80 }}>🎵</div>
         <div><div style={{ fontSize: 50, fontWeight: 900 }}>{sh.text ?? "AI Song"}</div><div style={{ fontSize: 34, color: C.mute }}>{sh.sub ?? "100% AI-generated"}</div></div></div>
       {(sh.pairs ?? []).map(([a, b], i) => { const dd = sh.delay ?? 0.8, pp = sh.pace ?? 0.9; const p = r(lt, dd + i * pp, dd + 0.4 + i * pp); const ok = b === "✓";
-        return <div key={a} style={{ marginTop: 34, padding: "34px 40px", borderRadius: 34, display: "flex", alignItems: "center", fontSize: 50, fontWeight: 800, background: ok ? "rgba(163,230,53,0.12)" : "rgba(242,139,130,0.12)", border: `3px solid ${ok ? C.lime : "#F28B82"}`, opacity: p, transform: `translateX(${(1 - p) * -160}px)` }}>
+        return <div key={a} style={{ marginTop: 34, padding: "34px 40px", borderRadius: 34, display: "flex", alignItems: "center", fontSize: 50, fontWeight: 800, background: KT.solid, boxShadow: KT.shadow, border: `3px solid ${ok ? C.lime : "#F28B82"}`, opacity: p, transform: `translateX(${(1 - p) * -160}px)` }}>
           <span>{a}</span><span style={{ marginLeft: "auto", fontSize: 64, color: ok ? C.lime : "#F28B82" }}>{b}</span></div>; })}
     </Box>;
   }
@@ -164,7 +165,7 @@ export const Kit: React.FC<{ sh: KitShot; lt: number; t: number }> = ({ sh, lt, 
   }
   if (s === "pairs") { // list of ✓ / ✕ rows
     return <Box top={640}>{(sh.pairs ?? []).map(([a, b], i) => { const p = r(lt, 0.3 + i * 0.7, 0.7 + i * 0.7); const ok = b === "✓";
-      return <div key={a} style={{ marginTop: i ? 34 : 0, padding: "40px 44px", borderRadius: 36, display: "flex", alignItems: "center", gap: 24, fontSize: 52, fontWeight: 800, background: "rgba(255,255,255,0.07)", border: `3px solid ${ok ? C.lime : "#F28B82"}`, opacity: p, transform: `scale(${0.9 + 0.1 * bk(p)})` }}>
+      return <div key={a} style={{ marginTop: i ? 34 : 0, padding: "40px 44px", borderRadius: 36, display: "flex", alignItems: "center", gap: 24, fontSize: 52, fontWeight: 800, background: KT.panel, border: `3px solid ${ok ? C.lime : "#F28B82"}`, opacity: p, transform: `scale(${0.9 + 0.1 * bk(p)})` }}>
         <span style={{ fontSize: 70, color: ok ? C.lime : "#F28B82" }}>{b}</span>{a}</div>; })}</Box>;
   }
   if (s === "prompt") { // typing a prompt in a chat box
@@ -201,12 +202,12 @@ export const Kit: React.FC<{ sh: KitShot; lt: number; t: number }> = ({ sh, lt, 
   if (s === "grid") { // tiles of examples
     const icons = ["🌊", "🔦", "🪐", "🕰️", "🧲", "🧬"];
     return <Box top={620}><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 30 }}>
-      {items.map((x, i) => { const p = r(lt, 0.2 + i * 0.3, 0.6 + i * 0.3); return <div key={x} style={{ height: 300, borderRadius: 40, background: "rgba(255,255,255,0.07)", border: "2px solid rgba(255,255,255,0.16)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: p, transform: `scale(${0.85 + 0.15 * bk(p)})` }}>
+      {items.map((x, i) => { const p = r(lt, 0.2 + i * 0.3, 0.6 + i * 0.3); return <div key={x} style={{ height: 300, borderRadius: 40, background: KT.panel, border: KT.border, boxShadow: KT.shadow, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: p, transform: `scale(${0.85 + 0.15 * bk(p)})` }}>
         <div style={{ fontSize: 120, transform: `rotate(${Math.sin(t * 2 + i) * 8}deg)` }}>{icons[i % icons.length]}</div><div style={{ fontSize: 46, fontWeight: 800, marginTop: 10 }}>{x}</div></div>; })}</div></Box>;
   }
   if (s === "note") { // simple highlighted note card
     const p = r(lt, 0.2, 0.6);
-    return <Box top={700}><div style={{ padding: "50px 50px", borderRadius: 44, background: "rgba(255,210,63,0.12)", border: `4px solid ${C.key}`, opacity: p, transform: `scale(${0.9 + 0.1 * bk(p)})` }}>
+    return <Box top={700}><div style={{ padding: "50px 50px", borderRadius: 44, background: KT.solid, border: `4px solid ${C.key}`, boxShadow: KT.shadow, opacity: p, transform: `scale(${0.9 + 0.1 * bk(p)})` }}>
       <div style={{ fontSize: 110 }}>{items[0] ?? "💡"}</div>
       <div style={{ fontSize: 64, fontWeight: 900, marginTop: 20, lineHeight: 1.15 }}>{sh.text}</div>
       {sh.sub && <div style={{ fontSize: 42, color: C.mute, marginTop: 20 }}>{sh.sub}</div>}</div></Box>;

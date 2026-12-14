@@ -32,3 +32,10 @@ Inspired by the *format* of a style-hopping character video (one consistent char
   Use in a Reel spec: `"mascot": true` and per shot `"bot": "<mood>"`, optional `"botSay"`, `"botX"`, `"botY"`, `"botSize"`. End card shows Devu winking.
 - `src/Transitions.tsx` — code transitions on every cut: `"trans": ["pixel", "vhs"]` (cycles). Pixel = coloured block mosaic that covers the cut; VHS = colour bands, scanlines, jitter + "▶ PLAY". `"grain": true` adds light film grain.
 - All off by default, so older specs render unchanged.
+
+## "Pop" theme (added 14 Dec 2026) — sharp, crisp, vibrant
+Spec: `"theme": "pop"`, `"trans": ["slab","iris","slab","vhs"]`, `"mascot": true`.
+- `src/Pop.tsx`: bright saturated gradient per shot (6 pairs), moving diagonal stripes, halftone, drifting outline shapes; headline words slam in with overshoot, key words on black sticker; crash-zoom punch at each shot start.
+- Kit cards become solid with black keylines + hard offset shadow; captions become white pill with black keyline.
+- `src/Transitions.tsx`: + `slab` (diagonal colour slab wipe) and `iris` (circle iris in next shot colour).
+- Built from guidance in open-source repos (read, not copied): iart-ai/motion-skills (MIT; "Energetic" motion preset), Vincentwei1021/video-shotcraft (Apache-2.0; crash-zoom-punch, iris/wipe transition cards), remotion-dev/skills (official Remotion agent skills), charlie947/motion-graphics-skills (MIT).
