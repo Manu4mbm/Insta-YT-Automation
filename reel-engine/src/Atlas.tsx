@@ -118,6 +118,7 @@ export const Atlas: React.FC<{ spec: any }> = (props: any) => {
           <path d={d} fill="url(#gold)" clipPath={`url(#${id})`} /><path d={d} fill="none" stroke={INK} strokeWidth={2.2} clipPath={`url(#${id})`} /></g>;
       })}
       <path d={landD} fill="none" stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
+      {els.filter((e: any) => e.k === "outline" && vis(t, e)).map((e: any, i: number) => <path key={i} d={path(countryGeo(e.country)) ?? ""} fill="none" stroke={INK} strokeWidth={e.w ?? 4} strokeLinejoin="round" opacity={clamp((t - e.t) / 0.5) * fadeOut(t, e)} />)}
       {els.filter((e: any) => e.k === "label" && vis(t, e)).map((e: any, i: number) => {
         const [x, y] = P(e.at); const o = clamp((t - e.t) / 0.5) * fadeOut(t, e);
         return <g key={i} opacity={o}>{e.dot && <circle cx={x} cy={y} r={9} fill={INK} />}
