@@ -18,7 +18,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const future = new Date(p.scheduled_at).getTime() > Date.now() + 60e3;
       const r = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${await ytAccessToken()}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': size, 'X-Upload-Content-Type': 'video/mp4' },
+        headers: { Authorization: `Bearer ${await ytAccessToken(p.account || 'main')}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': size, 'X-Upload-Content-Type': 'video/mp4' },
         body: JSON.stringify({
           snippet: { title: p.title, description: p.description, tags: p.tags, categoryId: p.category_id, defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },
           status: { privacyStatus: future ? 'private' : 'public', ...(future ? { publishAt: new Date(p.scheduled_at).toISOString() } : {}), selfDeclaredMadeForKids: false, containsSyntheticMedia: p.synthetic_media },
@@ -30,8 +30,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
     if (step === 'finish') {
       const extra: string[] = [];
-      if (p.thumbnail_url) { try { await setThumbnail(video, p.thumbnail_url); } catch (e: any) { extra.push(e.message); } }
-      if (p.first_comment && new Date(p.scheduled_at).getTime() <= Date.now()) { try { await yt('POST', 'commentThreads', { part: 'snippet' }, { snippet: { videoId: video, topLevelComment: { snippet: { textOriginal: p.first_comment } } } }); } catch (e: any) { extra.push(`comment: ${e.message}`); } }
+      if (p.thumbnail_url) { try { await setThumbnail(video, p.thumbnail_url, p.account || 'main'); } catch (e: any) { extra.push(e.message); } }
+      if (p.first_comment && new Date(p.scheduled_at).getTime() <= Date.now()) { try { await yt('POST', 'commentThreads', { part: 'snippet' }, { snippet: { videoId: video, topLevelComment: { snippet: { textOriginal: p.first_comment } } } }, p.account || 'main'); } catch (e: any) { extra.push(`comment: ${e.message}`); } }
       await db().from('yt_posts').update({ status: 'uploaded', yt_video_id: video, uploaded_at: new Date().toISOString(), error: extra.join(' | ') || null }).eq('id', id);
       return res.status(200).json({ ok: true, extra });
     }

@@ -23,6 +23,10 @@ export function ytAuthUrl(state: string) {
 }
 export const newState = () => crypto.randomBytes(16).toString('hex');
 
+/** One YouTube login per account. 'main' (India by Bharat) keeps the original setting keys. */
+export const ACCOUNT_RE = /^[a-z0-9_-]{1,40}$/;
+export const ytKey = (base: 'yt_refresh_token' | 'yt_channel', account = 'main') => (account === 'main' ? base : `${base}:${account}`);
+
 async function tokenCall(params: Record<string, string>) {
   const res = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -33,27 +37,29 @@ async function tokenCall(params: Record<string, string>) {
   if (!res.ok) throw new Error(`Google token: ${j.error_description || j.error || res.status}`);
   return j;
 }
-export async function exchangeCode(code: string) {
+export async function exchangeCode(code: string, account = 'main') {
   const j = await tokenCall({ code, grant_type: 'authorization_code', redirect_uri: ytRedirectUri() });
-  if (j.refresh_token) await setSetting('yt_refresh_token', j.refresh_token);
+  if (j.refresh_token) await setSetting(ytKey('yt_refresh_token', account), j.refresh_token);
+  cache.delete(account);
   return j.access_token as string;
 }
-let cached: { token: string; exp: number } | null = null;
-export async function ytAccessToken(): Promise<string> {
-  if (cached && cached.exp > Date.now() + 60e3) return cached.token;
-  const rt = await getSetting('yt_refresh_token');
-  if (!rt) throw new Error('YouTube not connected (open /api/youtube/auth)');
+const cache = new Map<string, { token: string; exp: number }>();
+export async function ytAccessToken(account = 'main'): Promise<string> {
+  const c = cache.get(account);
+  if (c && c.exp > Date.now() + 60e3) return c.token;
+  const rt = await getSetting(ytKey('yt_refresh_token', account));
+  if (!rt) throw new Error(`YouTube not connected for ${account} (open /api/youtube/auth?account=${account})`);
   const j = await tokenCall({ refresh_token: rt, grant_type: 'refresh_token' });
-  cached = { token: j.access_token, exp: Date.now() + (j.expires_in ?? 3600) * 1000 };
-  return cached.token;
+  cache.set(account, { token: j.access_token, exp: Date.now() + (j.expires_in ?? 3600) * 1000 });
+  return j.access_token as string;
 }
 
-export async function yt<T = any>(method: 'GET' | 'POST' | 'PUT', path: string, params: Record<string, string> = {}, body?: unknown): Promise<T> {
+export async function yt<T = any>(method: 'GET' | 'POST' | 'PUT', path: string, params: Record<string, string> = {}, body?: unknown, account = 'main'): Promise<T> {
   const u = new URL(`https://www.googleapis.com/youtube/v3/${path}`);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
   const res = await fetch(u, {
     method,
-    headers: { Authorization: `Bearer ${await ytAccessToken()}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { Authorization: `Bearer ${await ytAccessToken(account)}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   const j: any = await res.json().catch(() => ({}));
@@ -62,7 +68,7 @@ export async function yt<T = any>(method: 'GET' | 'POST' | 'PUT', path: string, 
 }
 
 /** Resumable upload, streamed from a public URL (Supabase Storage). Returns the new video id. */
-export async function uploadFromUrl(videoUrl: string, resource: unknown): Promise<string> {
+export async function uploadFromUrl(videoUrl: string, resource: unknown, account = 'main'): Promise<string> {
   const src = await fetch(videoUrl);
   if (!src.ok || !src.body) throw new Error(`fetch video: HTTP ${src.status}`);
   const len = src.headers.get('content-length');
@@ -71,7 +77,7 @@ export async function uploadFromUrl(videoUrl: string, resource: unknown): Promis
   const init = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${await ytAccessToken()}`,
+      Authorization: `Bearer ${await ytAccessToken(account)}`,
       'Content-Type': 'application/json; charset=UTF-8',
       'X-Upload-Content-Length': len,
       'X-Upload-Content-Type': type,
@@ -93,13 +99,13 @@ export async function uploadFromUrl(videoUrl: string, resource: unknown): Promis
   return j.id as string;
 }
 
-export async function setThumbnail(videoId: string, imageUrl: string) {
+export async function setThumbnail(videoId: string, imageUrl: string, account = 'main') {
   const img = await fetch(imageUrl);
   if (!img.ok) throw new Error(`fetch thumbnail: HTTP ${img.status}`);
   const buf = Buffer.from(await img.arrayBuffer());
   const res = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${await ytAccessToken()}`, 'Content-Type': img.headers.get('content-type') || 'image/jpeg' },
+    headers: { Authorization: `Bearer ${await ytAccessToken(account)}`, 'Content-Type': img.headers.get('content-type') || 'image/jpeg' },
     body: buf,
   });
   if (!res.ok) { const j: any = await res.json().catch(() => ({})); throw new Error(`YT thumbnail: ${j?.error?.message || res.status}`); }
