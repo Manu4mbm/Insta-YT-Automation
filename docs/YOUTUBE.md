@@ -52,4 +52,4 @@ When a reel is queued for IG, also insert a `yt_posts` row (kind=short, same vid
 - `yt_posts.account` routes each upload; the cron only uploads for accounts that are connected (others wait in the queue).
 - Admin status: `/api/admin/youtube?account=aiwithdevansh`.
 - @aiwithdevansh Shorts 16–20 Dec queued (13:30 IST, same file as the IG reel).
-- 15 Dec 2026: channel created — **AI with Devansh**, handle **@ai.withdevansh** (@aiwithdevansh was taken), id UC9uKHDy9fBhiEGB9aDKcIUw. Banner/DP from `aiwithdevansh-engine/src/Brand.tsx` (BrandBanner, BrandDP), description + Instagram link set. OAuth connect for automatic Shorts still pending.
+- 15 Dec 2026: channel created — **AI with Devansh**, handle **@ai.withdevansh** (@aiwithdevansh was taken), id UC9uKHDy9fBhiEGB9aDKcIUw. Banner/DP from `aiwithdevansh-engine/src/Brand.tsx` (BrandBanner, BrandDP), description + Instagram link set. OAuth connected 15 Dec 2026 (aiwithdevansh@gmail.com → channel UC9uKHDy9fBhiEGB9aDKcIUw); Shorts upload automatically.
