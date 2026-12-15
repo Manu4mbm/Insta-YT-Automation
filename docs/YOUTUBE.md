@@ -45,3 +45,10 @@ When a reel is queued for IG, also insert a `yt_posts` row (kind=short, same vid
 - Code deployed (routes: /api/youtube/auth, /api/youtube/callback, /api/cron/youtube, /api/admin/youtube). Cron waits until connected.
 - Pending : Google Cloud project → enable YouTube Data API v3 → OAuth consent (External, publish to Production) → OAuth client (Web, redirect https://{{APP_DOMAIN}}/api/youtube/callback) → Vercel env YT_CLIENT_ID + YT_CLIENT_SECRET → redeploy → open /api/youtube/auth. Then API audit form for public uploads.
 - YT Shorts: reel-1 uploaded 2026-10-24 (r528teM3s4A); reel-2 Sun 25 Oct 13:00 IST; reel-3 Mon 26 Oct 20:30 IST (Shorts best: weekdays 7–11 PM, Sun 11 AM–2 PM).
+
+## Multiple channels (added 15 Dec 2026)
+- One YouTube login per account. `main` (IndiabyBharat) keeps settings keys `yt_refresh_token` / `yt_channel`; other accounts use `yt_refresh_token:<account>` / `yt_channel:<account>`.
+- Connect a channel: open `/api/youtube/auth?account=aiwithdevansh` while signed in to the Google account that owns the channel, and pick that channel.
+- `yt_posts.account` routes each upload; the cron only uploads for accounts that are connected (others wait in the queue).
+- Admin status: `/api/admin/youtube?account=aiwithdevansh`.
+- @aiwithdevansh Shorts 16–20 Dec queued (13:30 IST, same file as the IG reel).
