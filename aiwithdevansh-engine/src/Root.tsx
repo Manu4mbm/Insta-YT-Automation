@@ -2,6 +2,7 @@ import { Test3D } from "./Test3D";
 import { SketchTest } from "./Sketch";
 import { SketchReel } from "./SketchReel";
 import { RepoTV } from "./RepoTV";
+import { BrandDP, BrandBanner } from "./Brand";
 import React from "react";
 import { Composition, continueRender, delayRender, staticFile } from "remotion";
 import { Reel, Spec } from "./Reel";
@@ -19,6 +20,8 @@ export const Root: React.FC = () => (
     <Composition id="Reel" component={Reel as any} fps={30} width={1080} height={1920} durationInFrames={900}
       defaultProps={{ spec: demo as unknown as Spec }}
       calculateMetadata={({ props }: any) => ({ durationInFrames: Math.ceil(((props.spec.voiceEnd ?? 27.6) + (props.spec.endCard ?? 3)) * 30) })} />
+    <Composition id="BrandDP" component={BrandDP} fps={30} width={800} height={800} durationInFrames={1} />
+    <Composition id="BrandBanner" component={BrandBanner} fps={30} width={2048} height={1152} durationInFrames={1} />
     <Composition id="RepoTV" component={RepoTV as any} fps={30} width={1080} height={1920} durationInFrames={900}
       defaultProps={{ spec: { voice: "", voiceEnd: 1, endCard: 0, captions: [], chans: [] } }}
       calculateMetadata={({ props }: any) => ({ durationInFrames: Math.ceil(((props.spec.voiceEnd ?? 40) + (props.spec.endCard ?? 3)) * 30) })} />
