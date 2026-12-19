@@ -90,6 +90,19 @@ export const Sat: React.FC<any> = (props) => {
           {p > 0.98 && <line x1={bx - nx} y1={by - ny} x2={bx + nx} y2={by + ny} stroke="#ffd23a" strokeWidth={8} strokeLinecap="round" />}</g>;
       })}
     </svg>
+    {els.filter((e: any) => e.k === "ghost" && vis(t, e)).map((e: any, i: number) => {
+      const g = geo(e.shape); if (!g) return null; const q = eio(clamp((t - (e.mt ?? e.t)) / (e.d ?? 2.5)));
+      const clat = e.from[1] + (e.to[1] - e.from[1]) * q, clon = e.from[0] + (e.to[0] - e.from[0]) * q; const lift = Math.sin(Math.PI * q);
+      const conv = (r: number[][]) => r.map(([dx, dy]) => { const la = clat + dy / 110.574; return [clon + dx / (111.32 * Math.cos((la * Math.PI) / 180)), la]; });
+      const gm = g.geometry; const coords = gm.type === "Polygon" ? gm.coordinates.map(conv) : gm.coordinates.map((pp: any) => pp.map(conv));
+      const d = path({ type: "Feature", properties: {}, geometry: { type: gm.type, coordinates: coords } } as any) ?? "";
+      const c = COL[e.color ?? "red"]; const a = clamp((t - e.t + 0.3) / 0.3) * fo(t, e); const [lx, ly] = P([clon, clat]);
+      return <React.Fragment key={"g" + i}><svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: a }}>
+        <path d={d} fill="#000" opacity={0.35 * lift} transform={`translate(${lift * 22},${lift * 34})`} />
+        <path d={d} fill={c[0]} transform={`translate(0,${-lift * 10})`} /><path d={d} fill="none" stroke={c[1]} strokeWidth={4} strokeLinejoin="round" transform={`translate(0,${-lift * 10})`} /></svg>
+        {e.label && <div style={{ position: "absolute", left: lx, top: ly - lift * 10, transform: "translate(-50%,-50%)", opacity: a, background: "rgba(20,20,22,.85)", color: "#fff",
+          fontFamily: FONT, fontWeight: 800, fontSize: 36, padding: "6px 20px", borderRadius: 30, border: `2px solid ${c[1]}`, whiteSpace: "nowrap" }}>{e.label}</div>}</React.Fragment>;
+    })}
     {els.filter((e: any) => e.k === "icon" && vis(t, e)).map((e: any, i: number) => {
       let [ix, iy] = e.at ? P(e.at) : e.xy; const lt = t - e.t; const sz = e.size ?? 300;
       if (e.move) { const q = eio(clamp((t - e.move.t) / e.move.d)); const pts = e.move.pts.map(P); const k = q * (pts.length - 1), j = Math.min(pts.length - 2, Math.floor(k)), fr = k - j;
