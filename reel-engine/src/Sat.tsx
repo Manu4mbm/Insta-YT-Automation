@@ -3,7 +3,9 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
 import { geoMercator, geoPath } from "d3-geo";
-import countries from "./engine/sea-countries.json";
+import sea from "./engine/sea-countries.json";
+import extra from "./engine/sat-extra.json";
+const countries = { features: [...(extra as any).features, ...(sea as any).features] };
 
 const W = 1080, H = 1920, FPS = 30;
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -15,7 +17,7 @@ const wy = (lat: number) => { const s = Math.sin((lat * Math.PI) / 180); return 
 const vis = (t: number, e: any) => t >= e.t && (e.out === undefined || t < e.out + 0.3);
 const fo = (t: number, e: any) => (e.out === undefined ? 1 : 1 - clamp((t - e.out) / 0.3));
 const FONT = "Poppins, 'Noto Color Emoji', sans-serif";
-const COL: any = { red: ["rgba(214,48,49,0.58)", "rgba(255,200,200,0.95)"], blue: ["rgba(45,110,240,0.5)", "rgba(190,215,255,0.95)"], grey: ["rgba(110,110,110,0.62)", "rgba(220,220,220,0.9)"] };
+const COL: any = { red: ["rgba(214,48,49,0.58)", "rgba(255,200,200,0.95)"], blue: ["rgba(45,110,240,0.5)", "rgba(190,215,255,0.95)"], grey: ["rgba(110,110,110,0.62)", "rgba(220,220,220,0.9)"], yellow: ["rgba(255,205,40,0.55)", "rgba(255,235,140,1)"], green: ["rgba(40,190,110,0.5)", "rgba(170,255,200,0.95)"], orange: ["rgba(255,140,40,0.5)", "rgba(255,210,160,0.95)"] };
 
 function camAt(cs: any[], t: number) {
   let x = wx(cs[0].c[0]), y = wy(cs[0].c[1]), z = cs[0].z;
@@ -65,7 +67,7 @@ export const Sat: React.FC<any> = (props) => {
       {els.filter((e: any) => e.k === "fill" && vis(t, e)).map((e: any, i: number) => {
         const g = geo(e.country); if (!g) return null; const d = path(g) ?? "";
         const sw = e.until !== undefined && t >= e.until; const c = COL[sw ? e.thenColor : e.color]; const a = clamp((t - e.t) / 0.5) * fo(t, e);
-        const flash = sw ? 1 - clamp((t - e.until) / 0.4) : 0;
+        const flash = sw ? 1 - clamp((t - e.until) / 0.4) : (e.pulse ? 0.5 + 0.5 * Math.sin((t - e.t) * 5) : 0);
         return <g key={i} opacity={a}><path d={d} fill={c[0]} opacity={fz} /><path d={d} fill="none" stroke={c[1]} strokeWidth={2.5 + flash * 6} strokeLinejoin="round" opacity={Math.max(fz, 0.6)} /></g>;
       })}
       {els.filter((e: any) => e.k === "route" && vis(t, e)).map((e: any, i: number) => {
@@ -78,6 +80,14 @@ export const Sat: React.FC<any> = (props) => {
         return <g key={i} opacity={fo(t, e)}><circle cx={cx} cy={cy} r={e.r * p} fill="none" stroke={e.color} strokeWidth={6} />
           <circle cx={cx} cy={cy} r={e.r * (1 + pulse * 0.5)} fill="none" stroke={e.color} strokeWidth={3} opacity={(1 - pulse) * 0.8} />
           <circle cx={cx} cy={cy} r={e.r * p} fill={e.color} opacity={0.14} /></g>;
+      })}
+      {els.filter((e: any) => e.k === "ruler" && vis(t, e)).map((e: any, i: number) => {
+        const [ax, ay] = P(e.a), [bx, by] = P(e.b); const p = eo(clamp((t - e.t) / (e.d ?? 0.9)));
+        const ex = ax + (bx - ax) * p, ey = ay + (by - ay) * p; const L = Math.hypot(bx - ax, by - ay) || 1; const nx = -(by - ay) / L * 26, ny = (bx - ax) / L * 26;
+        return <g key={i} opacity={fo(t, e)}><line x1={ax} y1={ay} x2={ex} y2={ey} stroke="#111" strokeWidth={14} strokeLinecap="round" opacity={0.5} />
+          <line x1={ax} y1={ay} x2={ex} y2={ey} stroke="#ffd23a" strokeWidth={8} strokeLinecap="round" />
+          <line x1={ax - nx} y1={ay - ny} x2={ax + nx} y2={ay + ny} stroke="#ffd23a" strokeWidth={8} strokeLinecap="round" />
+          {p > 0.98 && <line x1={bx - nx} y1={by - ny} x2={bx + nx} y2={by + ny} stroke="#ffd23a" strokeWidth={8} strokeLinecap="round" />}</g>;
       })}
     </svg>
     {els.filter((e: any) => e.k === "icon" && vis(t, e)).map((e: any, i: number) => {
