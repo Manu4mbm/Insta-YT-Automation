@@ -90,6 +90,41 @@ export const Sat: React.FC<any> = (props) => {
           {p > 0.98 && <line x1={bx - nx} y1={by - ny} x2={bx + nx} y2={by + ny} stroke="#ffd23a" strokeWidth={8} strokeLinecap="round" />}</g>;
       })}
     </svg>
+    {els.filter((e: any) => e.k === "night" && vis(t, e)).map((e: any, i: number) => {
+      const q = clamp((t - (e.mt ?? e.t)) / (e.d ?? 10)); let lon = e.from + (e.to - e.from) * q;
+      if (e.keys) { const K = e.keys; lon = K[0][1]; for (let k = 0; k < K.length - 1; k++) if (t >= K[k][0]) lon = t >= K[k + 1][0] ? K[k + 1][1] : K[k][1] + (K[k + 1][1] - K[k][1]) * ((t - K[k][0]) / (K[k + 1][0] - K[k][0])); }
+      const latAt = (yv: number) => (Math.atan(Math.sinh(Math.PI * (1 - 2 * yv))) * 180) / Math.PI;
+      const lt = latAt(y - H / 2 / ws), lb = latAt(y + H / 2 / ws), kk = e.slope ?? 0.45, rl = e.lat ?? 23;
+      const xT = P([lon + kk * (lt - rl), 0])[0], xB = P([lon + kk * (lb - rl), 0])[0], xm = (xT + xB) / 2;
+      const a = (e.op ?? 0.74) * fo(t, e) * clamp((t - e.t) / 0.4); const moving = e.keys ? t < e.keys[e.keys.length - 1][0] : q < 1;
+      return <svg key={"n" + i} width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        <defs><linearGradient id={"ng" + i} gradientUnits="userSpaceOnUse" x1={xm - 170} x2={xm + 8} y1={0} y2={0}><stop offset="0" stopColor="#040920" stopOpacity={a} /><stop offset="1" stopColor="#040920" stopOpacity={0} /></linearGradient>
+        <filter id={"nb" + i}><feGaussianBlur stdDeviation="14" /></filter></defs>
+        <polygon points={`-30000,0 ${xT + 8},0 ${xB + 8},${H} -30000,${H}`} fill={`url(#ng${i})`} />
+        {moving && <line x1={xT} y1={0} x2={xB} y2={H} stroke="#ffc54a" strokeWidth={26} opacity={0.5 * fo(t, e)} filter={`url(#nb${i})`} />}
+        {moving && <line x1={xT} y1={0} x2={xB} y2={H} stroke="#ffe08a" strokeWidth={4} opacity={0.85 * fo(t, e)} />}
+      </svg>;
+    })}
+    {els.filter((e: any) => e.k === "clock" && vis(t, e)).map((e: any, i: number) => {
+      const tm = (s: string) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+      const q = eio(clamp((t - (e.mt ?? e.t)) / (e.d ?? 1.5))); const mins = tm(e.from) + (tm(e.to ?? e.from) - tm(e.from)) * q;
+      const hh = Math.floor(mins / 60), mm = Math.floor(mins % 60); const a = clamp((t - e.t) / 0.35) * fo(t, e); const sc = 0.7 + 0.3 * eo(clamp((t - e.t) / 0.45));
+      const day = e.day !== undefined ? (e.day === true ? 1 : clamp((t - e.day) / 0.8)) : 1; const R = e.r ?? 120;
+      const ha = ((hh % 12) + mm / 60) * 30, ma = mm * 6;
+      return <div key={"c" + i} style={{ position: "absolute", left: e.xy[0], top: e.xy[1], transform: `translate(-50%,-50%) scale(${sc})`, opacity: a, textAlign: "center" }}>
+        <div style={{ width: R * 2, height: R * 2, borderRadius: "50%", position: "relative", margin: "0 auto",
+          background: `radial-gradient(circle at 50% 35%, rgba(${255 - 200 * (1 - day)},${236 - 196 * (1 - day)},${170 - 110 * (1 - day)},1), rgba(${250 - 225 * (1 - day)},${170 - 140 * (1 - day)},${60 - 10 * (1 - day)},1))`,
+          border: "8px solid #fff", boxShadow: `0 10px 40px rgba(0,0,0,.6), 0 0 ${60 * day}px rgba(255,190,60,${0.8 * day})` }}>
+          {[...Array(12)].map((_, k) => <div key={k} style={{ position: "absolute", left: "50%", top: "50%", width: 6, height: k % 3 ? 14 : 26, background: day > 0.5 ? "#3a2400" : "#cfd8ff", transform: `translate(-50%,-50%) rotate(${k * 30}deg) translateY(${-R + 26}px)`, borderRadius: 3 }} />)}
+          <div style={{ position: "absolute", left: "50%", top: "50%", width: 12, height: R * 0.52, background: day > 0.5 ? "#2a1a00" : "#fff", borderRadius: 6, transformOrigin: "50% 100%", transform: `translate(-50%,-100%) rotate(${ha}deg)` }} />
+          <div style={{ position: "absolute", left: "50%", top: "50%", width: 8, height: R * 0.78, background: day > 0.5 ? "#2a1a00" : "#fff", borderRadius: 4, transformOrigin: "50% 100%", transform: `translate(-50%,-100%) rotate(${ma}deg)` }} />
+          <div style={{ position: "absolute", left: "50%", top: "50%", width: 24, height: 24, borderRadius: "50%", background: "#d2342c", transform: "translate(-50%,-50%)" }} />
+          <div style={{ position: "absolute", left: "50%", top: -R * 0.5, transform: "translateX(-50%)", fontSize: R * 0.55 }}>{day > 0.5 ? "☀️" : "🌙"}</div>
+        </div>
+        <div style={{ marginTop: 18, fontFamily: FONT, fontWeight: 900, fontSize: R * 0.62, color: "#fff", textShadow: "0 4px 14px rgba(0,0,0,.9)" }}>{`${hh}:${String(mm).padStart(2, "0")}`}</div>
+        {e.label && <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: R * 0.3, color: "#ffd23a", textShadow: "0 3px 10px rgba(0,0,0,.9)" }}>{e.label}</div>}
+      </div>;
+    })}
     {els.filter((e: any) => e.k === "ghost" && vis(t, e)).map((e: any, i: number) => {
       const g = geo(e.shape); if (!g) return null; const q = eio(clamp((t - (e.mt ?? e.t)) / (e.d ?? 2.5)));
       const clat = e.from[1] + (e.to[1] - e.from[1]) * q, clon = e.from[0] + (e.to[0] - e.from[0]) * q; const lift = Math.sin(Math.PI * q);
