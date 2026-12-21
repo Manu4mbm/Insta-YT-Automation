@@ -1,0 +1,168 @@
+{
+ "slug": "w2-newyear-prompt",
+ "voice": "w2-newyear-prompt.wav",
+ "voiceEnd": 33.05,
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "endCard": 2.5,
+ "endStyle": "save",
+ "theme": "pop",
+ "captions": [
+  [
+   0,
+   "Naye saal ki DP?"
+  ],
+  [
+   0.98,
+   "Editor ki zaroorat nahi"
+  ],
+  [
+   2.5,
+   "bas ek prompt kaafi hai"
+  ],
+  [
+   3.96,
+   "Gemini app kholo, photo daalo"
+  ],
+  [
+   6.42,
+   "aur ye prompt likho"
+  ],
+  [
+   7.58,
+   "Pehla: rooftop pe aatishbaazi"
+  ],
+  [
+   9.8,
+   "peeche shehar ki roshni"
+  ],
+  [
+   11.36,
+   "Doosra: 2026 jalta hua"
+  ],
+  [
+   13.54,
+   "aap 2027 ki taraf"
+  ],
+  [
+   16.72,
+   "Teesra: 90s ka film camera look"
+  ],
+  [
+   19.06,
+   "grain ke saath"
+  ],
+  [
+   20.28,
+   "Zaroori tip:"
+  ],
+  [
+   20.8,
+   "AI aksar saal galat likh deta hai"
+  ],
+  [
+   23.36,
+   "2027 dhyaan se check karo"
+  ],
+  [
+   25.66,
+   "Chehra same chahiye?"
+  ],
+  [
+   28.1,
+   "likho: keep my face exactly the same"
+  ],
+  [
+   31.18,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 3.96,
+   "kind": "kit",
+   "head": "Naye saal ki *DP*",
+   "scene": "fireworks",
+   "sub": "rooftop",
+   "text": "2027",
+   "bot": "wow",
+   "botSay": "2027!"
+  },
+  {
+   "a": 3.96,
+   "b": 7.58,
+   "kind": "kit",
+   "head": "Gemini *+ photo*",
+   "scene": "prompt",
+   "text": "Meri photo ko New Year 2027 look do ✨",
+   "bot": "point"
+  },
+  {
+   "a": 7.58,
+   "b": 11.36,
+   "kind": "kit",
+   "head": "Prompt *1*",
+   "scene": "promptcard",
+   "sub": "PROMPT 1 · ROOFTOP",
+   "text": "Me on a rooftop at midnight, fireworks in the sky, city lights behind me"
+  },
+  {
+   "a": 11.36,
+   "b": 14.3,
+   "kind": "kit",
+   "head": "Prompt *2*: 2026 → 2027",
+   "scene": "fireworks",
+   "sub": "flip",
+   "text": "2027",
+   "bot": "wow"
+  },
+  {
+   "a": 14.3,
+   "b": 16.72,
+   "kind": "kit",
+   "head": "Prompt *2*",
+   "scene": "promptcard",
+   "sub": "PROMPT 2 · YEAR FLIP",
+   "text": "A burning 2026 sign behind me, I walk towards a glowing 2027"
+  },
+  {
+   "a": 16.72,
+   "b": 20.28,
+   "kind": "kit",
+   "head": "Prompt *3*",
+   "scene": "promptcard",
+   "sub": "PROMPT 3 · FILM LOOK",
+   "text": "90s film camera photo, direct flash, soft grain"
+  },
+  {
+   "a": 20.28,
+   "b": 25.66,
+   "kind": "kit",
+   "head": "Zaroori *tip*",
+   "scene": "note",
+   "items": [
+    "⚠️"
+   ],
+   "text": "AI saal galat likh sakta hai",
+   "sub": "2027 dhyaan se check karo",
+   "bot": "think"
+  },
+  {
+   "a": 25.66,
+   "b": 31.18,
+   "kind": "kit",
+   "head": "Chehra *same* rakho",
+   "scene": "promptcard",
+   "sub": "HAR PROMPT KE END MEIN",
+   "text": "Keep my face exactly the same.",
+   "bot": "wink"
+  },
+  {
+   "a": 31.18,
+   "b": 33.05,
+   "kind": "save",
+   "head": ""
+  }
+ ]
+}

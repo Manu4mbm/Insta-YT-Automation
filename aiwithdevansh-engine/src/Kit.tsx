@@ -103,7 +103,7 @@ export const Kit: React.FC<{ sh: KitShot; lt: number; t: number }> = ({ sh, lt, 
     const n = items.length; const d0 = sh.delay ?? 0.3, pc = sh.pace ?? 1.2; const step = lt < d0 ? 0 : Math.min(n + 1, Math.floor((lt - d0) / pc) + 1);
     return <Phone>
       <div style={{ padding: "30px 44px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 40, fontWeight: 800 }}><span style={{ fontSize: 56 }}>🏠</span>Google Home</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 40, fontWeight: 800 }}><span style={{ fontSize: 56 }}>{sh.sub ? "⚙️" : "🏠"}</span>{sh.sub ?? "Google Home"}</div>
         {items.map((x, i) => { const on = step > i; const cur = step === i + 1;
           return <div key={x} style={{ marginTop: 26, padding: "30px 32px", borderRadius: 30, background: cur ? "rgba(138,180,248,0.16)" : "#1E1F24", border: `3px solid ${cur ? "#8AB4F8" : "transparent"}`, display: "flex", alignItems: "center", gap: 22, fontSize: 40, opacity: 0.35 + 0.65 * (on ? 1 : 0) }}>
             <span style={{ width: 54, height: 54, borderRadius: 27, background: on ? "#8AB4F8" : "#3C4043", color: "#0F0F14", fontWeight: 900, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32 }}>{i + 1}</span>{x}
@@ -211,6 +211,126 @@ export const Kit: React.FC<{ sh: KitShot; lt: number; t: number }> = ({ sh, lt, 
       <div style={{ fontSize: 110 }}>{items[0] ?? "💡"}</div>
       <div style={{ fontSize: 64, fontWeight: 900, marginTop: 20, lineHeight: 1.15 }}>{sh.text}</div>
       {sh.sub && <div style={{ fontSize: 42, color: C.mute, marginTop: 20 }}>{sh.sub}</div>}</div></Box>;
+  }
+  if (s === "chapter") { // big faded number + title (numbered list chapters)
+    const p = bk(r(lt, 0.05, 0.45)), q = r(lt, 0.3, 0.7);
+    return <Box top={560}><div style={{ position: "relative", height: 900 }}>
+      <div style={{ position: "absolute", left: -20, top: -40, fontSize: 560, fontWeight: 900, lineHeight: 1, color: "rgba(255,255,255,0.22)", WebkitTextStroke: "8px #0B0614", opacity: 0.85 + 0.1 * Math.sin(t * 2), transform: `scale(${p})`, transformOrigin: "left top" }}>{sh.text}</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 470, opacity: q, transform: `translateY(${(1 - q) * 80}px)` }}>
+        <div style={{ fontSize: 130 }}>{items[0] ?? "✨"}</div>
+        <div style={{ fontSize: 76, fontWeight: 900, lineHeight: 1.1, marginTop: 10 }}>{sh.sub}</div>
+        {items.slice(1).length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 30 }}>{items.slice(1).map((x, i) => <span key={x} style={{ fontSize: 40, fontWeight: 800, padding: "12px 26px", borderRadius: 30, background: KT.solid, border: KT.border, boxShadow: KT.shadow, opacity: r(lt, 0.7 + i * 0.25, 1.0 + i * 0.25) }}>{x}</span>)}</div>}
+      </div></div></Box>;
+  }
+  if (s === "chat") { // messenger chat: items, ">" = me; sub = approval card
+    const d0 = sh.delay ?? 0.3, pc = sh.pace ?? 0.9;
+    return <Phone top={500}>
+      <div style={{ height: 110, background: "#1F2C34", display: "flex", alignItems: "center", gap: 22, padding: "0 30px" }}>
+        <div style={{ width: 70, height: 70, borderRadius: 35, background: "linear-gradient(135deg,#7C5CFF,#22D3EE)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38 }}>✦</div>
+        <div><div style={{ fontSize: 38, fontWeight: 800 }}>{sh.text ?? "Muse"}</div><div style={{ fontSize: 26, color: "#8696A0" }}>online</div></div></div>
+      <div style={{ padding: "26px 28px", background: "#0B141A", height: 860 }}>
+        {items.map((x, i) => { const me = x.startsWith(">"); const p = r(lt, d0 + i * pc, d0 + 0.3 + i * pc);
+          return <div key={i} style={{ display: "flex", justifyContent: me ? "flex-end" : "flex-start", marginTop: 18, opacity: p, transform: `translateY(${(1 - p) * 30}px)` }}>
+            <div style={{ maxWidth: 520, padding: "20px 26px", borderRadius: 26, background: me ? "#005C4B" : "#202C33", fontSize: 34, lineHeight: 1.3 }}>{me ? x.slice(1).trim() : x}</div></div>; })}
+        {sh.sub && (() => { const p = bk(r(lt, d0 + items.length * pc, d0 + 0.4 + items.length * pc)); return <div style={{ marginTop: 26, padding: "26px", borderRadius: 26, background: "#202C33", border: `3px solid ${C.key}`, transform: `scale(${p})`, opacity: p > 0.02 ? 1 : 0 }}>
+          <div style={{ fontSize: 32, fontWeight: 800 }}>🔒 {sh.sub}</div>
+          <div style={{ display: "flex", gap: 20, marginTop: 20 }}><span style={{ flex: 1, textAlign: "center", padding: "16px", borderRadius: 20, background: "#00A884", color: "#0B141A", fontSize: 32, fontWeight: 900 }}>Allow</span><span style={{ flex: 1, textAlign: "center", padding: "16px", borderRadius: 20, background: "#3B4A54", fontSize: 32, fontWeight: 800 }}>Deny</span></div></div>; })()}
+      </div></Phone>;
+  }
+  if (s === "toggle") { // settings rows, the "*" row switches off
+    const off = r(lt, sh.delay ?? 1.4, (sh.delay ?? 1.4) + 0.35);
+    return <Phone top={500}><div style={{ padding: "30px 40px" }}>
+      <div style={{ fontSize: 46, fontWeight: 900 }}>⚙️ {sh.text ?? "Settings"}</div>
+      {items.map((x, i) => { const star = x.startsWith("*"); const on = star ? 1 - off : 1;
+        return <div key={i} style={{ marginTop: 26, padding: "30px 28px", borderRadius: 28, background: "#1E1F24", border: `3px solid ${star ? C.key : "transparent"}`, display: "flex", alignItems: "center", gap: 20, fontSize: 36, opacity: r(lt, 0.1 + i * 0.2, 0.4 + i * 0.2) }}>
+          <span style={{ flex: 1, lineHeight: 1.25 }}>{star ? x.slice(1) : x}</span>
+          <div style={{ width: 110, height: 62, borderRadius: 31, background: on > 0.5 ? "#34C759" : "#4A4A55", position: "relative", flexShrink: 0 }}>
+            <div style={{ position: "absolute", top: 6, left: 6 + 48 * on, width: 50, height: 50, borderRadius: 25, background: "#fff" }} /></div>
+          {star && lt > (sh.delay ?? 1.4) && <span style={{ position: "absolute", right: 60, marginTop: 120, fontSize: 70 }}>👆</span>}</div>; })}
+      {sh.sub && <div style={{ marginTop: 40, fontSize: 36, color: C.lime, fontWeight: 800, opacity: off }}>✓ {sh.sub}</div>}
+    </div></Phone>;
+  }
+  if (s === "versus") { // pairs[0] = names, rest = rows
+    const ps = sh.pairs ?? []; const [h, ...rows] = ps; const d0 = sh.delay ?? 0.5, pc = sh.pace ?? 0.8;
+    const cols = ["#10A37F", "#4285F4"];
+    return <Box top={600}>
+      <div style={{ display: "flex", gap: 24 }}>{(h ?? ["A", "B"]).map((x, i) => <div key={x} style={{ flex: 1, textAlign: "center", padding: "30px 10px", borderRadius: 34, background: cols[i], color: "#fff", fontSize: 54, fontWeight: 900, transform: `translateY(${(1 - bk(r(lt, i * 0.15, 0.4 + i * 0.15))) * -200}px)` }}>{x}</div>)}</div>
+      <div style={{ textAlign: "center", fontSize: 60, fontWeight: 900, color: C.key, margin: "-20px 0 0", position: "relative" }}>VS</div>
+      {rows.map(([a, b], i) => { const p = r(lt, d0 + i * pc, d0 + 0.35 + i * pc);
+        return <div key={i} style={{ display: "flex", gap: 24, marginTop: 22, opacity: p, transform: `scale(${0.9 + 0.1 * bk(p)})` }}>
+          {[a, b].map((x, j) => <div key={j} style={{ flex: 1, padding: "28px 24px", borderRadius: 28, background: KT.solid, border: `3px solid ${x.startsWith("✓") ? C.lime : x.startsWith("✕") ? "#F28B82" : "rgba(255,255,255,0.18)"}`, boxShadow: KT.shadow, fontSize: 38, fontWeight: 800, lineHeight: 1.2, textAlign: "center" }}>{x}</div>)}</div>; })}
+    </Box>;
+  }
+  if (s === "desktop") { // a laptop screen where the cursor moves by itself
+    const pts = [[160, 520], [520, 300], [700, 560], [300, 380], [160, 520]];
+    const k = (lt * 0.6) % (pts.length - 1); const i0 = Math.floor(k), f = eo(k - i0);
+    const cx = pts[i0][0] + (pts[i0 + 1][0] - pts[i0][0]) * f, cy = pts[i0][1] + (pts[i0 + 1][1] - pts[i0][1]) * f;
+    const click = f > 0.92;
+    return <Box top={640}><div style={{ position: "relative", width: 900, height: 620, borderRadius: 30, background: "linear-gradient(135deg,#2B1B5A,#0E2A47)", border: "10px solid #2A2A35", overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,0.5)" }}>
+      <div style={{ height: 40, background: "rgba(0,0,0,0.35)", display: "flex", alignItems: "center", gap: 12, padding: "0 20px" }}>{["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <span key={c} style={{ width: 16, height: 16, borderRadius: 8, background: c }} />)}<span style={{ marginLeft: 20, fontSize: 22, color: "#bbb" }}>{sh.sub ?? ""}</span></div>
+      <div style={{ position: "absolute", left: 80, top: 110, width: 320, height: 200, borderRadius: 18, background: "rgba(255,255,255,0.9)", padding: 20, fontSize: 24, color: "#222" }}>✉️ Mail<div style={{ height: 14, background: "#ddd", borderRadius: 7, marginTop: 18, width: `${40 + 50 * cl(lt / 3)}%` }} /><div style={{ height: 14, background: "#ddd", borderRadius: 7, marginTop: 12, width: "60%" }} /></div>
+      <div style={{ position: "absolute", left: 460, top: 230, width: 360, height: 230, borderRadius: 18, background: "rgba(255,255,255,0.9)", padding: 20, fontSize: 24, color: "#222" }}>📊 Sheet<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6, marginTop: 14 }}>{Array.from({ length: 9 }).map((_, j) => <div key={j} style={{ height: 30, background: j < Math.floor(lt * 2) % 10 ? "#A3E635" : "#e5e5e5", borderRadius: 4 }} />)}</div></div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 14, display: "flex", justifyContent: "center", gap: 18 }}>{["📁", "🌐", "✉️", "📊", "🎵"].map((e) => <span key={e} style={{ width: 64, height: 64, borderRadius: 16, background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38 }}>{e}</span>)}</div>
+      {click && <div style={{ position: "absolute", left: cx - 30, top: cy - 30, width: 60, height: 60, borderRadius: 30, border: `4px solid ${C.key}` }} />}
+      <div style={{ position: "absolute", left: cx, top: cy, fontSize: 60, transform: "rotate(-10deg)", filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.6))" }}>➤</div>
+      {sh.text && <div style={{ position: "absolute", right: 20, top: 60, padding: "10px 24px", borderRadius: 20, background: C.key, color: "#0B0614", fontWeight: 900, fontSize: 32 }}>{sh.text}</div>}
+    </div>
+      {items.length > 0 && <div style={{ display: "flex", gap: 18, marginTop: 34, flexWrap: "wrap" }}>{items.map((x, i) => <span key={x} style={{ fontSize: 40, fontWeight: 800, padding: "14px 28px", borderRadius: 30, background: KT.solid, border: KT.border, boxShadow: KT.shadow, opacity: r(lt, 0.6 + i * 0.4, 0.9 + i * 0.4) }}>{x}</span>)}</div>}
+    </Box>;
+  }
+  if (s === "tasks") { // tasks running in parallel with progress bars
+    const sp = [1.0, 1.5, 2.2, 1.8];
+    return <Box top={600}>
+      <div style={{ display: "flex", alignItems: "center", gap: 24, marginBottom: 30 }}>
+        <div style={{ width: 90, height: 90, borderRadius: 45, background: "radial-gradient(circle at 35% 30%,#E0F7FF,#4285F4 50%,#9B72CB)", transform: `scale(${1 + 0.08 * Math.sin(t * 6)})`, boxShadow: "0 0 50px rgba(66,133,244,0.7)" }} />
+        <div style={{ fontSize: 52, fontWeight: 900 }}>{sh.text ?? "Gemini Live"}</div>
+        {sh.sub && <span style={{ marginLeft: "auto", fontSize: 32, padding: "8px 20px", borderRadius: 20, background: "#F28B82", color: "#0B0614", fontWeight: 900, opacity: r(lt, 1.2, 1.5) }}>{sh.sub}</span>}</div>
+      {items.map((x, i) => { const p = cl((lt - 0.3 - i * 0.25) / (sp[i % 4] + 2.6)); const done = p >= 1;
+        return <div key={x} style={{ marginTop: 24, padding: "28px 30px", borderRadius: 30, background: KT.solid, border: `3px solid ${done ? C.lime : "rgba(255,255,255,0.16)"}`, boxShadow: KT.shadow, opacity: r(lt, 0.1 + i * 0.25, 0.4 + i * 0.25) }}>
+          <div style={{ display: "flex", fontSize: 42, fontWeight: 800 }}><span>{x}</span><span style={{ marginLeft: "auto", color: done ? C.lime : C.mute }}>{done ? "✓" : `${Math.round(p * 100)}%`}</span></div>
+          <div style={{ height: 14, borderRadius: 7, background: "rgba(255,255,255,0.12)", marginTop: 16 }}><div style={{ width: `${p * 100}%`, height: "100%", borderRadius: 7, background: done ? C.lime : "linear-gradient(90deg,#4285F4,#9B72CB)" }} /></div></div>; })}
+    </Box>;
+  }
+  if (s === "bubbles") { // greetings in many scripts
+    const pos = [[40, 0], [470, 60], [120, 250], [520, 300], [60, 500], [460, 560], [250, 760]];
+    const cols = ["#FF3D8B", "#22D3EE", "#A3E635", "#FFD23F", "#7C5CFF", "#FF8A3D", "#14B8A6"];
+    return <Box top={600}><div style={{ position: "relative", height: 980 }}>
+      {items.map((x, i) => { const [x0, y0] = pos[i % pos.length]; const p = bk(r(lt, 0.15 + i * 0.28, 0.5 + i * 0.28)); const [w, l] = x.split("|");
+        return <div key={i} style={{ position: "absolute", left: x0, top: y0 + 8 * Math.sin(t * 2 + i), padding: "26px 36px", borderRadius: "40px 40px 40px 10px", background: cols[i % cols.length], color: "#0B0614", transform: `scale(${p})`, opacity: p > 0.02 ? 1 : 0, boxShadow: "6px 6px 0 #0B0614", border: "4px solid #0B0614" }}>
+          <div style={{ fontSize: 60, fontWeight: 900 }}>{w}</div>{l && <div style={{ fontSize: 28, fontWeight: 800 }}>{l}</div>}</div>; })}
+    </div></Box>;
+  }
+  if (s === "recap") { // all points listed, then they fly into one folder
+    const n = items.length; const fly = r(lt, sh.delay ?? 2.2, (sh.delay ?? 2.2) + 0.8);
+    return <Box top={580}><div style={{ position: "relative", height: 1000 }}>
+      {items.map((x, i) => { const p = r(lt, 0.1 + i * 0.22, 0.4 + i * 0.22);
+        return <div key={x} style={{ position: "absolute", left: 0, right: 0, top: i * 120 * (1 - fly) + fly * 760, padding: "24px 30px", borderRadius: 26, background: KT.solid, border: KT.border, boxShadow: KT.shadow, fontSize: 40, fontWeight: 800, opacity: p * (1 - fly), transform: `scale(${1 - fly * 0.6}) translateX(${(1 - p) * 150}px)` }}>
+          <span style={{ color: C.key, marginRight: 18 }}>{String(i + 1).padStart(2, "0")}</span>{x}</div>; })}
+      <div style={{ position: "absolute", left: 300, top: 640, width: 300, textAlign: "center", opacity: r(lt, (sh.delay ?? 2.2) - 0.3, sh.delay ?? 2.2), transform: `scale(${1 + 0.15 * Math.sin(Math.PI * fly)})` }}>
+        <div style={{ fontSize: 230 }}>📁</div><div style={{ fontSize: 44, fontWeight: 900, color: C.key }}>{sh.text ?? `${n} kaam, ek jagah`}</div></div>
+    </div></Box>;
+  }
+  if (s === "fireworks") { // New Year photo look drawn in code: sub = rooftop | flip | film
+    const st = sh.sub ?? "rooftop";
+    const sky = st === "film" ? "linear-gradient(#5B3A29,#C08552)" : st === "flip" ? "linear-gradient(#1A0B2E,#7A1E3A)" : "linear-gradient(#0B1A3A,#2B1B5A)";
+    const bursts = [[200, 200, "#FFD23F"], [640, 160, "#FF3D8B"], [420, 90, "#22D3EE"], [740, 330, "#A3E635"]];
+    return <Box top={620}><div style={{ position: "relative", width: 900, height: 880, borderRadius: 40, overflow: "hidden", background: sky, border: "8px solid #fff", boxShadow: "0 30px 80px rgba(0,0,0,0.5)", filter: st === "film" ? "sepia(0.45) contrast(1.1)" : "none" }}>
+      {st !== "film" && bursts.map(([x, y, c], i) => { const ph = ((t * 0.7 + i * 0.27) % 1); return <div key={i} style={{ position: "absolute", left: (x as number) - 130 * ph, top: (y as number) - 130 * ph, width: 260 * ph, height: 260 * ph, borderRadius: "50%", border: `6px dotted ${c}`, opacity: 1 - ph }} />; })}
+      {st === "rooftop" && <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 260, display: "flex", alignItems: "flex-end", gap: 8 }}>{[180, 240, 140, 260, 200, 160, 230].map((h, i) => <div key={i} style={{ flex: 1, height: h, background: "#120A24", backgroundImage: "radial-gradient(#FFD23F 2px, transparent 3px)", backgroundSize: "26px 30px" }} />)}</div>}
+      {st === "flip" && <><div style={{ position: "absolute", left: 60, bottom: 260, fontSize: 150, fontWeight: 900, color: "#FF8A3D", opacity: 0.85 - 0.5 * cl(lt / 3), textShadow: "0 0 30px #FF4D2E" }}>2026🔥</div><div style={{ position: "absolute", right: 50, top: 120, fontSize: 170, fontWeight: 900, color: C.key, opacity: r(lt, 0.8, 1.6), textShadow: "0 0 40px #FFD23F" }}>{sh.text ?? "2027"}</div></>}
+      <div style={{ position: "absolute", left: 330, bottom: 80, width: 240, height: 360 }}>
+        <div style={{ width: 130, height: 130, borderRadius: 65, background: "#0B0614", margin: "0 auto" }} /><div style={{ width: 240, height: 230, borderRadius: "110px 110px 20px 20px", background: "#0B0614", marginTop: 10 }} /></div>
+      {st !== "flip" && <div style={{ position: "absolute", left: 0, right: 0, top: st === "film" ? 60 : 380, textAlign: "center", fontSize: 120, fontWeight: 900, color: "#fff", opacity: r(lt, 0.6, 1.2), textShadow: "0 6px 0 rgba(0,0,0,0.3)" }}>{sh.text ?? "2027"}</div>}
+      {st === "film" && <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(0,0,0,0.25) 1px, transparent 1px)", backgroundSize: "6px 6px", opacity: 0.6 }} />}
+      {st === "film" && <div style={{ position: "absolute", right: 30, bottom: 26, fontFamily: MONO, fontSize: 34, color: "#FF9A3D" }}>'99 12 31</div>}
+    </div></Box>;
+  }
+  if (s === "promptcard") { // a big readable prompt to copy
+    const p = r(lt, 0.2, 0.6); const n = Math.floor(cl((lt - 0.4) / 1.6) * (sh.text ?? "").length);
+    return <Box top={640}><div style={{ padding: "44px 44px", borderRadius: 40, background: "#FFFDF5", color: "#1A1033", border: "5px solid #0B0614", boxShadow: "10px 10px 0 #0B0614", opacity: p, transform: `rotate(-1.5deg) scale(${0.9 + 0.1 * bk(p)})` }}>
+      <div style={{ display: "flex", alignItems: "center", fontSize: 34, fontWeight: 900, color: "#7C3AED" }}>{sh.sub ?? "PROMPT"}<span style={{ marginLeft: "auto", padding: "8px 22px", borderRadius: 20, background: "#0B0614", color: C.key, fontSize: 30, opacity: r(lt, 2.0, 2.4) }}>📋 Copy</span></div>
+      <div style={{ fontFamily: MONO, fontSize: 44, lineHeight: 1.35, marginTop: 24, fontWeight: 700 }}>{(sh.text ?? "").slice(0, n)}<span style={{ opacity: n < (sh.text ?? "").length ? Math.floor(t * 3) % 2 : 0 }}>▌</span></div>
+    </div></Box>;
   }
   return null;
 };

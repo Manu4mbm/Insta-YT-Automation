@@ -1,0 +1,203 @@
+{
+ "slug": "w2-skydive-gemini",
+ "voice": "w2-skydive-gemini.wav",
+ "voiceEnd": 36.74,
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "endCard": 2.5,
+ "endStyle": "save",
+ "theme": "pop",
+ "captions": [
+  [
+   0,
+   "Is hafte ka sabse viral AI update"
+  ],
+  [
+   2.12,
+   "AI jo aapka computer khud chalata hai!"
+  ],
+  [
+   4.76,
+   "ChatGPT ne launch kiya Skydive"
+  ],
+  [
+   7.02,
+   "Aap bolo, aur ye Mac pe"
+  ],
+  [
+   9.0,
+   "click, type, sab khud karta hai"
+  ],
+  [
+   11.08,
+   "OpenAI kehta hai: das guna tez"
+  ],
+  [
+   13.68,
+   "Par ek catch hai"
+  ],
+  [
+   14.58,
+   "sirf Pro aur Business Premium plans pe"
+  ],
+  [
+   17.34,
+   "Ab twist:"
+  ],
+  [
+   18.26,
+   "Gemini ki Mac app mein computer use"
+  ],
+  [
+   21.66,
+   "India mein free!"
+  ],
+  [
+   22.54,
+   "Apni alag virtual screen pe kaam"
+  ],
+  [
+   25.32,
+   "aap chunte ho kaunsi apps chhoo sakta hai"
+  ],
+  [
+   28.46,
+   "18+, personal Google account"
+  ],
+  [
+   30.76,
+   "abhi sirf English"
+  ],
+  [
+   32.06,
+   "Dono abhi sirf Mac pe"
+  ],
+  [
+   34.5,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 4.76,
+   "kind": "kit",
+   "head": "Computer *khud* chalega?",
+   "scene": "desktop",
+   "text": "AI chala raha hai",
+   "sub": "",
+   "bot": "wow",
+   "botSay": "Ye kaise?!"
+  },
+  {
+   "a": 4.76,
+   "b": 11.08,
+   "kind": "kit",
+   "head": "ChatGPT *Skydive*",
+   "scene": "desktop",
+   "text": "Skydive",
+   "sub": "ChatGPT · Mac",
+   "items": [
+    "🎙️ Aap bolo",
+    "🖱️ Ye click kare"
+   ],
+   "bot": "point"
+  },
+  {
+   "a": 11.08,
+   "b": 13.68,
+   "kind": "kit",
+   "head": "Kitna *tez*?",
+   "scene": "stat",
+   "text": "10×",
+   "sub": "pehle se tez",
+   "items": [
+    "OpenAI ka daawa"
+   ],
+   "bot": "wow"
+  },
+  {
+   "a": 13.68,
+   "b": 17.34,
+   "kind": "kit",
+   "head": "Ek *catch*",
+   "scene": "note",
+   "items": [
+    "🔒"
+   ],
+   "text": "Sirf Pro + Business Premium",
+   "sub": "ChatGPT ke paid plans",
+   "bot": "sad"
+  },
+  {
+   "a": 17.34,
+   "b": 22.54,
+   "kind": "kit",
+   "head": "*Twist*: Gemini free",
+   "scene": "desktop",
+   "text": "Gemini",
+   "sub": "Gemini · Mac",
+   "items": [
+    "🇮🇳 India mein FREE"
+   ],
+   "bot": "wow",
+   "botSay": "Free!"
+  },
+  {
+   "a": 22.54,
+   "b": 28.46,
+   "kind": "kit",
+   "head": "*Safe* tarika",
+   "scene": "pairs",
+   "pairs": [
+    [
+     "Apni alag virtual screen",
+     "✓"
+    ],
+    [
+     "Aap chuno kaunsi apps",
+     "✓"
+    ],
+    [
+     "Aap dekh / rok sakte ho",
+     "✓"
+    ]
+   ],
+   "bot": "happy"
+  },
+  {
+   "a": 28.46,
+   "b": 34.5,
+   "kind": "kit",
+   "head": "*Faisla*",
+   "scene": "versus",
+   "pairs": [
+    [
+     "Skydive",
+     "Gemini"
+    ],
+    [
+     "Pro plans",
+     "✓ Free (India)"
+    ],
+    [
+     "Mac",
+     "Mac"
+    ],
+    [
+     "Voice + text",
+     "18+ · English"
+    ]
+   ],
+   "delay": 0.4,
+   "pace": 1.0,
+   "bot": "point"
+  },
+  {
+   "a": 34.5,
+   "b": 36.74,
+   "kind": "save",
+   "head": ""
+  }
+ ]
+}

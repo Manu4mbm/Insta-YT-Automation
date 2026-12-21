@@ -1,0 +1,198 @@
+{
+ "slug": "w2-gemini-live",
+ "voice": "w2-gemini-live.wav",
+ "voiceEnd": 33.74,
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "endCard": 2.5,
+ "endStyle": "save",
+ "theme": "pop",
+ "captions": [
+  [
+   0,
+   "Gemini ko call kiya, call kaat diya…"
+  ],
+  [
+   1.62,
+   "phir bhi kaam chalta raha!"
+  ],
+  [
+   3.48,
+   "Naya Gemini Live aa gaya"
+  ],
+  [
+   5.52,
+   "Baat karte-karte, ek saath kai kaam"
+  ],
+  [
+   8.1,
+   "Restaurant dhoondho"
+  ],
+  [
+   9.42,
+   "email ka reply likho"
+  ],
+  [
+   10.88,
+   "aur reminder lagao"
+  ],
+  [
+   11.88,
+   "Sab ek hi baatcheet mein"
+  ],
+  [
+   12.98,
+   "Kaam pura hote hi, khud bata deta hai"
+  ],
+  [
+   16.7,
+   "Camera se kuch dikhao"
+  ],
+  [
+   17.72,
+   "aur Google Sheet bana do"
+  ],
+  [
+   19.48,
+   "Call band, kaam background mein chalu"
+  ],
+  [
+   22.78,
+   "upar progress dikhta hai"
+  ],
+  [
+   24.64,
+   "Android aur iPhone pe free, 18+"
+  ],
+  [
+   27.56,
+   "dheere-dheere sabko mil raha hai"
+  ],
+  [
+   29.06,
+   "Gemini app → Live button"
+  ],
+  [
+   31.8,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 3.48,
+   "kind": "kit",
+   "head": "Ye *kaise*?",
+   "scene": "note",
+   "items": [
+    "📞"
+   ],
+   "text": "Call kaat diya…",
+   "sub": "phir bhi kaam chalu!",
+   "bot": "wow"
+  },
+  {
+   "a": 3.48,
+   "b": 5.52,
+   "kind": "kit",
+   "head": "Naya *Gemini Live*",
+   "scene": "orb",
+   "text": "Gemini Live",
+   "bot": "happy"
+  },
+  {
+   "a": 5.52,
+   "b": 12.98,
+   "kind": "kit",
+   "head": "Ek saath *3 kaam*",
+   "scene": "tasks",
+   "text": "Gemini Live",
+   "items": [
+    "🍽️ Restaurant",
+    "✉️ Email reply",
+    "⏰ Reminder"
+   ],
+   "bot": "point",
+   "botSay": "Sab ek saath!"
+  },
+  {
+   "a": 12.98,
+   "b": 16.7,
+   "kind": "kit",
+   "head": "Khud *update* deta hai",
+   "scene": "note",
+   "items": [
+    "💬"
+   ],
+   "text": "Kaam hote hi, baat ke beech mein batata hai",
+   "bot": "wink"
+  },
+  {
+   "a": 16.7,
+   "b": 19.48,
+   "kind": "kit",
+   "head": "Camera se *Sheet*",
+   "scene": "note",
+   "items": [
+    "📷 → 📊"
+   ],
+   "text": "Dikhao, aur Google Sheet ban jaye",
+   "bot": "wow"
+  },
+  {
+   "a": 19.48,
+   "b": 24.64,
+   "kind": "kit",
+   "head": "Call band, *kaam chalu*",
+   "scene": "tasks",
+   "text": "Background",
+   "sub": "Call ended",
+   "items": [
+    "Restaurant",
+    "Email",
+    "Reminder"
+   ],
+   "bot": "happy"
+  },
+  {
+   "a": 24.64,
+   "b": 29.06,
+   "kind": "kit",
+   "head": "Kise *milega*?",
+   "scene": "pairs",
+   "pairs": [
+    [
+     "Android",
+     "✓"
+    ],
+    [
+     "iPhone",
+     "✓"
+    ],
+    [
+     "Free · 18+",
+     "✓"
+    ]
+   ],
+   "bot": "point"
+  },
+  {
+   "a": 29.06,
+   "b": 31.8,
+   "kind": "kit",
+   "head": "Kaise *chalayein*?",
+   "scene": "where",
+   "items": [
+    "Gemini app kholo",
+    "Live button dabao"
+   ],
+   "bot": "happy"
+  },
+  {
+   "a": 31.8,
+   "b": 33.74,
+   "kind": "save",
+   "head": ""
+  }
+ ]
+}

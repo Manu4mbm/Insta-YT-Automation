@@ -1,0 +1,128 @@
+{
+ "tvTitle": "AI NEWS TV",
+ "tvSub": "is hafte ki 5 khabrein",
+ "guideTitle": "IS HAFTE KI 5 KHABREIN",
+ "voice": "w2-week-recap.wav",
+ "voiceEnd": 28.48,
+ "endCard": 2.8,
+ "captions": [
+  [
+   0,
+   "AI News TV pe aapka swagat!"
+  ],
+  [
+   2.36,
+   "Channel 1: Meta Muse ab India mein"
+  ],
+  [
+   4.68,
+   "iPhone aur WhatsApp pe"
+  ],
+  [
+   6.68,
+   "Channel 2: WhatsApp pe doosre AI agents"
+  ],
+  [
+   9.56,
+   "jaise Instinct, 14 Dec se band"
+  ],
+  [
+   11.82,
+   "Channel 3: ChatGPT Skydive"
+  ],
+  [
+   14.76,
+   "Mac khud chalata hai, Pro plans pe"
+  ],
+  [
+   17.24,
+   "Channel 4: Gemini ka Mac computer use"
+  ],
+  [
+   20.22,
+   "India mein free"
+  ],
+  [
+   21.32,
+   "Channel 5: Claude"
+  ],
+  [
+   22.98,
+   "5 aur Indian bhashaon mein"
+  ],
+  [
+   24.22,
+   "Kaunsi khabar sabse kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "chans": [
+  {
+   "a": 0,
+   "b": 2.36,
+   "kind": "on",
+   "title": "AI NEWS TV",
+   "sub": "is hafte ki 5 khabrein"
+  },
+  {
+   "a": 2.36,
+   "b": 6.68,
+   "kind": "card",
+   "ch": "01",
+   "emoji": "✦",
+   "title": "Meta Muse",
+   "sub": "India: iPhone + WhatsApp",
+   "repo": "Muse · Meta",
+   "bg": "linear-gradient(135deg,#7C5CFF,#1F6FEB)"
+  },
+  {
+   "a": 6.68,
+   "b": 11.82,
+   "kind": "card",
+   "ch": "02",
+   "emoji": "🚫",
+   "title": "WhatsApp",
+   "sub": "doosre AI agents band · 14 Dec",
+   "repo": "Instinct jaise agents · WhatsApp",
+   "bg": "linear-gradient(135deg,#25D366,#0B3D33)"
+  },
+  {
+   "a": 11.82,
+   "b": 17.24,
+   "kind": "card",
+   "ch": "03",
+   "emoji": "🪂",
+   "title": "ChatGPT Skydive",
+   "sub": "Mac khud chalata hai · Pro",
+   "repo": "Skydive · OpenAI",
+   "bg": "linear-gradient(135deg,#10A37F,#0B3D33)"
+  },
+  {
+   "a": 17.24,
+   "b": 21.32,
+   "kind": "card",
+   "ch": "04",
+   "emoji": "💻",
+   "title": "Gemini on Mac",
+   "sub": "computer use · India free",
+   "repo": "Gemini Mac app · Google",
+   "bg": "linear-gradient(135deg,#4285F4,#6B3FA0)"
+  },
+  {
+   "a": 21.32,
+   "b": 24.22,
+   "kind": "card",
+   "ch": "05",
+   "emoji": "🗣️",
+   "title": "Claude voice",
+   "sub": "5 nayi Indian bhashayein",
+   "repo": "Claude · Anthropic",
+   "bg": "linear-gradient(135deg,#C96442,#5A2A1A)"
+  },
+  {
+   "a": 24.22,
+   "b": 99,
+   "kind": "guide"
+  }
+ ],
+ "slug": "w2-week-recap"
+}

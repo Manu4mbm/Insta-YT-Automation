@@ -1,0 +1,145 @@
+{
+ "slug": "w2-year-tricks",
+ "voice": "w2-year-tricks.wav",
+ "voiceEnd": 32.79,
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "endCard": 2.5,
+ "endStyle": "save",
+ "theme": "pop",
+ "captions": [
+  [
+   0,
+   "Saal khatam hone wala hai"
+  ],
+  [
+   1.34,
+   "ye rahe 6 AI tricks"
+  ],
+  [
+   2.86,
+   "jo aaj hi use kar sakte ho"
+  ],
+  [
+   4.92,
+   "1. Gemini mein likho: show me"
+  ],
+  [
+   7.26,
+   "physics ka interactive simulation"
+  ],
+  [
+   9.86,
+   "2. Nano Banana 3: photo → layers"
+  ],
+  [
+   14.3,
+   "3. Meta Muse: WhatsApp pe order, booking"
+  ],
+  [
+   18.12,
+   "4. Gemini Live: ek saath kai kaam"
+  ],
+  [
+   22.06,
+   "5. Claude: Tamil, Telugu, Marathi"
+  ],
+  [
+   26.38,
+   "6. Mac hai? Gemini free mein computer chalayega"
+  ],
+  [
+   30.7,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 4.92,
+   "kind": "kit",
+   "head": "Saal ke *6 tricks*",
+   "scene": "chapter",
+   "text": "6",
+   "sub": "AI tricks, aaj hi try karo",
+   "items": [
+    "🎆"
+   ],
+   "bot": "wow"
+  },
+  {
+   "a": 4.92,
+   "b": 9.86,
+   "kind": "kit",
+   "head": "*1* · Gemini simulation",
+   "scene": "sim",
+   "bot": "point"
+  },
+  {
+   "a": 9.86,
+   "b": 14.3,
+   "kind": "kit",
+   "head": "*2* · Nano Banana 3",
+   "scene": "layers",
+   "bot": "wow"
+  },
+  {
+   "a": 14.3,
+   "b": 18.12,
+   "kind": "kit",
+   "head": "*3* · Meta Muse",
+   "scene": "chat",
+   "text": "Muse",
+   "items": [
+    ">Movie ke 2 ticket book karo",
+    "BookMyShow pe dekh raha hoon…"
+   ],
+   "sub": "Booking confirm karun?",
+   "delay": 0.3,
+   "pace": 0.9
+  },
+  {
+   "a": 18.12,
+   "b": 22.06,
+   "kind": "kit",
+   "head": "*4* · Gemini Live",
+   "scene": "tasks",
+   "text": "Gemini Live",
+   "items": [
+    "🍽️ Restaurant",
+    "✉️ Email",
+    "⏰ Reminder"
+   ],
+   "bot": "happy"
+  },
+  {
+   "a": 22.06,
+   "b": 26.38,
+   "kind": "kit",
+   "head": "*5* · Claude voice",
+   "scene": "bubbles",
+   "items": [
+    "வணக்கம்|Tamil",
+    "నమస్కారం|Telugu",
+    "नमस्कार|Marathi"
+   ],
+   "bot": "wink"
+  },
+  {
+   "a": 26.38,
+   "b": 30.7,
+   "kind": "kit",
+   "head": "*6* · Gemini on Mac",
+   "scene": "desktop",
+   "text": "Gemini",
+   "sub": "Mac · India free",
+   "bot": "point"
+  },
+  {
+   "a": 30.7,
+   "b": 32.79,
+   "kind": "save",
+   "head": ""
+  }
+ ]
+}

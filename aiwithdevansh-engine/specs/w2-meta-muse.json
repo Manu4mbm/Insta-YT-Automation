@@ -1,0 +1,257 @@
+{
+ "slug": "w2-meta-muse",
+ "voice": "w2-meta-muse.wav",
+ "voiceEnd": 37.66,
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "endCard": 2.5,
+ "endStyle": "save",
+ "theme": "pop",
+ "captions": [
+  [
+   0,
+   "Meta ka Muse ab India mein"
+  ],
+  [
+   2.1,
+   "WhatsApp pe!"
+  ],
+  [
+   2.7,
+   "Try karne se pehle"
+  ],
+  [
+   3.6,
+   "ek setting zaroor jaan lo"
+  ],
+  [
+   5.36,
+   "Normal chatbot sirf jawab deta hai"
+  ],
+  [
+   8.32,
+   "Muse kaam karta hai"
+  ],
+  [
+   9.72,
+   "Pehla kaam: Zomato, Swiggy, Blinkit"
+  ],
+  [
+   12.36,
+   "se order"
+  ],
+  [
+   12.82,
+   "Doosra: BookMyShow, MakeMyTrip"
+  ],
+  [
+   15.56,
+   "pe booking"
+  ],
+  [
+   15.88,
+   "Teesra: Gmail mein email"
+  ],
+  [
+   18.78,
+   "Chautha: tracker ya study plan"
+  ],
+  [
+   22.04,
+   "Har purchase ya email se pehle"
+  ],
+  [
+   24.16,
+   "permission maangta hai"
+  ],
+  [
+   25.74,
+   "Ab wo setting:"
+  ],
+  [
+   26.48,
+   "Muse aapki baatcheet se AI train kar sakta hai"
+  ],
+  [
+   30.54,
+   "Settings mein ye option band karo"
+  ],
+  [
+   32.52,
+   "Abhi iPhone aur WhatsApp pe"
+  ],
+  [
+   34.44,
+   "Android jaldi aa raha hai"
+  ],
+  [
+   35.6,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 5.36,
+   "kind": "kit",
+   "head": "Muse *WhatsApp* pe!",
+   "scene": "chat",
+   "text": "Muse",
+   "items": [
+    "Hi! Main aapka Muse hoon 👋",
+    ">Tum kya kar sakte ho?",
+    "Order, booking, email… sab 😎"
+   ],
+   "delay": 0.4,
+   "pace": 1.2,
+   "bot": "wow",
+   "botSay": "India mein aa gaya!"
+  },
+  {
+   "a": 5.36,
+   "b": 9.72,
+   "kind": "kit",
+   "head": "Chatbot vs *Muse*",
+   "scene": "versus",
+   "pairs": [
+    [
+     "Chatbot",
+     "Muse"
+    ],
+    [
+     "Sirf jawab",
+     "✓ Kaam karta hai"
+    ],
+    [
+     "Aap poochho tab",
+     "✓ Khud follow-up"
+    ]
+   ],
+   "delay": 0.8,
+   "pace": 1.1,
+   "bot": "think"
+  },
+  {
+   "a": 9.72,
+   "b": 12.82,
+   "kind": "kit",
+   "head": "Kaam *01*",
+   "scene": "chapter",
+   "text": "01",
+   "sub": "Khana / saaman order",
+   "items": [
+    "🍔",
+    "Zomato",
+    "Swiggy",
+    "Blinkit"
+   ],
+   "bot": "happy"
+  },
+  {
+   "a": 12.82,
+   "b": 15.88,
+   "kind": "kit",
+   "head": "Kaam *02*",
+   "scene": "chapter",
+   "text": "02",
+   "sub": "Movie / travel booking",
+   "items": [
+    "🎟️",
+    "BookMyShow",
+    "MakeMyTrip"
+   ],
+   "bot": "point"
+  },
+  {
+   "a": 15.88,
+   "b": 18.78,
+   "kind": "kit",
+   "head": "Kaam *03*",
+   "scene": "chapter",
+   "text": "03",
+   "sub": "Email likhkar bhejna",
+   "items": [
+    "✉️",
+    "Gmail"
+   ],
+   "bot": "wink"
+  },
+  {
+   "a": 18.78,
+   "b": 22.04,
+   "kind": "kit",
+   "head": "Kaam *04*",
+   "scene": "chapter",
+   "text": "04",
+   "sub": "Tracker ya study plan",
+   "items": [
+    "📋",
+    "Tracker",
+    "Study plan"
+   ],
+   "bot": "happy"
+  },
+  {
+   "a": 22.04,
+   "b": 25.74,
+   "kind": "kit",
+   "head": "Pehle *permission*",
+   "scene": "chat",
+   "text": "Muse",
+   "items": [
+    ">Zomato se biryani order karo",
+    "Cart ready hai ✓"
+   ],
+   "sub": "Order place karun?",
+   "delay": 0.3,
+   "pace": 0.9,
+   "bot": "point",
+   "botSay": "Pehle poochta hai!"
+  },
+  {
+   "a": 25.74,
+   "b": 32.52,
+   "kind": "kit",
+   "head": "Ye setting *band* karo",
+   "scene": "toggle",
+   "text": "Muse Settings",
+   "items": [
+    "Connected apps",
+    "*Meri chats se AI training",
+    "Proactive messages"
+   ],
+   "delay": 4.6,
+   "sub": "Training off",
+   "bot": "think",
+   "botSay": "Ye wali!"
+  },
+  {
+   "a": 32.52,
+   "b": 35.6,
+   "kind": "kit",
+   "head": "Kahan *milega*?",
+   "scene": "pairs",
+   "pairs": [
+    [
+     "iPhone",
+     "✓"
+    ],
+    [
+     "WhatsApp",
+     "✓"
+    ],
+    [
+     "Android: jaldi",
+     "✕"
+    ]
+   ],
+   "bot": "happy"
+  },
+  {
+   "a": 35.6,
+   "b": 37.66,
+   "kind": "save",
+   "head": ""
+  }
+ ]
+}
