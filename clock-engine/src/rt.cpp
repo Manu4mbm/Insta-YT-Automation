@@ -183,9 +183,11 @@ int main(int ac,char**av){ // rt bindir scene W H spp f0 f1 step out(-|prefix) [
   for(int i=0;i<nP;i++){float*l=&pts[((size_t)fi*nP+i)*7];if(l[6]>0)lampf(V(l[0],l[1],l[2]),V(l[3],l[4],l[5]),l[6]);}
   // ---- motion blur
   if(shut>0){const int TS=20;int tw=(W+TS-1)/TS,thh=(H+TS-1)/TS;vector<float> mx(tw*thh,0.f),my(tw*thh,0.f);for(int y=0;y<H;y++)for(int x=0;x<W;x++){int t=(y/TS)*tw+x/TS,i=y*W+x;if(vx[i]*vx[i]+vy[i]*vy[i]>mx[t]*mx[t]+my[t]*my[t]){mx[t]=vx[i];my[t]=vy[i];}}
-   float lim=H*.07f;
+   float lim=H*.07f;int rr=(int)ceilf(lim*.5f/TS)+1;vector<float> bxv(tw*thh,0.f),byv(tw*thh,0.f);
+   #pragma omp parallel for
+   for(int ty=0;ty<thh;ty++)for(int tx=0;tx<tw;tx++){float bm=0;int t0_=ty*tw+tx;for(int b=-rr;b<=rr;b++)for(int a=-rr;a<=rr;a++){int X=tx+a,Y=ty+b;if(X<0||Y<0||X>=tw||Y>=thh)continue;int t=Y*tw+X;float m=mx[t]*mx[t]+my[t]*my[t];if(m<=bm)continue;float reach=min(sqrtf(m),lim)*.5f+TS*.8f;float dd=max(max(abs(a),abs(b))-1,0)*TS;if(dd>reach)continue;bm=m;bxv[t0_]=mx[t];byv[t0_]=my[t];}}
    #pragma omp parallel for schedule(dynamic,8)
-   for(int y=0;y<H;y++)for(int x=0;x<W;x++){int i=y*W+x;float bx=0,by=0,bm=0;int tx=x/TS,ty=y/TS;for(int b=-1;b<=1;b++)for(int a=-1;a<=1;a++){int X=tx+a,Y=ty+b;if(X<0||Y<0||X>=tw||Y>=thh)continue;float m=mx[Y*tw+X]*mx[Y*tw+X]+my[Y*tw+X]*my[Y*tw+X];if(m>bm){bm=m;bx=mx[Y*tw+X];by=my[Y*tw+X];}}
+   for(int y=0;y<H;y++)for(int x=0;x<W;x++){int i=y*W+x;u32 hz=hsh(i*5+fi*131);int tx=min(tw-1,max(0,(int)((x+((hz&255)/255.f-.5f)*TS)/TS))),ty=min(thh-1,max(0,(int)((y+(((hz>>8)&255)/255.f-.5f)*TS)/TS)));float bx=bxv[ty*tw+tx],by=byv[ty*tw+tx],bm=bx*bx+by*by;
     bm=sqrtf(bm);if(bm<1.2f){T[i]=buf[i];continue;}float own=sqrtf(vx[i]*vx[i]+vy[i]*vy[i]);float ux=bx,uy=by;if(own>bm*.35f){ux=vx[i];uy=vy[i];}float um=sqrtf(ux*ux+uy*uy);if(um>lim){ux*=lim/um;uy*=lim/um;um=lim;}int nt=min(26,max(5,(int)(um*.6f)));V s=buf[i];float w=1;Rng r(i*3+fi);float j0=r.f()-.5f;for(int k=0;k<nt;k++){float q=(k+.5f+j0)/nt-.5f;int X=(int)(x+ux*q+.5f),Y=(int)(y+uy*q+.5f);if(X<0||Y<0||X>=W||Y>=H)continue;int j=Y*W+X;float ov=sqrtf(vx[j]*vx[j]+vy[j]*vy[j]);float dq=fabsf(q)*um;float wt=max(cl(ov*.5f-dq+1),cl(own*.5f-dq+1));if(Z[j]>Z[i]*1.02f&&own*.5f<dq)wt=0;s=s+buf[j]*wt;w+=wt;}T[i]=s*(1/w);}
    buf.swap(T);}
   // ---- bloom at quarter size
