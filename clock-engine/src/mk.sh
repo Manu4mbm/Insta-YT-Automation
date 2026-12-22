@@ -1,0 +1,1 @@
+g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 /home/claude/jaipur/src/rt.cpp -I/home/claude/amer/embree/include -L/home/claude/amer/embree/lib -lembree4 -ltbb -Wl,-rpath,/home/claude/amer/embree/lib -o /home/claude/jaipur/rt 2>&1 | grep -E "error" 
