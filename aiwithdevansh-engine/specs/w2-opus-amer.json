@@ -1,0 +1,267 @@
+{
+ "slug": "w2-opus-amer",
+ "voice": "w2-opus-amer.wav",
+ "voiceEnd": 58.64,
+ "endCard": 2.5,
+ "handle": "@aiwithdevansh",
+ "keyword": "",
+ "video": "amer-fort.mp4",
+ "videoLen": 39.2,
+ "videoVol": 0,
+ "segs": [
+  {
+   "a": 0,
+   "b": 4.0,
+   "head": "*Drone* video nahi!",
+   "full": true
+  },
+  {
+   "a": 4.0,
+   "b": 7.82,
+   "head": "Kaise *bana*?",
+   "icon": "🤖",
+   "title": "Claude Opus 5.6",
+   "items": [
+    "5 steps",
+    "Sab kuch code se"
+   ],
+   "bot": "wow",
+   "botSay": "100% code!"
+  },
+  {
+   "a": 7.82,
+   "b": 14.0,
+   "head": "*1* · Asli naksha",
+   "num": "1",
+   "icon": "🗺️",
+   "title": "Asli naksha",
+   "items": [
+    "OpenStreetMap se deewarein + imaaratein",
+    "Lat/long → meter",
+    "`osm → osm_xy.json`"
+   ],
+   "tag": "OpenStreetMap (ODbL)",
+   "bot": "point"
+  },
+  {
+   "a": 14.0,
+   "b": 19.5,
+   "head": "*2* · Asli pahaad",
+   "num": "2",
+   "icon": "⛰️",
+   "title": "Asli pahaad",
+   "items": [
+    "AWS Terrain Tiles",
+    "Har 5 m pe oonchai",
+    "`5 m height grid`"
+   ],
+   "tag": "AWS Terrain Tiles",
+   "bot": "happy"
+  },
+  {
+   "a": 19.5,
+   "b": 27.84,
+   "head": "*3* · Building kit",
+   "num": "3",
+   "icon": "🏰",
+   "title": "Har imaarat code se",
+   "items": [
+    "Mehraab · burj · gumbad · chhatri",
+    "Asli footprint pe",
+    "Details: photos ka adhyayan"
+   ],
+   "bot": "wow"
+  },
+  {
+   "a": 27.84,
+   "b": 34.74,
+   "head": "*4* · Ray tracer",
+   "num": "4",
+   "icon": "☀️",
+   "title": "Apna C++ ray tracer",
+   "items": [
+    "Dhoop + parchhaai",
+    "Jheel mein reflection",
+    "`Embree 4 · CPU`"
+   ],
+   "bot": "think"
+  },
+  {
+   "a": 34.74,
+   "b": 40.84,
+   "head": "*5* · Edit",
+   "num": "5",
+   "icon": "🎬",
+   "title": "Camera aur edit",
+   "items": [
+    "Camera ka raasta",
+    "Hindi titles",
+    "Music beat pe cuts"
+   ],
+   "bot": "point"
+  },
+  {
+   "a": 40.84,
+   "b": 50.8,
+   "head": "Opus 5.6: *naya*",
+   "icon": "✨",
+   "title": "Claude Opus 5.6",
+   "items": [
+    "Behtar vision + spatial awareness",
+    "Sources dhyaan se padhta hai",
+    "Apna kaam khud check karta hai"
+   ],
+   "tag": "Anthropic, 21 Dec 2026",
+   "bot": "point",
+   "botSay": "Naya model!"
+  },
+  {
+   "a": 50.8,
+   "b": 56.82,
+   "head": "*Code* se visuals",
+   "icon": "💻",
+   "title": "Code likhkar visuals",
+   "items": [
+    "Image / video model nahi",
+    "Phir bhi code se visuals",
+    "Paid plans pe"
+   ],
+   "bot": "wow"
+  },
+  {
+   "a": 56.82,
+   "b": 58.64,
+   "head": "Kaam ki *lagi*?",
+   "icon": "🔖",
+   "title": "Save kar lijiye",
+   "bot": "wink"
+  }
+ ],
+ "captions": [
+  [
+   0,
+   "Ye drone video nahi hai!"
+  ],
+  [
+   1.52,
+   "Aamer ka quila"
+  ],
+  [
+   2.38,
+   "poora code se bana hai"
+  ],
+  [
+   4.02,
+   "Claude Opus 5.6 ke saath"
+  ],
+  [
+   5.98,
+   "Kaise? 5 steps mein"
+  ],
+  [
+   7.82,
+   "1. Asli naksha"
+  ],
+  [
+   9.14,
+   "OpenStreetMap se asli deewarein, imaaratein"
+  ],
+  [
+   12.64,
+   "meter ke hisaab se"
+  ],
+  [
+   13.88,
+   "2. Asli pahaad"
+  ],
+  [
+   15.46,
+   "AWS terrain data se"
+  ],
+  [
+   17.22,
+   "har 5 meter pe zameen ki oonchai"
+  ],
+  [
+   19.5,
+   "3. Har imaarat code se"
+  ],
+  [
+   21.62,
+   "Mehraab, burj, gumbad, chhatri"
+  ],
+  [
+   24.8,
+   "ek building kit"
+  ],
+  [
+   25.58,
+   "details photos ke adhyayan se"
+  ],
+  [
+   27.84,
+   "4. Apna ray tracer"
+  ],
+  [
+   29.66,
+   "C++ mein khud ka renderer"
+  ],
+  [
+   31.78,
+   "dhoop, parchhaai"
+  ],
+  [
+   33.34,
+   "jheel mein reflection"
+  ],
+  [
+   34.74,
+   "5. Camera aur edit"
+  ],
+  [
+   36.78,
+   "camera ka raasta, Hindi titles"
+  ],
+  [
+   39.12,
+   "music ki beat pe cuts"
+  ],
+  [
+   40.84,
+   "Opus 5.6 mein naya kya hai?"
+  ],
+  [
+   42.82,
+   "Anthropic ke mutabik:"
+  ],
+  [
+   44.04,
+   "vision aur spatial awareness behtar"
+  ],
+  [
+   46.96,
+   "sources dhyaan se padhta hai"
+  ],
+  [
+   48.84,
+   "apna kaam khud check karta hai"
+  ],
+  [
+   51.16,
+   "Image ya video model nahi hai"
+  ],
+  [
+   52.84,
+   "phir bhi code likhkar visuals banata hai"
+  ],
+  [
+   55.14,
+   "Paid plans pe available"
+  ],
+  [
+   56.82,
+   "Kaam ki lagi? Save kar lijiye."
+  ]
+ ],
+ "steps": 5
+}

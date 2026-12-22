@@ -4,6 +4,7 @@ import { SketchReel } from "./SketchReel";
 import { RepoTV } from "./RepoTV";
 import { BrandDP, BrandBanner } from "./Brand";
 import React from "react";
+import { FrameExplain } from "./FrameExplain";
 import { Composition, continueRender, delayRender, staticFile } from "remotion";
 import { Reel, Spec } from "./Reel";
 import demo from "../specs/gemini-skills-devansh.json";
@@ -20,6 +21,9 @@ export const Root: React.FC = () => (
     <Composition id="Reel" component={Reel as any} fps={30} width={1080} height={1920} durationInFrames={900}
       defaultProps={{ spec: demo as unknown as Spec }}
       calculateMetadata={({ props }: any) => ({ durationInFrames: Math.ceil(((props.spec.voiceEnd ?? 27.6) + (props.spec.endCard ?? 3)) * 30) })} />
+    <Composition id="FrameExplain" component={FrameExplain as any} fps={30} width={1080} height={1920} durationInFrames={900}
+      defaultProps={{ spec: { voice: "", voiceEnd: 1, endCard: 0, captions: [], segs: [], video: "", videoLen: 1, handle: "", keyword: "", slug: "" } }}
+      calculateMetadata={({ props }: any) => ({ durationInFrames: Math.ceil(((props.spec.voiceEnd ?? 40) + (props.spec.endCard ?? 3)) * 30) })} />
     <Composition id="BrandDP" component={BrandDP} fps={30} width={800} height={800} durationInFrames={1} />
     <Composition id="BrandBanner" component={BrandBanner} fps={30} width={2048} height={1152} durationInFrames={1} />
     <Composition id="RepoTV" component={RepoTV as any} fps={30} width={1080} height={1920} durationInFrames={900}
