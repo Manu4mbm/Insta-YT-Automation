@@ -58,11 +58,11 @@ def draw(im,f):
     if o>0: a=proj(d,(-1.6,-.9,-.95));b=(min(W-185,a[0]-10),a[1]+190);line(im,a,b,o,(225,215,235));cen(im,'plate',b[0],b[1]+26,o)
     o=fade(t,35.2,42.7)
     if o>0:
-        x,y,_=proj(d,(-.2,7.0,2.45));cen(im,'him',x,y-70,o)
+        x,y,_=proj(d,(*ll(83.3,28.85),2.1));cen(im,'him',x-14,y-92,o)
     o=fade(t,36.0,42.5)
     if o>0:
-        for i,(gx,gy) in enumerate(((-.9,6.6),(2.6,6.0),(6.2,5.4))):
-            x,y,_=proj(d,(gx,gy,2.3));ph=((t*1.1+i*.33)%1);arrow(im,x+ (0 if i else -150),y-20-70*ph,o*math.sin(math.pi*ph),.9)
+        for i,(lo,la) in enumerate(((81.0,30.1),(87.2,27.95),(90.2,28.0))):
+            x,y,_=proj(d,(*ll(lo,la),2.1));ph=((t*1.1+i*.33)%1);arrow(im,x-(24 if i==0 else 0),y-30-70*ph,o*math.sin(math.pi*ph),.9)
     for n,a,b,y in HEAD:
         o=fade(t,a,b,.22,.22)
         if n=='title' and t<.4: o=1

@@ -151,3 +151,9 @@
 - Calendar sheet: https://claude.ai/artifact/Tefy7HTVp12KsD5MmaodbB. YouTube channel for aiwithdevansh still not linked (Shorts not automatic).
 
 - 2026-12-23: LinkedIn personal post `pers-w4-wed-oil-two-warnings` (Brent 83.17 to 93.90, US SPR 259.4 mb, India Nov imports -16%) approved by Mr. Dixit and queued for 23 Dec 09:00 IST (03:30 UTC); graphic public/media/linkedin/oil_week_two_warnings_2026-12-23.png. Thu 24 Dec slot now open. Mr. Dixit wants posts built on news from the last few days, not older monthly reports.
+
+## 2026-12-23: Himalaya Short (awaiting owner approval, NOT scheduled)
+- "अगर हिमालय ग़ायब हो जाए तो?" 45 s, made with `relief-engine/` (new). Voice Ajay eleven_v4 (330 credits), music 375, effects 96.
+- Facts: NCERT geography (cold winds, plains soil), Boos & Kuang Nature 2010 (monsoon), ICIMOD 2024 (snowmelt), USGS and AMNH (still rising, about 5 cm a year north).
+- Proposed slot: Sat 26 Dec 15:30 IST on YouTube, Instagram, X. Veer Bal Diwas dropped by the owner.
+- Jaipur YouTube title stays as it is (quiz title was offered, not approved).

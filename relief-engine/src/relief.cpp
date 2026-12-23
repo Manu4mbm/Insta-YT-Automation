@@ -151,9 +151,9 @@ static S shade(V o,V d,f px,const Hit&h){S r;r.z=h.t;r.n=h.n;V p=h.p;f fp=px*h.t
   // rivers
   f d10=bl(rdist,gx,gy);if(d10<250){int id=rid[i];int sy=id>4?id-4:id;f mn=id>4?.42f:1.f;f br=q.r[sy];f aL=ral[i];f k=sy<=3?ss(q.rg[sy]*3100,q.rg[sy]*3100-160,aL):1;
    if(sk>.3f&&sy<=3)k*=1-.45f*ss(.3f,.9f,sk);
-   f wd=(3.2f+1.15f*fk)*q.rw*mn*mix(1.f,.34f,q.rdry);f dk=d10*.1f;f co=ss(wd*.5f+.7f*fk+.4f,wd*.5f-.5f*fk,dk);f gl=expf(-dk/(wd*.9f+2*fk));
-   if(br>0||q.rdry>0){V wa=rgb(60,190,255);f pu=aL/430.f-q.flowT*.9f;pu-=floorf(pu);pu=powf(1-pu,5);V dryc=rgb(150,112,66);V em=wa*(br*(1.0f+1.6f*pu*q.rtn));if(q.rdry>0&&sy<=3){f bed=ss((3.2f+1.15f*fk)*q.rw*mn*.5f+.6f*fk,(3.2f+1.15f*fk)*q.rw*mn*.5f-.4f*fk,dk);c=mix(c,dryc*.9f,bed*q.rdry*k*.85f);}
-    f vis=k*min(1.f,br*1.4f);c=mix(c,em*(1-.35f*q.rdry),co*vis*.95f);c=c+wa*(gl*k*br*.20f*(1-q.rdry*.8f)*(1+pu*q.rtn));}}
+   f wd=(3.2f+1.15f*fk)*q.rw*mn*mix(1.f,.52f,q.rdry);f dk=d10*.1f;f co=ss(wd*.5f+.7f*fk+.4f,wd*.5f-.5f*fk,dk);f gl=expf(-dk/(wd*.9f+2*fk));
+   if(br>0||q.rdry>0){V wa=rgb(60,190,255);f pu=aL/430.f-q.flowT*.9f;pu-=floorf(pu);pu=powf(1-pu,5);V dryc=rgb(150,112,66);V em=wa*(br*(1.0f+1.6f*pu*q.rtn));if(q.rdry>0&&sy<=3){f bed=ss((3.2f+1.15f*fk)*q.rw*mn*.5f+.6f*fk,(3.2f+1.15f*fk)*q.rw*mn*.5f-.4f*fk,dk);c=mix(c,rgb(222,190,138)*.95f,bed*q.rdry*.92f);}
+    f vis=mix(k*min(1.f,br*1.4f),1.f,q.rdry*(sy<=3));if(sy<=3)em=mix(em,rgb(12,140,240)*1.15f,q.rdry);c=mix(c,em,co*vis*.95f);c=c+wa*(gl*k*br*.20f*(1-q.rdry*.8f)*(1+pu*q.rtn));}}
   // haze by depth
  }
  // India outline
