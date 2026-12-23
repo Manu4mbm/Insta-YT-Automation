@@ -149,3 +149,5 @@
 - Specs specs/w-*.json; voices ~1,980 credits (Fri retaken: first take misread 27 as 87).
 - All 14 files uploaded + verified; 7 posts status `queued`, 13:30 IST daily 14–20 Dec.
 - Calendar sheet: https://claude.ai/artifact/Tefy7HTVp12KsD5MmaodbB. YouTube channel for aiwithdevansh still not linked (Shorts not automatic).
+
+- 2026-12-23: LinkedIn personal post `pers-w4-wed-oil-two-warnings` (Brent 83.17 to 93.90, US SPR 259.4 mb, India Nov imports -16%) approved by Mr. Dixit and queued for 23 Dec 09:00 IST (03:30 UTC); graphic public/media/linkedin/oil_week_two_warnings_2026-12-23.png. Thu 24 Dec slot now open. Mr. Dixit wants posts built on news from the last few days, not older monthly reports.
