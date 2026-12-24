@@ -1,9 +1,9 @@
-# drafts for the six extra posts (IST). Nothing is scheduled until the owner approves each one.
+# six extra posts (IST), approved by the owner on 24 Dec 2026 and queued on Instagram, YouTube and X
 B='India by Bharat'
 POSTS=[
 dict(slug='purana-bharat-ad',ist='2026-12-25 19:00',src='/home/claude/purana/out/purana-bharat.mp4',cover='/home/claude/purana/out/cover.jpg',
  yt='स्लेट, सुराही, स्कूटर... पुराने भारत का लग्ज़री ऐड! 😂 #shorts',
- yd='अगर पुराने भारत की चीज़ों का आज लग्ज़री लॉन्च होता, तो कैसा दिखता? स्लेट, सुराही, हाथ का पंखा और स्कूटर, सब एक ही ऐड में।\n\nआपके घर में इनमें से क्या था? कमेंट में लिखिए।\n\nये वीडियो AI से बने चित्रों और कोड से बनाई गई एक मज़ेदार कल्पना है।',
+ yd='अगर पुराने भारत की चीज़ों का आज लग्ज़री लॉन्च होता, तो कैसा दिखता? स्लेट, सुराही, हाथ का पंखा और स्कूटर, सब एक ही ऐड में।\n\nआपके घर में इनमें से क्या था? कमेंट में लिखिए।\n\nये AI से बने चित्रों वाली एक मज़ेदार कल्पना है।',
  ig='भारत का पहला टैबलेट? वो भी बिना चार्जर का! 😂\n\nपुराने भारत का लग्ज़री ऐड देखिए और बताइए, आपके घर में इनमें से क्या-क्या था? उस दोस्त को भेजिए जिसने ये सब चलाया है।\n\n#indiabybharat #nostalgia #90skids #purainyaadein #india',
  x='भारत का पहला टैबलेट? बिना चार्जर, बिना नोटिफ़िकेशन। 😂\n\nपुराने भारत का लग्ज़री ऐड। आपके घर में इनमें से क्या था?'),
 dict(slug='dilli-naam',ist='2026-12-26 19:00',src='/home/claude/delhi/out/dilli-naam.mp4',cover='/home/claude/delhi/out/cover.jpg',
@@ -28,9 +28,15 @@ dict(slug='bikaner-naam',ist='2026-12-28 15:30',src='/home/claude/bikaner/out/bi
  x='बीका + नेरा = बीकानेर?\n\nज़मीन के बदले एक ही शर्त थी: शहर के नाम में मेरा नाम भी जुड़ेगा।\n\nआपके नाम पर शहर बसे तो उसका नाम क्या होगा?'),
 dict(slug='ungli-bharat',ist='2026-12-28 19:00',src='/home/claude/ungli/out/ungli-bharat.mp4',cover='/home/claude/ungli/out/ungli-cover.jpg',
  yt='एक उँगली से रेत पर पूरा भारत! आख़िर तक देखिए #shorts',
- yd='एक उँगली, थोड़ी सी रेत... और फिर पहाड़ उठे, समंदर आया, नदियाँ बहीं और देश हरा हो गया।\n\nआपका राज्य कहाँ है? कमेंट में लिखिए।\n\nपहाड़ असली ऊँचाई के आँकड़ों से बने हैं। नक्शा: Natural Earth (भारत का आधिकारिक दृश्य), Terrain Tiles (AWS)। ये वीडियो कोड और AI चित्र से बनाया गया एनिमेशन है।',
+ yd='एक उँगली, थोड़ी सी रेत... और फिर पहाड़ उठे, समंदर आया, नदियाँ बहीं और देश हरा हो गया।\n\nआपका राज्य कहाँ है? कमेंट में लिखिए।\n\nपहाड़ असली ऊँचाई के आँकड़ों से बने हैं। नक्शा: Natural Earth (भारत का आधिकारिक दृश्य), Terrain Tiles (AWS)। ये एक एनिमेशन है, हाथ का चित्र AI से बना है।',
  ig='एक उँगली से पूरा भारत! 🇮🇳\n\nफिर पहाड़ उठे, समंदर आया, नदियाँ बहीं... आख़िर तक देखिए।\n\nआपका राज्य कहाँ है? कमेंट में लिखिए।\n\n#indiabybharat #india #indiamap #sandart #bharat',
  x='एक उँगली से रेत पर पूरा भारत... फिर पहाड़ उठे, समंदर आया और नदियाँ बहीं।\n\nआपका राज्य कहाँ है?')]
+TAGS={'purana-bharat-ad':['old India','90s kids India','nostalgia','slate','surahi','scooter','desi luxury ad','funny India','purane din'],
+'dilli-naam':['Delhi name story','Dilli ka naam','Anangpal Tomar','Dhillika','iron pillar','Delhi history','lok katha','Hindi story'],
+'jhansi-naam':['Jhansi name story','Jhansi ka naam','Jhansi fort','Rani Lakshmibai','Balwantnagar','Orchha','Bundelkhand','Hindi story'],
+'chola-nausena':['Chola navy','Rajendra Chola','Srivijaya','Kadaram','Tanjavur inscription','Nagapattinam','Indian history','Indonesia','Malaysia'],
+'bikaner-naam':['Bikaner name story','Bikaner ka naam','Rao Bika','Nera','Rajasthan history','Bikaneri bhujia','James Tod','Hindi story'],
+'ungli-bharat':['India map','sand art','Bharat ka naksha','India map drawing','Himalaya','rivers of India','satisfying','geography']}
 if __name__=='__main__':
     import re
     for p in POSTS: print(p['slug'],p['ist'],'| yt',len(p['yt']),'| tags',len(re.findall('#',p['ig'])),'| x',len(p['x']))
