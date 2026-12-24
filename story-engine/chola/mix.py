@@ -1,0 +1,23 @@
+import sys;sys.path.insert(0,'src')
+from mixlib import *
+from scenes import TL
+H='/home/claude/himalaya/audio/';J='/home/claude/jhansi/audio/';D='/home/claude/delhi/audio/';B='/home/claude/bikaner/audio/';m=Mix(TL[-1][2],'audio/music.mp3',mg=-1.0,duck=.50)
+m.put('sea',0,3.45,-16,.05,.5,.5);m.put('conch',.0,2.6,-19,.05,.8,.3)
+m.put('sea',3.4,3.3,-20,.3,.6,5.0);m.put(H+'quake1.mp3',4.90,.8,-14,.01,.6,1.0)
+m.put(H+'quake1.mp3',7.54,.6,-15,.01,.45,1.0);m.put(H+'quake1.mp3',9.70,.9,-13,.01,.7,1.0)
+m.put('harbour',10.65,3.4,-14,.15,1.0,.8)
+m.put('sea',13.2,4.0,-20,.5,.6,8.0);m.put('sea',17.05,2.1,-13,.1,.4,2.0)
+m.put('sea',19.0,3.2,-23,.4,.8,11.0)
+for x in(17.36,18.24,22.82): m.put(D+'mallet.mp3',x,.25,-13,.002,.15,3.0,lp=2600)
+m.put('sea',21.95,2.4,-20,.4,.6,1.0);m.put(H+'quake1.mp3',24.18,.9,-13,.01,.7,1.0)
+m.put('conch',29.2,2.6,-17,.1,.8,.3);m.put('sea',29.2,2.8,-19,.2,.5,4.0)
+m.put(J+'horse.mp3',31.9,1.8,-17,.05,.5,5.8);m.put(H+'quake1.mp3',32.72,.7,-13,.01,.5,1.0)
+m.put('sea',33.6,3.0,-20,.2,.5,9.0);m.put(H+'quake1.mp3',35.48,1.2,-13,.01,.8,1.0)
+for i in range(13): m.put(D+'chisel.mp3',39.32+i*.135,.13,-17,.002,.08,.30)
+m.put(H+'quake1.mp3',40.96,.6,-16,.01,.4,1.0)
+m.put('sea',41.8,2.4,-15,.1,.5,2.5)
+for a,k in((45.17,4),(46.19,3),(46.92,4)):
+    for i in range(k): m.put(D+'chisel.mp3',a-.04+i*.13,.14,-15,.002,.08,.30)
+m.put(H+'quake1.mp3',47.25,.7,-14,.01,.5,1.0)
+m.put('sea',48.1,3.5,-18,.2,1.0,6.0)
+m.done(TL)

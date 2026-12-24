@@ -1,0 +1,15 @@
+import sys;sys.path.insert(0,'src')
+from mixlib import *
+from scenes import TL
+H='/home/claude/himalaya/audio/';m=Mix(TL[-1][2],'audio/music.mp3',mg=-1.0,duck=.50)
+m.put(H+'wind1.mp3',.0,3.4,-19,.3,.6,3)
+for a in range(6): m.put('chisel',3.55+a*.526,.30,-15-a*.7,.002,.18,.30)
+m.put('digs',5.6,4.2,-22,.4,.6,2.0)
+m.put(H+'quake1.mp3',25.25-.10,.8,-13,.01,.5,1.0)
+m.put('giggle',25.9,1.1,-20,.1,.4,6.4)
+m.put('dhol',29.25,4.05,-13,.03,.4,.3)
+m.put('mallet',33.79,.35,-7,.002,.2,3.0,lp=2200);m.put(H+'quake1.mp3',33.76,.5,-15,.01,.35,1.0)
+m.put('horse',35.72,4.9,-11,.02,.8,0)
+m.put(H+'quake1.mp3',36.80,1.0,-12,.01,.7,1.0)
+m.put(H+'wind1.mp3',40.8,2.4,-17,.3,.8,8)
+m.done(TL)

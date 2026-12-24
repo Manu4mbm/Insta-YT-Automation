@@ -1,0 +1,18 @@
+import sys;sys.path.insert(0,'src')
+from mixlib import *
+from scenes import TL
+H='/home/claude/himalaya/audio/';J='/home/claude/jhansi/audio/';D='/home/claude/delhi/audio/';m=Mix(TL[-1][2],'audio/music2.wav',mg=-1.0,duck=.50)
+m.put(H+'wind1.mp3',0,3.4,-19,.2,.6,3);m.put(D+'mallet.mp3',2.10,.35,-11,.002,.2,3.0,lp=2200)
+m.put(H+'quake1.mp3',4.78,.5,-18,.01,.35,1.0)
+m.put('laugh',6.20,1.6,-17,.10,.35,.7);m.put('laugh',8.95,5.6,-19,.25,.8,.6)
+m.put(H+'quake1.mp3',14.98,.9,-11,.01,.6,1.0)
+m.put('caravan',16.05,2.95,-15,.15,.5,13.5);m.put(J+'horse.mp3',16.05,2.8,-19,.1,.6,3.6)
+m.put(H+'wind1.mp3',18.9,2.6,-22,.3,.6,8)
+m.put(D+'mallet.mp3',25.24,.35,-7,.002,.2,3.0,lp=2200)
+m.put('laugh',28.7,2.4,-17,.10,.5,1.0);m.put(D+'mallet.mp3',31.12,.35,-8,.002,.2,3.0,lp=2200);m.put('caravan',29.0,2.0,-22,.4,.5,3.0);m.put(H+'quake1.mp3',31.10,.8,-13,.01,.55,1.0)
+m.put('quill',32.1,2.1,-15,.10,.3,1.0)
+m.put('caravan',34.2,3.6,-20,.3,.6,2.0)
+m.put('bhujia',40.05,1.9,-11,.05,.5,.3);m.put('caravan',40.95,1.6,-14,.1,.5,15.0)
+for x in(-.05,.42,.86,1.28,1.68,2.12): m.put(D+'mallet.mp3',43.77+x,.16,-15,.002,.10,3.0,lp=3200)
+m.put(H+'wind1.mp3',42.5,3.5,-22,.4,1.0,5)
+m.done(TL)
