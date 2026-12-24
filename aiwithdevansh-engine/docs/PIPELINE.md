@@ -1,5 +1,7 @@
 # @aiwithdevansh — reel pipeline (separate from India by Bharat)
 
+> **From 24 Dec 2026: daily news reels follow `docs/DAILY-NEWS.md`.** Where this file mentions ReplyKaro, a comment keyword, or a follow CTA, that is out of date for this account. Step 10 (upload and queue) still applies.
+
 1. **Pick the trick** from current, checked sources (tool features, dates, prices). Cite them in `docs/sources/<slug>.md`.
 2. **Script (Hinglish, 25–35 s)**: one trick per reel, young audience, CTA "Comment <KEYWORD>, follow, guide DM mein". → **owner approves the script.**
 3. **Voice**: ONE ElevenLabs take with voice "Vikram – Influencer for Reels & Shorts" (`vbbLN81Zns3Iqwtil9an`, eleven_v3). Digits spelled out in English terms. Save as `voice/<slug>.mp3`.
