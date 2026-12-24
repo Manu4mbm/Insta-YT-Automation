@@ -104,14 +104,14 @@ class M1(Sea):   # across the Bay of Bengal in three seconds
     def p(s,t): return lerp(520,3650,S01(np.clip(t/3.2,0,1))**.92)
     def cam(s,t): u=S01(np.clip(t/3.2,0,1));return key([(0,82.2,10.2,1700,46,-4),(1.6,90.2,8.2,2600,52,-10),(3.26,98.3,4.4,2700,52,-14)],t)
     def opt(s,t): return dict(warm=.55,cloud=.52)
-    def draw(s,im,v,t): lane(im,v,RT,0,s.p(t),t);tag(im,v,*XY['thanj'],'ind',t-.02,90);s.f.draw(im,v,s.p(t),s.t0+t,lerp(290,230,min(1,t/2)))
+    def draw(s,im,v,t): lane(im,v,RT,0,s.p(t),t);tag(im,v,*px(80.9,15.6),'ind',t-.02,60,1.25);s.f.draw(im,v,s.p(t),s.t0+t,lerp(290,230,min(1,t/2)))
     def top(s,im,t): k=t-(4.92-s.t0)+.05;shade(im,170,520,.30*ss(0,.15,k));pop(im,k,'indo',350,over=1.8)
 class M2(Sea):   # the port, then the empty ocean
     def p(s,t): return lerp(170,1150,S01(np.clip(t/4.1,0,1)))
     def prep(s): s.f=Fleet(RT,[(0,0),(.85,-.52),(.95,.50),(1.85,-.04),(1.9,-1.02),(2.0,.98),(2.85,.42),(2.8,-.60)])
     def cam(s,t): return key([(0,79.85,10.72,760,38,2),(1.15,80.35,10.6,900,42,0),(3.1,87.6,8.0,4300,60,-16),(4.1,88.0,7.8,4600,61,-18)],t)
     def opt(s,t): return dict(warm=.7-.3*ss(1,3,t),cloud=.70*ss(.6,2.4,t))
-    def draw(s,im,v,t): lane(im,v,RT,0,s.p(t)-10,t);piece(im,v,*XY['thanj'],'temple',.6+t,330 if v.dist<900 else 330*900/v.dist+90,t);tag(im,v,*XY['nagai'],'ngpl',.4+t if t<1.5 else 0,-112,1.25);s.f.draw(im,v,s.p(t),s.t0+t,max(120,235*760/v.dist))
+    def draw(s,im,v,t): lane(im,v,RT,0,s.p(t)-10,t);piece(im,v,*XY['thanj'],'temple',.6+t,330 if v.dist<900 else 330*900/v.dist+90,t);s.f.draw(im,v,s.p(t),s.t0+t,max(120,235*760/v.dist));tag(im,v,*XY['nagai'],'ngpl',.4+t if t<1.5 else 0,-150,1.25)
     def top(s,im,t):
         k=t-(14.08-s.t0)+.05
         if k>0: shade(im,190,640,.34*ss(0,.15,k));n=int(np.clip(k/1.25,0,1)*20)*100;q=back(k/.24,1.8);z=1+.10*np.exp(-max(0,k-1.25)*7) if k>1.25 else 1;put(im,spr(f'k{n}'),540,350,min(1,q*2),max(.05,.7+.3*q)*z);pop(im,k-.60,'km',500,over=1.5)
@@ -168,7 +168,7 @@ class Hook(Scene):
         s.sl(a,t);s.fl[0](a,t);s.w1(a,t);w=np.sin(t*2.0);s.sh(a,2.4*w,0,-16*np.sin(t*2.0+.8),1,1);[f(a,3*np.sin(t*2.2+i*2),0,-9*np.sin(t*2.2+1+i*2)) for i,f in enumerate(s.o)];add_sprite(a,glow(460,(20,70,160),2),*U(636,544),.40+.06*np.sin(t*2));return a
     def shot(s,t): u=t/3.42;return dict(fx=lerp(520,560,u),fy=lerp(880,760,S01(u)),zoom=lerp(1.40,1.04,eo(u)),px=lerp(-60,50,u),dz=lerp(.24,.04,S01(u)),rot=.012*np.sin(t*2.0+1))
     def over(s,im,t):
-        birds(im,t,8,5,420,140,(60,58,76));z=s.cam.last[2];puffs(im,[(*s.cam.pt(p[0],p[1],.8),p[2]*z,p[3]*z,p[4],p[5]*z) for p in s.pf],t,(200,190,165),.42);return im
+        birds(im,t,8,5,420,140,(60,58,76));z=s.cam.last[2];puffs(im,[(*s.cam.pt(p[0],p[1],.8),p[2]*z,p[3]*z,p[4],p[5]*z) for p in s.pf],t,(200,190,165),.17);return im
     def top(s,im,t): shade(im,110,560,.40);pop(im,t+.30,'h1',250,s0=.94,over=1.);pop(im,t-2.01+.10,'h2',418,over=1.8,wob=1.5);return im
 class King(Scene):
     img='king';dust=((120,200,255),44,(26,-14),8)

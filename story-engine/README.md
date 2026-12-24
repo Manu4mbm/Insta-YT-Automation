@@ -19,3 +19,7 @@ Credits for the description: Terrain Tiles (AWS), NASA Blue Marble, Natural Eart
 - Camera focus must stay inside the picture; dark bands behind titles turn bright yellow skies green, so keep them under 15 % there.
 - Titles that replace a caption must be gone before the next caption starts.
 - Keep the music 4 to 6 dB under the voice; a gap in the music works well right before a reveal.
+
+## Finger-drawn sand map (finger-sand-map/)
+`prep.py` (official India outline, finger path, real heights, rivers), `sand.cpp` (sand, relief, sea, rivers, greenery in one pass; about 0.4 s a frame), `scenes.py` (hand cut-out, camera, titles). No voice: scraping, sand and wave sounds with music.
+Sand grain makes huge files: always finish with `shared/squeeze.sh in.mp4 out.mp4 17500k` (GitHub limit 100 MB).
