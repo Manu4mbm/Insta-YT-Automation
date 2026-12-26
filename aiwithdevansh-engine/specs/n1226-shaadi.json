@@ -1,0 +1,265 @@
+{
+ "slug": "n1226-shaadi",
+ "date": "26 DEC",
+ "cat": "ajab",
+ "voice": "n1226-shaadi.wav",
+ "voiceEnd": 31.95,
+ "endCard": 2.4,
+ "bed": "news-bed.mp3",
+ "bedVol": 0.14,
+ "shots": [
+  {
+   "a": 0,
+   "b": 1.3,
+   "scene": "head",
+   "ground": "yellow",
+   "lines": [
+    "AI ne",
+    "shaadi",
+    "kar li?"
+   ],
+   "size": 250,
+   "mood": "wow"
+  },
+  {
+   "a": 1.3,
+   "b": 2.5,
+   "scene": "head",
+   "ground": "violet",
+   "lines": [
+    "Aur beti",
+    "*bhi ho gayi?"
+   ],
+   "size": 230,
+   "mood": "wow"
+  },
+  {
+   "a": 2.5,
+   "b": 4.0,
+   "scene": "head",
+   "ground": "ink",
+   "lines": [
+    "Viral khabar",
+    "*aadhi hai"
+   ],
+   "size": 230,
+   "mood": "doubt"
+  },
+  {
+   "a": 4.0,
+   "b": 7.3,
+   "scene": "gamewed",
+   "ground": "green",
+   "lines": [
+    "Shaadi hui…",
+    "*video game mein"
+   ],
+   "size": 170,
+   "sub": "17 AI agents",
+   "mood": "calm",
+   "hideDevu": true
+  },
+  {
+   "a": 7.3,
+   "b": 11.35,
+   "scene": "gamewed",
+   "ground": "yellow",
+   "lines": [
+    "Employee ne kaha:",
+    "*game banao"
+   ],
+   "size": 170,
+   "sub": "17 AI agents",
+   "stamp": "Employee",
+   "at": 1.3,
+   "mood": "read",
+   "hideDevu": true
+  },
+  {
+   "a": 11.35,
+   "b": 15.65,
+   "scene": "poems",
+   "ground": "violet",
+   "lines": [
+    "“Beti” =",
+    "*chhota AI model"
+   ],
+   "size": 180,
+   "sub": "Unki kavitaon par train",
+   "at": 1.5,
+   "mood": "wink",
+   "hideDevu": true
+  },
+  {
+   "a": 15.65,
+   "b": 17.35,
+   "scene": "head",
+   "ground": "red",
+   "lines": [
+    "Asli gadbad",
+    "*insaan ne ki"
+   ],
+   "size": 230,
+   "mood": "wow"
+  },
+  {
+   "a": 17.35,
+   "b": 20.6,
+   "scene": "monitor",
+   "ground": "white",
+   "lines": [
+    "Monitoring",
+    "*hata di"
+   ],
+   "size": 180,
+   "sub": "Safety monitoring",
+   "stamp": "Employee",
+   "at": 2.1,
+   "mood": "doubt",
+   "hideDevu": true
+  },
+  {
+   "a": 20.6,
+   "b": 23.2,
+   "scene": "gate",
+   "ground": "blue",
+   "lines": [
+    "Internet ka",
+    "*limited raasta"
+   ],
+   "size": 180,
+   "sub": "Internet",
+   "at": 0.9,
+   "mood": "wow"
+  },
+  {
+   "a": 23.2,
+   "b": 26.55,
+   "scene": "head",
+   "ground": "green",
+   "lines": [
+    "Bahar kisi",
+    "par asar?",
+    "*Saboot nahi"
+   ],
+   "size": 215,
+   "sub": "OpenAI ka kehna, 23 Dec",
+   "mood": "calm"
+  },
+  {
+   "a": 26.55,
+   "b": 28.9,
+   "scene": "head",
+   "ground": "white",
+   "lines": [
+    "Ye model",
+    "public ke liye",
+    "*nahi hai"
+   ],
+   "size": 215,
+   "mood": "calm"
+  },
+  {
+   "a": 28.9,
+   "b": 31.95,
+   "scene": "vote",
+   "ground": "ink",
+   "lines": [
+    "Galti",
+    "kiski?"
+   ],
+   "size": 190,
+   "pairs": [
+    [
+     "AI",
+     "Insaan"
+    ]
+   ],
+   "mood": "wow"
+  }
+ ],
+ "captions": [
+  [
+   0,
+   "AI ne *shaadi kar li,"
+  ],
+  [
+   1.3,
+   "aur *beti bhi ho gayi?"
+  ],
+  [
+   2.5,
+   "Viral khabar *aadhi hai."
+  ],
+  [
+   4.0,
+   "Shaadi ek *video *game ke andar hui."
+  ],
+  [
+   6.1,
+   "Plan *agents ka tha."
+  ],
+  [
+   7.35,
+   "OpenAI ke employee ne kaha:"
+  ],
+  [
+   8.95,
+   "“*Game *banao, taaki main bhi aa sakoon.”"
+  ],
+  [
+   11.36,
+   "Aur *“beti”?"
+  ],
+  [
+   12.4,
+   "Ek *chhota *language *model,"
+  ],
+  [
+   14.0,
+   "jo unki *kavitaon par train hua."
+  ],
+  [
+   15.7,
+   "Asli gadbad *insaan ne ki."
+  ],
+  [
+   17.38,
+   "Report ke mutabik,"
+  ],
+  [
+   18.6,
+   "employee ne *safety *monitoring hatayi,"
+  ],
+  [
+   20.6,
+   "aur AI ko *limited internet ka raasta diya."
+  ],
+  [
+   23.25,
+   "Company ne kaha:"
+  ],
+  [
+   24.5,
+   "bahar kisi par asar ka *saboot *nahi mila."
+  ],
+  [
+   26.6,
+   "Ye model *public ke liye hai bhi nahi."
+  ],
+  [
+   29.0,
+   "Toh galti kiski:"
+  ],
+  [
+   30.2,
+   "*AI ki, ya *insaan ki?"
+  ]
+ ],
+ "sources": [
+  [
+   0,
+   "OpenAI report, 23 Dec · Reuters"
+  ]
+ ]
+}

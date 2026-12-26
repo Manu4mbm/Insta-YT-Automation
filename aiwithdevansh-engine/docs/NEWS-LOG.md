@@ -4,6 +4,7 @@ Approvals: look, name, DP, banner and daily routine APPROVED by Mr. Dixit, 25 De
 | Date (IST) | Slug | Story | Category | Sources | Status | YT views 24 h |
 |---|---|---|---|---|---|---|
 | 25 Dec 2026 (proposed) | n1225-altman | Altman's "smarter than people" line, trimmed; the agency proposal | badi | Altman X post 23 Dec; TechCrunch; Nextgov 15 Dec (proposal first public 14 to 15 Dec); 24/7 Wall St | voice (311 credits) and final render sent 25 Dec; final video and caption APPROVED 25 Dec 08:24; uploaded, verified, queued on IG and YT for 25 Dec 13:30. w2-claude-voice is on_hold on both (approved, can be used later; re-check facts first) | |
+| 26 Dec 2026 | n1226-shaadi | OpenAI EIM-1 agents' "wedding" and "daughter": what really happened (video game, small model on their poems, employee removed monitoring) | ajab | OpenAI 23 Dec; Reuters 23 Dec; Al Jazeera 25 Dec | script approved 26 Dec; one voice take (286 credits, ElevenLabs flow VE1EpDHo0cdRiHYiwX62); final render sent, WAITING for final approval, NOT queued. On approval, w2-newyear-prompt moves from 26 to 27 Dec 13:30 | |
 
 Corrections owed
 - 23 Dec "Skydive vs Gemini" reel said Pro/Business Premium only and Mac only. OpenAI added Windows and a Plus/Business Standard trial on 18 Dec 2026. The 27 Dec recap (w2-week-recap) repeated it, so it was cancelled on IG and YT on 25 Dec. 27 Dec 13:30 is OPEN: fill it from the 26 Dec evening run.

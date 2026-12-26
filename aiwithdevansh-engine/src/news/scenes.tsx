@@ -104,13 +104,70 @@ export const Scene: React.FC<P> = ({ sh, lt, t, cat }) => {
         <div style={{ position: "absolute", left: 0, top: 0, width: w, height: 1920, background: N.green, transform: `translateY(${(1 - p) * -100}%)` }} />
         <div style={{ position: "absolute", left: w, right: 0, top: 0, height: 1920, background: N.red, transform: `translateY(${(1 - p) * 100}%)` }} />
         <div style={{ position: "absolute", left: 60, top: 350 }}><Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 170} color={N.white} plate={N.ink} plateFg={N.white} at={0.15} /></div>
-        {(sh.pairs?.[0] ?? ["HAAN", "NAHI"]).map((x, i) => { const q = bk(rp(lt, 0.5 + i * 0.18, 0.95 + i * 0.18)); return <div key={x} style={{ ...HEAD, position: "absolute", left: i ? 580 : 60, top: 735, fontSize: i ? 210 : 196, color: i ? N.white : N.ink, transform: `scale(${q})`, transformOrigin: "left bottom", opacity: cl(q * 2) }}>{x}</div>; })}
+        {(sh.pairs?.[0] ?? ["HAAN", "NAHI"]).map((x, i) => { const q = bk(rp(lt, 0.5 + i * 0.18, 0.95 + i * 0.18)); return <div key={x} style={{ ...HEAD, position: "absolute", left: i ? 580 : 60, top: 735, fontSize: fit([x], i ? 210 : 196, 440), color: i ? N.white : N.ink, transform: `scale(${q})`, transformOrigin: "left bottom", opacity: cl(q * 2) }}>{x}</div>; })}
       </div>; }
 
     case "msgs": { // messages between agents (for Ajab AI stories). ">" = right side
       return <div style={{ position: "absolute", left: 60, top: 0, width: 900 }}>
         {(sh.lines ?? []).length > 0 && <Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 150} color={c} plate={plate} plateFg={plateFg} />}
         <div style={{ marginTop: 34 }}>{items.map((x, i) => { const me = x.startsWith(">"); const p = bk(rp(lt, at + i * pc, at + 0.35 + i * pc)); return <div key={i} style={{ display: "flex", justifyContent: me ? "flex-end" : "flex-start", marginTop: 22, transform: `scale(${p})`, transformOrigin: me ? "right bottom" : "left bottom", opacity: cl(p * 2) }}><div style={{ ...TEXT, fontSize: 50, padding: "26px 34px", maxWidth: 700, background: me ? cat.color : onInk ? "#2A2A31" : N.white, color: me ? cat.on : onInk ? N.white : N.ink, borderRadius: me ? "34px 34px 6px 34px" : "34px 34px 34px 6px" }}>{me ? x.slice(1) : x}</div></div>; })}</div></div>; }
+
+    case "gamewed": { // the "wedding" as it was: avatars inside a video game window. stamp = label of the human avatar who walks in
+      const p = xo(rp(lt, 0, 0.5)); const S = 14; const px = (x: number, y: number, w: number, h: number, f: string, k: string) => <rect key={k} x={x * S} y={y * S} width={w * S} height={h * S} fill={f} />;
+      const step = (sp: number, ph = 0) => Math.round(Math.sin(t * sp + ph)); // pixel-stepped motion
+      const bot = (x: number, y: number, body: string, k: string) => <g key={k} transform={`translate(${x * S} ${(y + step(5, x) * 0.5) * S})`}>{px(0, 0, 6, 5, body, "h")}{px(1, 2, 1, 1, N.white, "e1")}{px(4, 2, 1, 1, N.white, "e2")}{px(2.5, -2, 1, 2, body, "an")}{px(2, -3, 2, 1, N.yellow, "at")}{px(1, 5, 4, 5, body, "b")}{px(1, 10, 1, 2, body, "l1")}{px(4, 10, 1, 2, body, "l2")}</g>;
+      const heart = (x: number, y: number, k: string, o: number) => <g key={k} opacity={o} transform={`translate(${x * S} ${Math.round(y) * S})`}>{px(0, 0, 2, 2, N.red, "a")}{px(3, 0, 2, 2, N.red, "b")}{px(0, 1, 5, 2, N.red, "c")}{px(1, 3, 3, 1, N.red, "d")}{px(2, 4, 1, 1, N.red, "e")}</g>;
+      const walk = sh.stamp ? rp(lt, at, at + 1.1) : 0; const hx = 62 - Math.round(walk * 14);
+      return <div style={{ position: "absolute", left: 60, top: 0, width: W }}>
+        <Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 150} color={c} plate={plate} plateFg={plateFg} />
+        <div style={{ marginTop: 34, width: 956, boxSizing: "border-box", border: `10px solid ${N.ink}`, outline: onInk ? `6px solid ${N.white}` : undefined, background: N.ink, transform: `scale(${0.7 + 0.3 * p})`, transformOrigin: "left top", opacity: cl(p * 2) }}>
+          <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 16px 14px", ...TEXT, fontSize: 34, color: N.white }}><span>VIDEO GAME</span><span style={{ color: N.yellow }}>{sh.sub}</span></div>
+          <svg viewBox="0 0 896 476" style={{ display: "block", width: "100%" }} shapeRendering="crispEdges">
+            {px(0, 0, 64, 20, "#8FD3FF", "sky")}{px(50, 3, 6, 6, N.yellow, "sun")}{px(4 + step(0.8), 4, 9, 2, N.white, "c1")}{px(6 + step(0.8), 3, 5, 1, N.white, "c2")}{px(36 - step(0.7), 6, 8, 2, N.white, "c3")}
+            {px(0, 17, 64, 4, "#2E7BE6", "lake")}{[3, 17, 41, 56].map((x, i) => px(x + step(2, i), 18 + (i % 2), 4, 0.6, "#9CCBFF", "w" + i))}{px(0, 21, 64, 13, N.green, "grass")}{[2, 9, 47, 58].map((x, i) => px(x, 30 + (i % 2), 1, 1, i % 2 ? N.yellow : N.white, "f" + i))}
+            {px(12, 8, 2, 22, N.red, "p1")}{px(38, 8, 2, 22, N.red, "p2")}{px(10, 6, 32, 3, N.red, "top")}{Array.from({ length: 16 }).map((_, i) => px(10 + i * 2, 9 + ((i + step(3)) & 1), 1, 2, i % 2 ? N.yellow : "#FF8A00", "g" + i))}
+            {bot(17, 18, N.violet, "b1")}{bot(29, 18, N.blue, "b2")}
+            {[0, 1, 2].map((i) => { const u = (lt * 0.55 + i / 3) % 1; return heart(23.5 + (i - 1) * 3, 14 - u * 10, "h" + i, 1 - u); })}
+            {sh.stamp && walk > 0 && <g transform={`translate(${hx * S} ${(17 + (walk < 1 ? step(14) * 0.5 : 0)) * S})`}>{px(1, 0, 4, 4, "#C98A5A", "f")}{px(1, -1, 4, 1.5, N.ink, "hair")}{px(2, 2, 0.8, 0.8, N.ink, "e")}{px(0, 4, 6, 5, N.white, "s")}{px(1, 9, 1.6, 4, N.ink, "l")}{px(3.4, 9, 1.6, 4, N.ink, "r")}<rect x={-78} y={-88} width={240} height={56} fill={N.ink} /><text x={42} y={-46} textAnchor="middle" fontFamily={F} fontWeight={850} fontSize={42} fill={N.white}>{sh.stamp}</text></g>}
+          </svg></div>
+      </div>; }
+
+    case "poems": { // sheets of verse feed a small box: a small model trained on their own poems
+      const n = 7; const T0 = at, box = bk(rp(lt, 0.1, 0.5)); const fill = rp(lt, T0 + 0.3, T0 + 2.2);
+      return <div style={{ position: "absolute", left: 60, top: 0, width: W }}>
+        <Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 170} color={c} plate={plate} plateFg={plateFg} />
+        <svg viewBox="0 0 900 540" width={900} height={540} style={{ display: "block", marginTop: 26, overflow: "visible" }}>
+          {Array.from({ length: n }).map((_, i) => { const u = io(rp(lt, T0 + i * 0.24, T0 + 0.75 + i * 0.24)); if (u >= 1) return null; const x0 = 20 + (i % 4) * 105, y0 = 20 + Math.floor(i / 4) * 215 + (i % 2) * 26; const x = x0 + (640 - x0) * u, y = y0 + (150 - y0) * u - Math.sin(u * Math.PI) * 130; const a = rp(lt, 0.05 + i * 0.05, 0.3 + i * 0.05);
+            return <g key={i} opacity={a} transform={`translate(${x} ${y}) rotate(${(i % 2 ? 7 : -6) * (1 - u) + Math.sin(t * 2 + i) * 2}) scale(${1 - 0.55 * u})`}><rect width={150} height={190} fill={N.white} /><rect x={20} y={22} width={64} height={12} fill={N.red} />{[54, 78, 102, 134, 158].map((yy, k) => <rect key={k} x={20} y={yy} width={[104, 86, 96, 72, 100][(k + i) % 5]} height={9} fill={N.ink} opacity={0.75} />)}</g>; })}
+          <g transform={`translate(690 330) scale(${box * (1 + 0.03 * Math.sin(t * 9) * (fill > 0 && fill < 1 ? 1 : 0))})`}><rect x={-150} y={-110} width={300} height={260} fill={N.yellow} /><rect x={-95} y={-122} width={190} height={24} fill={N.ink} />
+            <rect x={-70} y={-50} width={36} height={44} fill={N.ink} /><rect x={34} y={-50} width={36} height={44} fill={N.ink} /><rect x={-60} y={-42} width={12} height={14} fill={N.white} /><rect x={44} y={-42} width={12} height={14} fill={N.white} /><rect x={-26} y={20} width={52} height={10} fill={N.ink} />
+            <rect x={-116} y={72} width={232} height={44} fill={N.ink} /><rect x={-108} y={80} width={216 * fill} height={28} fill={N.green} /></g>
+          <text x={690} y={532} textAnchor="middle" fontFamily={F} fontWeight={850} fontSize={42} fill={c}>{sh.sub}</text>
+        </svg></div>; }
+
+    case "monitor": { // a person's cursor flips the safety monitor off; the camera goes dark
+      const cur = io(rp(lt, 0.35, at)); const off = xo(rp(lt, at, at + 0.22)); const dead = off > 0.5; const dim = dead ? "#8C8C96" : N.ink; const sw = Math.sin(t * 1.8) * (1 - off) * 16 + off * 24; const cx = 900 - 520 * cur, cy = 560 - 90 * cur;
+      return <div style={{ position: "absolute", left: 60, top: 0, width: W }}>
+        <Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 170} color={c} plate={plate} plateFg={plateFg} />
+        <svg viewBox="0 0 900 600" width={880} height={587} style={{ display: "block", marginTop: 20, overflow: "visible" }}>
+          <rect x={40} y={20} width={22} height={150} fill={dim} /><rect x={40} y={84} width={120} height={22} fill={dim} />
+          <g transform={`rotate(${sw} 160 95)`}>{!dead && <path d="M 400 95 L 860 -40 L 860 260 Z" fill={N.yellow} opacity={0.55 + 0.15 * Math.sin(t * 6)} />}<rect x={140} y={35} width={240} height={120} fill={dim} /><rect x={380} y={55} width={34} height={80} fill={dim} /><circle cx={180} cy={70} r={13} fill={N.red} opacity={dead ? 0.15 : Math.sin(t * 8) > 0 ? 1 : 0.35} /></g>
+          <text x={0} y={330} fontFamily={F} fontWeight={850} fontSize={50} fill={c}>{sh.sub}</text>
+          <rect x={0} y={366} width={400} height={170} rx={85} fill={dead ? "#C9C9D1" : N.green} /><circle cx={315 - 230 * off} cy={451} r={66} fill={N.white} /><text x={dead ? 185 : 46} y={478} fontFamily={F} fontWeight={900} fontSize={76} fill={dead ? N.ink : N.white}>{dead ? "OFF" : "ON"}</text>
+          <g transform={`translate(${cx} ${cy}) scale(${lt > at - 0.05 && lt < at + 0.12 ? 0.86 : 1})`}><path d="M 0 0 L 0 92 L 22 72 L 38 108 L 56 100 L 40 65 L 70 65 Z" fill={N.red} stroke={N.white} strokeWidth={7} /><rect x={62} y={84} width={236} height={62} fill={N.red} /><text x={180} y={129} textAnchor="middle" fontFamily={F} fontWeight={850} fontSize={42} fill={N.white}>{sh.stamp}</text></g>
+        </svg></div>; }
+
+    case "gate": { // a wall with a door that opens only a little: limited internet
+      const o = xo(rp(lt, at, at + 0.7)); const gap = 170 * o;
+      return <div style={{ position: "absolute", left: 60, top: 0, width: W }}>
+        <Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 170} color={c} plate={plate} plateFg={plateFg} />
+        <svg viewBox="0 0 900 520" width={880} height={508} style={{ display: "block", marginTop: 34, overflow: "visible" }}>
+          {/* agent side */}<g transform={`translate(${40 + 150 * o} ${210 + Math.sin(t * 5) * 8})`}><rect width={150} height={130} fill={N.white} /><rect x={30} y={42} width={24} height={34} fill={N.ink} /><rect x={96} y={42} width={24} height={34} fill={N.ink} /><rect x={69} y={-46} width={12} height={46} fill={N.white} /><circle cx={75} cy={-52} r={17} fill={N.red} /><text x={75} y={186} textAnchor="middle" fontFamily={F} fontWeight={850} fontSize={44} fill={c}>AI</text></g>
+          <rect x={430} y={0} width={62} height={270 - gap / 2} fill={N.ink} /><rect x={430} y={270 + gap / 2} width={62} height={250 - gap / 2} fill={N.ink} />
+          {[0, 1, 2].map((i) => { const u = (lt * 0.9 + i / 3) % 1; return o > 0.6 ? <rect key={i} x={360 + u * 230} y={258} width={34} height={24} fill={N.yellow} opacity={Math.sin(u * Math.PI)} /> : null; })}
+          <g transform="translate(700 262)" fill="none" stroke={N.white} strokeWidth={12} opacity={0.35 + 0.65 * o}><circle r={118} /><ellipse rx={118 * Math.abs(Math.cos(t * 0.9))} ry={118} /><line x1={-118} x2={118} y1={0} y2={0} /><path d="M -100 -60 H 100 M -100 60 H 100" /></g>
+          <text x={700} y={446} textAnchor="middle" fontFamily={F} fontWeight={850} fontSize={44} fill={c}>{sh.sub}</text>
+        </svg></div>; }
 
     case "big": return <div style={{ position: "absolute", left: 60, top: 0, width: W }}>
       <div style={{ ...HEAD, fontSize: sh.size ?? 420, color: c, transform: `scale(${1.25 - 0.25 * xo(rp(lt, 0, 0.45))})`, transformOrigin: "left top" }}>{sh.text}</div>
