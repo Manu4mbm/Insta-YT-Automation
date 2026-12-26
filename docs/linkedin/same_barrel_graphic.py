@@ -10,7 +10,7 @@ a('<defs><filter id="s" x="-10%" y="-10%" width="120%" height="125%"><feDropShad
 a(f'<rect width="{W}" height="{H}" fill="#F7F8FA"/>')
 a(f'<text x="60" y="122" font-size="66" font-weight="800" fill="{INK}" letter-spacing="-1.5">Too much diesel.</text>')
 a(f'<text x="60" y="200" font-size="66" font-weight="800" fill="{INK}" letter-spacing="-1.5">Too little cooking gas.</text>')
-a(f'<text x="60" y="262" font-size="34" fill="{SL}">What India made for every 100 tonnes it used, 2025-26</text>')
+a(f'<text x="60" y="262" font-size="34" fill="{SL}">What India made for every 100 tonnes it used, FY 2025-26</text>')
 a(f'<rect x="44" y="300" width="992" height="930" rx="30" fill="#fff" filter="url(#s)"/>')
 def cyl(x,top,bot,fill,cap,stroke=None,dash=False):
     if dash:
