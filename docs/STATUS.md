@@ -158,3 +158,10 @@
 - Facts: NCERT geography (cold winds, plains soil), Boos & Kuang Nature 2010 (monsoon), ICIMOD 2024 (snowmelt), USGS and AMNH (still rising, about 5 cm a year north).
 - Slug `himalaya-gayab`, queued for Sat 26 Dec 15:30 IST on YouTube, Instagram and X. Veer Bal Diwas dropped by the owner.
 - Jaipur YouTube title stays as it is (quiz title was offered, not approved).
+
+## 2026-12-26: LinkedIn personal page, system rebuilt
+- Old system (weekly news summaries): 12 posts averaged 3.75 reactions; page has 435 followers. Mr. Dixit asked for an overhaul.
+- New system: Tue explainer, Thu toolkit, Sat field lesson (first person allowed, employer never named). Rules, evidence and calendar live in the claude.ai Project doc `claude/linkedin-system.md`; his answers in `claude/linkedin-story-bank.md`. The scheduled task "Weekly LinkedIn personal posts" follows them.
+- Supabase: `linkedin_posts.pillar`, table `linkedin_metrics`, view `linkedin_scorecard` (supabase/linkedin_metrics.sql, applied). 12 old posts loaded as the baseline.
+- Tue 29 Dec draft (diesel surplus, LPG shortage) waits for approval; graphic source docs/linkedin/same_barrel_graphic.py. Review of the three types due 30 Jan 2027.
+- LinkedIn tokens expire: protech 22 Jan 2027, personal 24 Jan 2027. Owner must reconnect both.
