@@ -10,6 +10,7 @@ export const CATS: Record<string, { label: string; color: string; on: string }> 
   tool: { label: "Naya tool", color: N.blue, on: N.white },
   alert: { label: "Alert", color: N.red, on: N.white },
   trick: { label: "Kaam ki trick", color: N.green, on: N.ink },
+  saal: { label: "2025 vs 2026", color: N.violet, on: N.white },
   ajab: { label: "Ajab AI", color: N.violet, on: N.white },
 };
 export const GROUNDS: Record<string, { bg: string; fg: string; tone: string }> = {

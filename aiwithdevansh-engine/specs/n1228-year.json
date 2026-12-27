@@ -1,0 +1,524 @@
+{
+ "slug": "n1228-year",
+ "date": "28 DEC",
+ "cat": "saal",
+ "voice": "n1228-year.wav",
+ "voiceEnd": 63.81,
+ "endCard": 2.4,
+ "bed": "news-bed-long.mp3",
+ "bedVol": 0.15,
+ "shots": [
+  {
+   "a": 0,
+   "b": 2.95,
+   "scene": "roll",
+   "ground": "yellow",
+   "lines": [
+    "1 saal mein AI",
+    "*kitna badla?"
+   ],
+   "size": 190,
+   "marks": [
+    1.35,
+    2.67
+   ],
+   "mood": "wow",
+   "hideDevu": true
+  },
+  {
+   "a": 2.95,
+   "b": 11.35,
+   "scene": "cards",
+   "ground": "blue",
+   "lines": [
+    "Ek saal,",
+    "*naya ChatGPT"
+   ],
+   "num": "1",
+   "marks": [
+    2.8,
+    4.65,
+    6.1
+   ],
+   "items": [
+    "11 DEC 2025",
+    "GPT-5.2",
+    "OpenAI",
+    "11 DEC 2026",
+    "GPT-6.3",
+    "Astra",
+    "OpenAI, paid plans"
+   ],
+   "hideDevu": true
+  },
+  {
+   "a": 11.35,
+   "b": 16.0,
+   "scene": "senses",
+   "ground": "white",
+   "lines": [
+    "AI kya",
+    "*samajhta hai?"
+   ],
+   "size": 180,
+   "marks": [
+    0.6,
+    1.2,
+    2.55,
+    3.65
+   ],
+   "items": [
+    "Text",
+    "Photo",
+    "Video",
+    "Awaaz"
+   ],
+   "hideDevu": true
+  },
+  {
+   "a": 16.0,
+   "b": 18.33,
+   "scene": "arc",
+   "ground": "violet",
+   "lines": [
+    "Dimaagi",
+    "*puzzles"
+   ],
+   "num": "2",
+   "size": 170,
+   "marks": [
+    0.75,
+    1.35
+   ],
+   "hideDevu": true
+  },
+  {
+   "a": 18.33,
+   "b": 24.3,
+   "scene": "grid100",
+   "ground": "violet",
+   "lines": [
+    "100 mein",
+    "*kitne sahi?"
+   ],
+   "num": "2",
+   "size": 160,
+   "marks": [
+    1.52,
+    4.42
+   ],
+   "items": [
+    "31",
+    "94",
+    "Gemini 3 Pro, 2025",
+    "Gemini 4 Neon, 2026"
+   ],
+   "hideDevu": true
+  },
+  {
+   "a": 24.3,
+   "b": 26.6,
+   "scene": "jobs",
+   "ground": "green",
+   "lines": [
+    "Asli",
+    "*freelance kaam"
+   ],
+   "num": "3",
+   "size": 160,
+   "marks": [
+    0.35
+   ],
+   "items": [
+    "Game",
+    "Design",
+    "Video",
+    "Data"
+   ],
+   "hideDevu": true
+  },
+  {
+   "a": 26.6,
+   "b": 32.0,
+   "scene": "stack",
+   "ground": "green",
+   "lines": [
+    "100 projects",
+    "*mein se theek"
+   ],
+   "num": "3",
+   "size": 150,
+   "marks": [
+    2.4,
+    3.8
+   ],
+   "items": [
+    "4",
+    "53",
+    "Opus 4.5, 2025",
+    "Opus 5.6, 2026"
+   ],
+   "hideDevu": true
+  },
+  {
+   "a": 32.0,
+   "b": 39.6,
+   "scene": "clock",
+   "ground": "ink",
+   "lines": [
+    "Kitna lamba",
+    "*coding kaam?"
+   ],
+   "num": "4",
+   "size": 150,
+   "marks": [
+    3.0,
+    5.6
+   ],
+   "items": [
+    "2025",
+    "April 2026"
+   ],
+   "sub": "AI aadhi baar safal",
+   "hideDevu": true
+  },
+  {
+   "a": 39.6,
+   "b": 44.45,
+   "scene": "film",
+   "ground": "red",
+   "lines": [
+    "Google ka",
+    "*AI video"
+   ],
+   "num": "5",
+   "size": 145,
+   "marks": [
+    2.35,
+    3.5
+   ],
+   "items": [
+    "8",
+    "15",
+    "2025: Veo 3.1",
+    "2026: Omni 1.2"
+   ],
+   "hideDevu": true
+  },
+  {
+   "a": 44.45,
+   "b": 49.65,
+   "scene": "people",
+   "ground": "yellow",
+   "lines": [
+    "ChatGPT ke",
+    "*hafte ke log"
+   ],
+   "num": "6",
+   "size": 150,
+   "marks": [
+    2.15,
+    3.7
+   ],
+   "items": [
+    "Dec 2025",
+    "Oct 2026"
+   ],
+   "sub": "1 insaan = 10 crore log",
+   "hideDevu": true
+  },
+  {
+   "a": 49.65,
+   "b": 51.8,
+   "scene": "tiles",
+   "ground": "blue",
+   "lines": [
+    "Sabse bada",
+    "*market"
+   ],
+   "num": "6",
+   "size": 170,
+   "marks": [
+    1.05
+   ],
+   "stamp": "INDIA",
+   "sub": "ChatGPT ke liye",
+   "mood": "wow",
+   "hideDevu": true
+  },
+  {
+   "a": 51.8,
+   "b": 52.85,
+   "scene": "head",
+   "ground": "yellow",
+   "lines": [
+    "Par asli",
+    "*badlav?"
+   ],
+   "size": 270,
+   "mood": "doubt"
+  },
+  {
+   "a": 52.85,
+   "b": 56.85,
+   "scene": "race",
+   "ground": "red",
+   "lines": [
+    "Dec 2025:",
+    "*aage raho"
+   ],
+   "size": 165,
+   "marks": [
+    1.4,
+    2.25
+   ],
+   "items": [
+    "OpenAI",
+    "Google"
+   ],
+   "hideDevu": true
+  },
+  {
+   "a": 56.85,
+   "b": 60.25,
+   "scene": "limit",
+   "ground": "violet",
+   "lines": [
+    "Sam Altman:",
+    "*AI par limit"
+   ],
+   "size": 180,
+   "at": 2.2,
+   "items": [
+    "AI ki raftaar",
+    "LIMIT"
+   ],
+   "mood": "calm"
+  },
+  {
+   "a": 60.25,
+   "b": 63.81,
+   "scene": "brake",
+   "ground": "ink",
+   "lines": [
+    "Race se",
+    "*brake tak"
+   ],
+   "size": 165,
+   "marks": [
+    1.7,
+    2.65
+   ],
+   "stamp": "2027?",
+   "hideDevu": true
+  }
+ ],
+ "captions": [
+  [
+   0,
+   "Ek saal mein AI *kitna *badla?"
+  ],
+  [
+   1.95,
+   "*6 *numbers dekhiye."
+  ],
+  [
+   3.0,
+   "*1. 11 December 2025:"
+  ],
+  [
+   5.8,
+   "*GPT-5.2"
+  ],
+  [
+   7.6,
+   "Theek ek saal baad:"
+  ],
+  [
+   9.05,
+   "*GPT-6.3 *Astra"
+  ],
+  [
+   11.4,
+   "Pehle *text aur *photo"
+  ],
+  [
+   12.92,
+   "samajhta tha."
+  ],
+  [
+   13.55,
+   "Ab *video *dekhta hai,"
+  ],
+  [
+   15.0,
+   "*awaaz *sunta hai."
+  ],
+  [
+   16.05,
+   "*2. Dimaagi puzzles ka test."
+  ],
+  [
+   18.35,
+   "Gemini 3 Pro:"
+  ],
+  [
+   19.75,
+   "100 mein *31."
+  ],
+  [
+   20.95,
+   "Gemini 4 Neon:"
+  ],
+  [
+   22.95,
+   "100 mein *94!"
+  ],
+  [
+   24.35,
+   "*3. Asli freelance projects."
+  ],
+  [
+   26.6,
+   "Claude Opus 4.5:"
+  ],
+  [
+   28.4,
+   "100 mein *4 theek."
+  ],
+  [
+   29.95,
+   "Opus 5.6: *53!"
+  ],
+  [
+   32.05,
+   "*4. Coding."
+  ],
+  [
+   33.2,
+   "Pehle AI insaan ka"
+  ],
+  [
+   35.05,
+   "*6 *ghante wala kaam"
+  ],
+  [
+   36.2,
+   "sambhalta tha."
+  ],
+  [
+   36.85,
+   "April tak,"
+  ],
+  [
+   37.75,
+   "*16 *ghante se zyada wala."
+  ],
+  [
+   39.7,
+   "*5. Google ka AI video:"
+  ],
+  [
+   42.05,
+   "pehle *8 second, ab *15."
+  ],
+  [
+   44.15,
+   "*6. ChatGPT:"
+  ],
+  [
+   46.0,
+   "hafte ke *80 *crore log,"
+  ],
+  [
+   48.0,
+   "ab *120 *crore."
+  ],
+  [
+   49.7,
+   "Sabse bada market? *India!"
+  ],
+  [
+   51.8,
+   "Par *asli *badlav?"
+  ],
+  [
+   52.9,
+   "Tab OpenAI mein"
+  ],
+  [
+   54.25,
+   "*“code *red” tha:"
+  ],
+  [
+   55.1,
+   "Google se *aage *raho."
+  ],
+  [
+   56.95,
+   "Ab wahi *Sam *Altman"
+  ],
+  [
+   58.06,
+   "keh rahe hain:"
+  ],
+  [
+   58.8,
+   "AI par *limit *lagao."
+  ],
+  [
+   60.4,
+   "Ek saal mein,"
+  ],
+  [
+   61.3,
+   "*race se *brake tak."
+  ],
+  [
+   62.9,
+   "Ab *kya *hoga?"
+  ]
+ ],
+ "sources": [
+  [
+   2.95,
+   "OpenAI, 11 Dec 2025 aur 11 Dec 2026"
+  ],
+  [
+   16.0,
+   "ARC Prize (ARC-AGI-2)"
+  ],
+  [
+   24.3,
+   "Remote Labor Index (Scale AI, CAIS)"
+  ],
+  [
+   32.0,
+   "METR"
+  ],
+  [
+   39.6,
+   "Google"
+  ],
+  [
+   44.45,
+   "OpenAI ke apne aankde"
+  ],
+  [
+   49.65,
+   "PTI, OpenAI"
+  ],
+  [
+   52.85,
+   "Fortune, Dec 2025"
+  ],
+  [
+   56.85,
+   "TechCrunch, 23 Dec 2026"
+  ],
+  [
+   60.25,
+   ""
+  ]
+ ]
+}
