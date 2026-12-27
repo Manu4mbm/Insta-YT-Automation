@@ -1,0 +1,272 @@
+{
+ "slug": "n1227-bank",
+ "date": "27 DEC",
+ "cat": "alert",
+ "voice": "n1227-bank.wav",
+ "voiceEnd": 32.35,
+ "endCard": 2.4,
+ "bed": "news-bed.mp3",
+ "bedVol": 0.15,
+ "shots": [
+  {
+   "a": 0,
+   "b": 1.85,
+   "scene": "rob",
+   "ground": "yellow",
+   "lines": [
+    "AI bank",
+    "*loot raha hai?"
+   ],
+   "size": 190,
+   "hideDevu": true
+  },
+  {
+   "a": 1.85,
+   "b": 5.7,
+   "scene": "offs",
+   "ground": "blue",
+   "lines": [
+    "Transfer",
+    "*rok diye"
+   ],
+   "size": 200,
+   "sub": "Bank app",
+   "stamp": "24 Dec",
+   "items": [
+    "Paise bhejna",
+    "Naya payee"
+   ],
+   "at": 2.45,
+   "pace": 0.4,
+   "mood": "wow",
+   "hideDevu": true
+  },
+  {
+   "a": 5.7,
+   "b": 9.05,
+   "scene": "drag",
+   "ground": "white",
+   "lines": [
+    "Login chori",
+    "*ka shak"
+   ],
+   "size": 190,
+   "sub": "“Kuch customers”: bank",
+   "at": 1.95,
+   "mood": "read",
+   "hideDevu": true
+  },
+  {
+   "a": 9.05,
+   "b": 11.85,
+   "scene": "find",
+   "ground": "green",
+   "lines": [
+    "Bank ne AI",
+    "*nahi kaha"
+   ],
+   "size": 190,
+   "sub": "Bank ki filing, 24 Dec",
+   "stamp": "0 baar",
+   "at": 1.0,
+   "mood": "doubt"
+  },
+  {
+   "a": 11.85,
+   "b": 13.25,
+   "scene": "head",
+   "ground": "yellow",
+   "lines": [
+    "Toh AI",
+    "ka naam",
+    "*kyun?"
+   ],
+   "size": 250,
+   "mood": "doubt"
+  },
+  {
+   "a": 13.25,
+   "b": 17.4,
+   "scene": "siren",
+   "ground": "red",
+   "lines": [
+    "Sarkari",
+    "*chetavni"
+   ],
+   "size": 200,
+   "items": [
+    "I4C",
+    "Banks ko alert",
+    "November 2026"
+   ],
+   "mood": "wow"
+  },
+  {
+   "a": 17.4,
+   "b": 20.3,
+   "scene": "swarm",
+   "ground": "ink",
+   "lines": [
+    "AI agents",
+    "*ka hamla"
+   ],
+   "size": 200,
+   "hideDevu": true
+  },
+  {
+   "a": 20.3,
+   "b": 24.1,
+   "scene": "cal",
+   "ground": "blue",
+   "lines": [
+    "RBI ka",
+    "*naya rule"
+   ],
+   "size": 200,
+   "items": [
+    "DEC 2026",
+    "JAN 2027"
+   ],
+   "at": 1.5,
+   "mood": "calm"
+  },
+  {
+   "a": 24.1,
+   "b": 28.95,
+   "scene": "days",
+   "ground": "green",
+   "lines": [
+    "Galti aapki",
+    "*nahi thi?"
+   ],
+   "size": 190,
+   "sub": "5 din ke andar bank ko batayein",
+   "stamp": "Nuksaan aapka nahi",
+   "at": 1.6,
+   "pace": 3.4,
+   "mood": "wink",
+   "hideDevu": true
+  },
+  {
+   "a": 28.95,
+   "b": 32.35,
+   "scene": "dial",
+   "ground": "red",
+   "lines": [
+    "Fraud dikhe?",
+    "*Turant call"
+   ],
+   "size": 180,
+   "items": [
+    "1",
+    "9",
+    "3",
+    "0"
+   ],
+   "at": 1.85,
+   "pace": 0.32,
+   "sub": "National Cyber Crime Helpline",
+   "hideDevu": true
+  }
+ ],
+ "captions": [
+  [
+   0,
+   "Kya *AI aapka bank *loot raha hai?"
+  ],
+  [
+   1.95,
+   "24 December ko *Bank *of *India ne"
+  ],
+  [
+   3.95,
+   "online transfer *rok *diye."
+  ],
+  [
+   5.8,
+   "Bank ke mutabik, kuch customers ke"
+  ],
+  [
+   7.6,
+   "*login *chori hone ka *shak hai."
+  ],
+  [
+   9.0,
+   "Par bank ne ye *nahi kaha"
+  ],
+  [
+   10.7,
+   "ki isme *AI tha."
+  ],
+  [
+   11.8,
+   "Toh AI ka naam *kyun?"
+  ],
+  [
+   13.4,
+   "November mein sarkari cyber agency *I4C ne"
+  ],
+  [
+   16.35,
+   "*chetavni di thi:"
+  ],
+  [
+   17.5,
+   "hacker, *AI *agents se,"
+  ],
+  [
+   18.8,
+   "banks par *hamla kar rahe hain."
+  ],
+  [
+   20.4,
+   "Aapke liye *kaam *ki *baat:"
+  ],
+  [
+   21.9,
+   "*1 *January se RBI ka naya rule."
+  ],
+  [
+   24.1,
+   "Galti aapki *nahi,"
+  ],
+  [
+   25.5,
+   "aur *5 *din mein bank ko bataya?"
+  ],
+  [
+   27.4,
+   "Toh nuksaan *aapka *nahi."
+  ],
+  [
+   29.0,
+   "Fraud dikhe,"
+  ],
+  [
+   30.0,
+   "toh turant…"
+  ],
+  [
+   30.8,
+   "toh turant *1930."
+  ]
+ ],
+ "sources": [
+  [
+   0,
+   "Bank of India, NSE filing, 24 Dec"
+  ],
+  [
+   13.25,
+   "Reuters, 4 Nov (I4C advisory)"
+  ],
+  [
+   20.3,
+   "RBI/2026-27/167"
+  ],
+  [
+   28.95,
+   "cybercrime.gov.in"
+  ]
+ ]
+}

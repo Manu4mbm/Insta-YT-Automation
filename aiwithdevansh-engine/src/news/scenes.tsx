@@ -1,5 +1,6 @@
 import React from "react";
 import { N, F, HEAD, TEXT, GROUNDS, cl, rp, xo, bk, io, fit } from "./base";
+import { BANK } from "./bank";
 export type NShot = { a: number; b: number; scene: string; ground?: string; lines?: string[]; text?: string; sub?: string; stamp?: string; items?: string[]; pairs?: [string, string][]; marks?: number[]; mood?: string; hideDevu?: boolean; at?: number; pace?: number; n?: number; size?: number };
 const W = 960; // stage width, left edge 60
 type P = { sh: NShot; lt: number; t: number; cat: { color: string; on: string } };
@@ -20,6 +21,8 @@ const tear = (n = 14, amp = 3.2, seed = 1) => { const r = (i: number) => { const
 export const Scene: React.FC<P> = ({ sh, lt, t, cat }) => {
   const c = fg(sh); const items = sh.items ?? []; const at = sh.at ?? 0.6, pc = sh.pace ?? 0.6;
   const onInk = sh.ground === "ink"; const plate = sh.ground === "yellow" ? N.ink : sh.ground === "white" ? N.yellow : N.yellow; const plateFg = sh.ground === "yellow" ? N.yellow : N.ink;
+  const Pic = BANK[sh.scene];
+  if (Pic) return <div style={{ position: "absolute", left: 60, top: 0, width: W }}><Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 170} color={c} plate={plate} plateFg={plateFg} /><Pic lt={lt} t={t} at={at} pc={pc} c={c} sub={sh.sub} stamp={sh.stamp} items={items} /></div>;
   switch (sh.scene) {
     case "head": return <div style={{ position: "absolute", left: 60, top: 0, width: W }}>
       <Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 210} color={c} plate={plate} plateFg={plateFg} />

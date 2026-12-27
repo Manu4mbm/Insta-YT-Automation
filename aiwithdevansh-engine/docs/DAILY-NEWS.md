@@ -37,7 +37,7 @@ What our own numbers said on 24 Dec 2026 (YouTube): "purani ChatGPT voice band" 
 - Categories and grounds: `badi` Badi khabar (yellow ground first), `alert` (red), `tool` Naya tool (blue), `trick` Kaam ki trick (green), `ajab` Ajab AI (violet). Change ground on every scene; at least 4 grounds per reel.
 - Always on screen: show name, date, category, source line with date.
 - Safe area: header y 196+, stage 330 to 1270, captions 1300 to 1480, source 1510. Nothing below 1560.
-- Scenes (`src/news/scenes.tsx`): head, torn (trimmed quote), neq, watch, limit, track (done/waiting), list, vote, msgs, big. Lines starting `*` get a plate; headlines auto-fit the width. Add one new scene whenever the story needs its own picture.
+- Scenes (`src/news/scenes.tsx`): head, torn (trimmed quote), neq, watch, limit, track (done/waiting), list, vote, msgs, big. Lines starting `*` get a plate; headlines auto-fit the width. Bank and fraud pictures are in `src/news/bank.tsx`: rob, offs, drag, find, siren, swarm, cal, days, dial. Add one new scene whenever the story needs its own picture.
 - Example spec: `specs/n1225-altman.json`. Slugs: `n<MMDD>-<topic>`.
 
 ## Commands (from this folder; `npm install` in the repo root and here if node_modules is missing)

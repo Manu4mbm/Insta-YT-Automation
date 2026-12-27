@@ -1,0 +1,69 @@
+import React from "react";
+import { N, F, HEAD, TEXT, GROUNDS, cl, rp, xo, bk, io, fit } from "./base";
+// Pictures for the bank / fraud stories (Dec 2026). No real bank's logo or colours.
+const T: React.FC<{ x: number; y: number; s: number; f: string; w?: number; a?: "start" | "middle" | "end"; o?: number; children: any }> = ({ x, y, s, f, w = 850, a = "start", o = 1, children }) => <text x={x} y={y} fontFamily={F} fontWeight={w} fontSize={s} fill={f} textAnchor={a} opacity={o}>{children}</text>;
+export const Bank: React.FC<{ body?: string; line?: string; coin?: string; door?: number }> = ({ body = N.white, line = N.ink, coin = N.yellow, door = 0 }) => <g>
+  <path d="M -190 -120 L 0 -230 L 190 -120 Z" fill={body} stroke={line} strokeWidth={12} strokeLinejoin="round" /><circle cx={0} cy={-160} r={32} fill={coin} stroke={line} strokeWidth={8} /><text x={0} y={-146} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={42} fill={line}>₹</text>
+  <rect x={-190} y={-120} width={380} height={34} fill={body} stroke={line} strokeWidth={12} />
+  {[-150, -78, 42, 114].map((x) => <rect key={x} x={x} y={-86} width={36} height={170} fill={body} stroke={line} strokeWidth={10} />)}
+  <rect x={-34} y={-50} width={68} height={134} fill={line} /><rect x={-26} y={-42} width={52 * (1 - door)} height={126} fill={coin} />
+  <rect x={-200} y={84} width={400} height={30} fill={body} stroke={line} strokeWidth={12} /><rect x={-226} y={114} width={452} height={34} fill={body} stroke={line} strokeWidth={12} /></g>;
+export const Bot: React.FC<{ t: number; s?: number; body?: string; eye?: string; label?: string; run?: boolean; dot?: string }> = ({ t, s = 1, body = N.ink, eye = N.red, label, run, dot = N.red }) => { const l = run ? Math.sin(t * 22) * 16 : 0;
+  return <g transform={`scale(${s})`}><rect x={-7} y={-122} width={14} height={40} fill={body} /><circle cx={0} cy={-128} r={17} fill={dot} /><rect x={-78} y={-86} width={156} height={118} rx={12} fill={body} /><rect x={-50} y={-52} width={32} height={26 } fill={eye} /><rect x={18} y={-52} width={32} height={26} fill={eye} /><rect x={-34} y={-4} width={68} height={11} fill={eye} />
+    {label && <><rect x={-58} y={42} width={116} height={86} rx={8} fill={body} /><text x={0} y={104} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={60} fill={eye}>{label}</text></>}
+    {run && <><rect x={-42 + l} y={32} width={22} height={34} fill={body} /><rect x={20 - l} y={32} width={22} height={34} fill={body} /></>}</g>; };
+const Coin: React.FC<{ x: number; y: number; r?: number; sq?: number }> = ({ x, y, r = 34, sq = 1 }) => <g transform={`translate(${x} ${y}) scale(${sq} 1)`}><circle r={r} fill={N.white} stroke={N.ink} strokeWidth={9} /><text y={r * 0.4} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={r * 1.25} fill={N.ink}>₹</text></g>;
+
+export type BP = { lt: number; t: number; at: number; pc: number; c: string; sub?: string; stamp?: string; items: string[] };
+export const BANK: Record<string, React.FC<BP>> = {
+  // a looming machine pulls coins out of the bank
+  rob: ({ lt, t }) => { const p = bk(rp(lt, 0.0, 0.4)); return <svg viewBox="0 0 900 580" width={900} height={580} style={{ display: "block", marginTop: 26, overflow: "visible" }}>
+    <g transform={`translate(640 ${330 + (1 - p) * 260 + Math.sin(t * 5) * 8})`}><Bot t={t} s={2.05} label="AI" eye={N.red} /></g>
+    <g transform="translate(236 400)"><Bank door={1} coin={N.white} /></g>
+    {Array.from({ length: 9 }).map((_, i) => { const u = (lt * 0.8 + i / 9) % 1; const x = 236 + 400 * u, y = 420 - 95 * u - Math.sin(u * Math.PI) * 250; return <g key={i} opacity={cl(u * 8) * cl((1 - u) * 8)}><Coin x={x} y={y} r={38} sq={Math.cos(t * 6 + i)} /></g>; })}
+  </svg>; },
+  // two switches in a bank app go off
+  offs: ({ lt, at, pc, items, sub, stamp }) => { const p = xo(rp(lt, 0, 0.45)); return <div style={{ marginTop: 40, width: 900, background: N.white, border: `12px solid ${N.ink}`, boxSizing: "border-box", transform: `translateY(${(1 - p) * 500}px)` }}>
+    <div style={{ background: N.ink, color: N.white, ...TEXT, fontWeight: 850 as any, fontSize: 42, padding: "16px 34px", display: "flex", justifyContent: "space-between" }}><span>{sub}</span><span style={{ color: N.yellow }}>{stamp}</span></div>
+    {items.map((x, i) => { const o = xo(rp(lt, at + i * pc, at + 0.2 + i * pc)); const off = o > 0.5; return <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "40px 34px", borderTop: i ? `8px solid ${N.grey}` : undefined }}>
+      <span style={{ ...HEAD, fontSize: 84, color: off ? "#8C8C96" : N.ink }}>{x}</span>
+      <svg width={220} height={110} viewBox="0 0 220 110"><rect width={220} height={110} rx={55} fill={off ? N.red : N.green} /><circle cx={165 - 110 * o} cy={55} r={42} fill={N.white} /><text x={off ? 142 : 68} y={72} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={46} fill={N.white}>{off ? "OFF" : "ON"}</text></svg></div>; })}</div>; },
+  // someone's cursor drags the password out of a login card (how it was taken is not claimed)
+  drag: ({ lt, t, at, sub }) => { const p = xo(rp(lt, 0, 0.45)); const inn = io(rp(lt, at - 0.7, at)); const u = io(rp(lt, at + 0.12, at + 1.15)); const held = lt > at; const cx = 1040 - 610 * inn + 640 * u, cy = 560 - 170 * inn - 60 * u;
+    return <svg viewBox="0 0 900 600" width={900} height={600} style={{ display: "block", marginTop: 26, overflow: "visible" }}>
+      <g transform={`translate(0 ${(1 - p) * 500})`}><rect x={0} y={20} width={900} height={450} fill={N.ink} /><T x={44} y={104} s={54} f={N.white}>LOGIN</T><circle cx={842} cy={86} r={17} fill={N.red} />
+        <rect x={44} y={146} width={812} height={118} fill={N.white} /><T x={76} y={224} s={56} f={N.ink}>User ID</T><rect x={44} y={300} width={812} height={118} fill={held && u > 0.04 ? "#3A3A42" : N.white} />{held && u > 0.04 && <rect x={50} y={306} width={800} height={106} fill="none" stroke={N.red} strokeWidth={10} strokeDasharray="26 18" />}
+        {Array.from({ length: 8 }).map((_, i) => { const lag = io(cl(u * 1.5 - (7 - i) * 0.06)); return <circle key={i} cx={98 + i * 52 + lag * 700} cy={359 - lag * 70 + Math.sin(t * 9 + i) * 7 * (held ? 1 : 0)} r={19} fill={held ? N.red : N.ink} />; })}</g>
+      {inn > 0 && <g transform={`translate(${cx} ${cy}) scale(${held && u < 0.05 ? 0.86 : 1})`}><path d="M 0 0 L 0 112 L 27 88 L 46 132 L 68 122 L 49 79 L 85 79 Z" fill={N.red} stroke={N.white} strokeWidth={9} /><rect x={92} y={8} width={104} height={74} fill={N.red} /><text x={144} y={66} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={62} fill={N.white}>?</text></g>}
+      <T x={0} y={546} s={50} f={N.ink}>{sub}</T></svg>; },
+  // a find-in-page search through the bank's letter
+  find: ({ lt, t, at, sub, stamp, c }) => { const p = xo(rp(lt, 0, 0.45)); const sc = rp(lt, 0.35, at); const done = lt > at; const r = bk(rp(lt, at, at + 0.3)); const W = [560, 610, 520, 590, 470, 600, 540, 330];
+    return <svg viewBox="0 0 900 600" width={900} height={600} style={{ display: "block", marginTop: 26, overflow: "visible" }}>
+      <g transform={`translate(0 ${(1 - p) * 520})`}><rect x={0} y={74} width={700} height={500} fill={N.white} /><T x={40} y={222} s={36} f={N.mute}>{sub}</T>{W.map((w, i) => { const y = 258 + i * 37; const on = !done && Math.abs(sc * 330 + 250 - y) < 30; return <rect key={i} x={40} y={y} width={w} height={15} fill={on ? N.red : N.ink} opacity={on ? 1 : 0.28} />; })}
+        {!done && <rect x={0} y={250 + sc * 320} width={700} height={8} fill={N.red} />}</g>
+      <g transform={`translate(0 ${(1 - p) * -200})`}><rect x={0} y={20} width={820} height={130} fill={N.ink} stroke={c} strokeWidth={6} /><circle cx={70} cy={78} r={26} stroke={N.white} strokeWidth={11} fill="none" /><line x1={90} y1={98} x2={112} y2={120} stroke={N.white} strokeWidth={12} /><T x={146} y={112} s={76} f={N.white} w={900}>{lt > 0.25 ? "AI" : lt > 0.12 ? "A" : ""}</T>{lt % 0.8 < 0.45 && !done && <rect x={232} y={52} width={8} height={66} fill={N.yellow} />}</g>
+      {done && <g transform={`translate(600 86) scale(${r})`}><rect x={-190} y={-44} width={380} height={88} fill={N.red} /><T x={0} y={26} s={66} f={N.white} w={900} a="middle">{stamp}</T></g>}</svg>; },
+  // a turning siren over an official notice
+  siren: ({ lt, t, items }) => { const p = xo(rp(lt, 0, 0.45)); const sp = t * 200; const beam = (o: number) => { const k = Math.cos((sp + o) * Math.PI / 180); return <path d={`M 330 150 L ${330 + 620 * k} ${40 - 40 * Math.abs(k)} L ${330 + 620 * k} ${280} Z`} fill={N.yellow} opacity={0.75 * Math.abs(k)} />; };
+    return <svg viewBox="0 0 900 600" width={900} height={600} style={{ display: "block", marginTop: 26, overflow: "visible" }}>{beam(0)}
+      <g transform={`translate(0 ${(1 - p) * 300})`}><path d="M 220 220 V 150 A 110 110 0 0 1 440 150 V 220 Z" fill={N.white} /><rect x={318 + 60 * Math.cos(sp * Math.PI / 180) - 22} y={110} width={68} height={86} fill={N.red} /><rect x={186} y={214} width={288} height={42} fill={N.ink} />
+        <rect x={0} y={256} width={790} height={300} fill={N.ink} />{items.map((x, i) => { const q = xo(rp(lt, 0.3 + i * 0.25, 0.7 + i * 0.25)); return <T key={i} x={44 + (1 - q) * 80} y={[366, 448, 514][i]} s={[116, 54, 44][i]} f={i ? N.white : N.yellow} w={i ? 800 : 900} o={q}>{x}</T>; })}</g></svg>; },
+  // many small machines run at the bank wall at once
+  swarm: ({ lt, t }) => <svg viewBox="0 0 900 600" width={900} height={600} style={{ display: "block", marginTop: 26, overflow: "visible" }}>
+    <g transform={`translate(${640 + (Math.sin(t * 40) > 0.4 ? 5 : 0)} 400)`}><Bank line="#3A3A42" coin={N.yellow} /></g>
+    {Array.from({ length: 11 }).map((_, i) => { const ln = i % 4; const u = (lt * (0.75 + (i % 3) * 0.12) + i / 11 + 0.35) % 1; const hit = u > 0.8; const x = hit ? 380 - (u - 0.8) * 700 : -140 + (u / 0.8) * 520; const y = 160 + ln * 118 - (hit ? Math.sin((u - 0.8) / 0.2 * Math.PI) * 90 : 0); return <g key={i}><g transform={`translate(${x} ${y}) rotate(${hit ? -(u - 0.8) * 500 : 6})`} opacity={cl(u * 9) * cl((1 - u) * 14)}><Bot t={t + i} s={0.56} body={i % 3 ? N.red : N.violet} eye={N.white} dot={N.yellow} run={!hit} /></g>
+      {hit && u < 0.88 && <g transform={`translate(424 ${y})`} stroke={N.yellow} strokeWidth={12}>{[-50, -18, 18, 50].map((a) => <line key={a} x1={-20} y1={a * 0.3} x2={-62} y2={a * 1.3} />)}</g>}</g>; })}</svg>,
+  // tear-off calendar turns to the new year
+  cal: ({ lt, t, at, items }) => { const u = io(rp(lt, at, at + 0.5)); const p = xo(rp(lt, 0, 0.45)); const card = (d: string, m: string, on: boolean) => <g><rect x={0} y={0} width={560} height={470} fill={N.white} /><rect x={0} y={0} width={560} height={118} fill={on ? N.red : N.ink} /><T x={280} y={84} s={72} f={N.white} w={900} a="middle">{m}</T><T x={280} y={400} s={300} f={N.ink} w={900} a="middle">{d}</T></g>;
+    return <svg viewBox="0 0 900 600" width={900} height={600} style={{ display: "block", marginTop: 34, overflow: "visible" }}><g transform={`translate(90 ${20 + (1 - p) * 520})`}><rect x={16} y={18} width={560} height={470} fill={N.ink} opacity={0.35} />{card("1", items[1] ?? "JAN 2027", true)}
+      {u < 1 && <g transform={`translate(${u * 520} ${-u * 260 + u * u * 700}) rotate(${u * 48} 280 0)`} opacity={cl((1 - u) * 5)}>{card("31", items[0] ?? "DEC 2026", false)}</g>}{[130, 410].map((x) => <g key={x}><rect x={x} y={-34} width={26} height={70} rx={13} fill={N.ink} stroke={N.white} strokeWidth={6} /></g>)}</g></svg>; },
+  // five days to report, then the loss is not yours
+  days: ({ lt, t, at, sub, stamp, c, pc }) => { const st = rp(lt, pc, pc + 0.18); return <div><svg viewBox="0 0 900 250" width={900} height={250} style={{ display: "block", marginTop: 40, overflow: "visible" }}>{[0, 1, 2, 3, 4].map((i) => { const p = xo(rp(lt, 0.1 + i * 0.06, 0.5 + i * 0.06)); const f = xo(rp(lt, at + i * 0.13, at + 0.22 + i * 0.13)); return <g key={i} transform={`translate(${i * 182} ${(1 - p) * 200})`} opacity={p}><rect width={164} height={196} fill={N.white} stroke={N.ink} strokeWidth={10} /><rect x={0} y={196 * (1 - f)} width={164} height={196 * f} fill={N.ink} /><text x={82} y={140} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={124} fill={f > 0.5 ? N.yellow : N.ink}>{i + 1}</text></g>; })}</svg>
+      <div style={{ ...TEXT, fontWeight: 850 as any, fontSize: 52, color: c }}>{sub}</div>
+      {st > 0 && <div style={{ ...HEAD, fontSize: fit([stamp ?? ""], 128, 860), display: "inline-block", marginTop: 52, background: N.ink, color: N.white, padding: "0.13em 0.18em 0.09em", transform: `rotate(-3deg) scale(${2.2 - 1.2 * (1 - Math.pow(1 - st, 3))})`, transformOrigin: "left center", opacity: cl(st * 3), whiteSpace: "nowrap" }}>{stamp}</div>}</div>; },
+  // helpline digits dialled with the voice
+  dial: ({ lt, t, items, at, pc, sub, c }) => <div style={{ marginTop: 30 }}><svg viewBox="0 0 900 470" width={900} height={470} style={{ display: "block", overflow: "visible" }}>
+    {[0, 1, 2].map((i) => { const u = (t * 0.9 + i / 3) % 1; return <circle key={i} cx={450} cy={235} r={120 + u * 520} fill="none" stroke={N.white} strokeWidth={18 * (1 - u)} opacity={(1 - u) * 0.8} />; })}
+    {items.map((d, i) => { const q = bk(rp(lt, at + i * pc, at + 0.22 + i * pc)); return <g key={i} transform={`translate(${108 + i * 228} 235) rotate(${Math.sin(t * 30) * 1.2 * (lt > at + 4 * pc ? 1 : 0)})`}><rect x={-102} y={-170} width={204} height={340} fill={N.ink} opacity={0.22} /><g transform={`scale(${q})`} opacity={cl(q * 2)}><rect x={-102} y={-170} width={204} height={340} fill={N.ink} /><text x={0} y={104} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={300} fill={N.yellow}>{d}</text></g></g>; })}</svg>
+    <div style={{ ...TEXT, fontWeight: 850 as any, fontSize: 52, color: c, marginTop: 14 }}>{sub}</div></div>,
+};
