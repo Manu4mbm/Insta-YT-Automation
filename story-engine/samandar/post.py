@@ -1,4 +1,4 @@
-# NOT YET APPROVED (draft of 27 Dec 2026): proposed slot Tue 29 Dec 2026 15:30 IST = 10:00 UTC on Instagram, YouTube and X
+# Approved by the owner on 27 Dec 2026, queued for Tue 29 Dec 2026 15:30 IST = 10:00 UTC on Instagram, YouTube and X
 P=dict(slug='barf-pighli-samandar',src='/home/claude/samandar/out/samandar-66m-2026-12-29.mp4',cover='/home/claude/samandar/out/samandar-66m-cover.jpg',
  yt='अगर सारी बर्फ़ पिघल जाए तो? पटना तक समंदर! 🌊 #shorts',
  yd='''अगर दुनिया की सारी बर्फ़ पिघल जाए, तो समंदर क़रीब 66 मीटर ऊपर चढ़ेगा। मुंबई, कोच्चि, चेन्नई, कोलकाता... और फिर समंदर बिहार तक!

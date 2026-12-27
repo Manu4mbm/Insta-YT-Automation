@@ -166,6 +166,6 @@
 - Tue 29 Dec post `pers-w5-tue-same-barrel` (diesel surplus, LPG shortage) approved by Mr. Dixit on 26 Dec and queued for 08:00 IST; graphic source docs/linkedin/same_barrel_graphic.py. Review of the three types due 30 Jan 2027.
 - LinkedIn tokens expire: protech 22 Jan 2027, personal 24 Jan 2027. Owner must reconnect both.
 
-## 2026-12-27: "सारी बर्फ़ पिघल जाए तो?" reel (made, waiting for the owner's yes)
+## 2026-12-27: "सारी बर्फ़ पिघल जाए तो?" reel (approved, scheduled)
 - 45.5 s, same 3D map look as the Himalaya reel, new water renderer in `story-engine/samandar/`. Texts in `story-engine/samandar/post.py`.
-- Proposed slot: Tue 29 Dec 15:30 IST on Instagram, YouTube and X. NOT queued until he says go ahead.
+- Slug `barf-pighli-samandar`, queued for Tue 29 Dec 15:30 IST on Instagram, YouTube and X.
