@@ -1,0 +1,313 @@
+{
+ "slug": "n1228-court",
+ "date": "28 DEC",
+ "cat": "ajab",
+ "voice": "n1228-court.wav",
+ "voiceEnd": 33.55,
+ "endCard": 2.4,
+ "bed": "news-bed.mp3",
+ "bedVol": 0.14,
+ "shots": [
+  {
+   "a": 0,
+   "b": 3.45,
+   "scene": "caught",
+   "ground": "yellow",
+   "lines": [
+    "AI ka draft",
+    "*pakda gaya"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "at": 1.9
+  },
+  {
+   "a": 3.45,
+   "b": 6.7,
+   "scene": "pages",
+   "ground": "blue",
+   "lines": [
+    "Delhi",
+    "*High Court"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "sub": "List of dates"
+  },
+  {
+   "a": 6.7,
+   "b": 9.1,
+   "scene": "bracket",
+   "ground": "red",
+   "lines": [
+    "Likha",
+    "*reh gaya"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "[To be filled –",
+    "see filing note]",
+    "Draft ke andar chhooti line"
+   ],
+   "at": 0.75,
+   "pace": 1.0
+  },
+  {
+   "a": 9.1,
+   "b": 11.3,
+   "scene": "blank",
+   "ground": "white",
+   "lines": [
+    "Baad mein",
+    "*bharna hai"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "at": 0.7,
+   "sub": "Yaani jagah khaali thi"
+  },
+  {
+   "a": 11.3,
+   "b": 14.3,
+   "scene": "dates",
+   "ground": "violet",
+   "lines": [
+    "Dates ki list",
+    "*AI se bani?"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "DATE",
+    "-",
+    "DATE",
+    "-",
+    "DATE"
+   ],
+   "at": 0.25,
+   "pace": 0.38
+  },
+  {
+   "a": 14.3,
+   "b": 17.35,
+   "scene": "costs",
+   "ground": "green",
+   "lines": [
+    "Vakil par",
+    "*₹10,000"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "VAKIL",
+    "NDMC"
+   ],
+   "at": 1.0,
+   "sub": "Do hafte mein, court ka order"
+  },
+  {
+   "a": 17.35,
+   "b": 18.85,
+   "scene": "head",
+   "ground": "yellow",
+   "lines": [
+    "Par",
+    "headline",
+    "*aadhi hai"
+   ],
+   "size": 250,
+   "hideDevu": false,
+   "mood": "doubt"
+  },
+  {
+   "a": 18.85,
+   "b": 21.55,
+   "scene": "find",
+   "ground": "blue",
+   "lines": [
+    "AI par rok?",
+    "*Nahi mili"
+   ],
+   "size": 190,
+   "hideDevu": false,
+   "items": [
+    "AI par rok"
+   ],
+   "sub": "News reports, 27 Dec",
+   "stamp": "0 baar",
+   "at": 1.45,
+   "mood": "read"
+  },
+  {
+   "a": 21.55,
+   "b": 25.1,
+   "scene": "unchecked",
+   "ground": "red",
+   "lines": [
+    "Bina check",
+    "*file hua"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "Draft",
+    "Check",
+    "COURT FILING"
+   ],
+   "at": 1.9
+  },
+  {
+   "a": 25.1,
+   "b": 27.55,
+   "scene": "papers",
+   "ground": "white",
+   "lines": [
+    "Aapke",
+    "*liye"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "RESUME",
+    "APPLICATION"
+   ],
+   "at": 0.1,
+   "pace": 0.85
+  },
+  {
+   "a": 27.55,
+   "b": 31.2,
+   "scene": "checks",
+   "ground": "green",
+   "lines": [
+    "Bhejne se",
+    "*pehle dekhiye"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "Khaali bracket|1.1",
+    "Naam|2.2",
+    "Tareekh|2.75"
+   ]
+  },
+  {
+   "a": 31.2,
+   "b": 33.55,
+   "scene": "who",
+   "ground": "ink",
+   "lines": [
+    "Zimmedari",
+    "*kiski?"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "at": 1.2
+  }
+ ],
+ "captions": [
+  [
+   0,
+   "Court mein *petition pahunchi,"
+  ],
+  [
+   1.38,
+   "aur AI ka *adhoora *draft pakda gaya!"
+  ],
+  [
+   3.5,
+   "*Delhi *High *Court mein"
+  ],
+  [
+   4.85,
+   "document ke andar *likha *reh *gaya:"
+  ],
+  [
+   6.75,
+   "“*To *be *filled,"
+  ],
+  [
+   7.7,
+   "*see *filing *note”"
+  ],
+  [
+   9.15,
+   "Matlab, yahan *baad *mein bharna hai."
+  ],
+  [
+   11.35,
+   "Court ko *laga,"
+  ],
+  [
+   12.3,
+   "tareekhon ki list *AI *se bani hai."
+  ],
+  [
+   14.35,
+   "Vakil ko *das *hazaar rupaye"
+  ],
+  [
+   15.7,
+   "*NDMC ko dene honge."
+  ],
+  [
+   17.4,
+   "Par headline *aadhi hai."
+  ],
+  [
+   18.9,
+   "Kisi report mein"
+  ],
+  [
+   20.0,
+   "AI par *rok ki baat *nahi."
+  ],
+  [
+   21.6,
+   "Court ki *naaraazgi:"
+  ],
+  [
+   22.95,
+   "draft *bina *check kiye file hua."
+  ],
+  [
+   25.15,
+   "*Aapke *liye:"
+  ],
+  [
+   25.9,
+   "resume ho ya application,"
+  ],
+  [
+   27.6,
+   "bhejne se pehle"
+  ],
+  [
+   28.5,
+   "*khaali *bracket,"
+  ],
+  [
+   29.7,
+   "*naam aur *tareekh dekhiye."
+  ],
+  [
+   31.25,
+   "Galti *AI *ki,"
+  ],
+  [
+   32.45,
+   "toh zimmedari *kiski?"
+  ]
+ ],
+ "sources": [
+  [
+   0,
+   "Delhi HC order, 22 Dec (via HT, 27 Dec)"
+  ],
+  [
+   18.85,
+   "Hindustan Times, 27 Dec"
+  ]
+ ]
+}
