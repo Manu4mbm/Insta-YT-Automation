@@ -174,3 +174,7 @@
 - The owner wants the Himalaya "what if" type from now on: it got the best views (about 25K on Instagram).
 - `andaman-na-hota` (45.9 s, proposed Wed 30 Dec 15:30 IST) and `angrez-na-aate` (48.3 s, proposed Thu 31 Dec 15:30 IST), Instagram, YouTube and X. Approved by the owner 29 Dec 14:59 IST; six rows queued, hosted files checked byte for byte.
 - Code, scenes and post texts: `story-engine/andaman/`, `story-engine/company/`. New in the map renderer: land that sinks (vn), a sea that drains to the real sea floor (dr), coloured zones that spread by date (za, zt), painted layers (ova).
+
+## 2026-12-29: ISRO Mars video (YouTube only)
+- Slug `isro-mars-budget`, kind long, 2:19, English, owner's own video, title, description and thumbnail. Queued for Wed 30 Dec 15:00 IST on YouTube only, as he asked. Not on Instagram or X.
+- Original 362 MB, hosted copy 95 MB at the same 1080p size (GitHub limit is 100 MB per file).
