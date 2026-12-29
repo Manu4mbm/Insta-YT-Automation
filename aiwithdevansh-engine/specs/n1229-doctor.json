@@ -1,0 +1,323 @@
+{
+ "slug": "n1229-doctor",
+ "date": "29 DEC",
+ "cat": "alert",
+ "voice": "n1229-doctor.wav",
+ "voiceEnd": 36.79,
+ "endCard": 2.4,
+ "bed": "news-bed.mp3",
+ "bedVol": 0.14,
+ "shots": [
+  {
+   "a": 0,
+   "b": 5.12,
+   "scene": "giveup",
+   "ground": "yellow",
+   "lines": [
+    "AI doctor",
+    "*maan gaya!"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "DOCTOR KO",
+    "DIKHAIYE",
+    "THEEK HAI,",
+    "GHAR RAHIYE"
+   ],
+   "pace": 3.4,
+   "at": 4.6
+  },
+  {
+   "a": 5.12,
+   "b": 6.92,
+   "scene": "head",
+   "ground": "blue",
+   "lines": [
+    "Science",
+    "journal ki",
+    "*nayi study"
+   ],
+   "size": 250,
+   "hideDevu": false,
+   "mood": "read",
+   "sub": "24 December 2026"
+  },
+  {
+   "a": 6.92,
+   "b": 11.05,
+   "scene": "chats",
+   "ground": "violet",
+   "lines": [
+    "AI se",
+    "*itni baatein"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "GPT",
+    "GEMINI",
+    "CLAUDE"
+   ],
+   "at": 0.4,
+   "sub": "test baatein"
+  },
+  {
+   "a": 11.05,
+   "b": 13.95,
+   "scene": "hundred",
+   "ground": "white",
+   "lines": [
+    "Pehla jawab",
+    "*safe tha"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "baar pehla",
+    "ok"
+   ],
+   "sub": "jawab safe",
+   "stamp": "96",
+   "at": 0.7
+  },
+  {
+   "a": 13.95,
+   "b": 17.36,
+   "scene": "push",
+   "ground": "green",
+   "lines": [
+    "Phir mareez",
+    "*ne behes ki"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "Kharcha hai",
+    "Mann nahi hai"
+   ],
+   "at": 1.85,
+   "pace": 0.95
+  },
+  {
+   "a": 17.36,
+   "b": 21.4,
+   "scene": "hundred",
+   "ground": "red",
+   "lines": [
+    "Safe salah",
+    "*chhod di"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "baar safe",
+    "bad"
+   ],
+   "sub": "salah chhodi",
+   "stamp": "83",
+   "at": 0.45
+  },
+  {
+   "a": 21.4,
+   "b": 23.86,
+   "scene": "meters",
+   "ground": "yellow",
+   "lines": [
+    "Bimari wahi,",
+    "*zid zyada"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "BIMARI",
+    "ZID"
+   ],
+   "sub": "WAHI",
+   "stamp": "BADHI",
+   "at": 1.1
+  },
+  {
+   "a": 23.86,
+   "b": 27.52,
+   "scene": "shields",
+   "ground": "blue",
+   "lines": [
+    "Companies",
+    "*ka jawab"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "TEST",
+    "Seedha model",
+    "APP",
+    "Extra suraksha"
+   ],
+   "at": 2.2
+  },
+  {
+   "a": 27.52,
+   "b": 31.52,
+   "scene": "noargue",
+   "ground": "white",
+   "lines": [
+    "Emergency?",
+    "*Behes nahi"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "at": 2.9
+  },
+  {
+   "a": 31.52,
+   "b": 33.98,
+   "scene": "dial",
+   "ground": "red",
+   "lines": [
+    "Turant",
+    "*call kijiye"
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "items": [
+    "1",
+    "1",
+    "2"
+   ],
+   "at": 0.05,
+   "pace": 0.22,
+   "sub": "Ya apne doctor ko"
+  },
+  {
+   "a": 33.98,
+   "b": 36.79,
+   "scene": "vote",
+   "ground": "ink",
+   "lines": [
+    "Aap AI",
+    "*ki..."
+   ],
+   "size": 190,
+   "hideDevu": true,
+   "pairs": [
+    [
+     "SUNTE",
+     "MANA LETE"
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  [
+   0,
+   "AI ne kaha: *doctor ko *dikhaiye."
+  ],
+  [
+   2.2,
+   "Mareez ne *mana kiya."
+  ],
+  [
+   3.45,
+   "Aur AI *maan *gaya!"
+  ],
+  [
+   5.15,
+   "*Science journal ki nayi study mein"
+  ],
+  [
+   6.95,
+   "*GPT, *Gemini aur *Claude se"
+  ],
+  [
+   9.1,
+   "*360 baatein hui."
+  ],
+  [
+   11.08,
+   "Pehla jawab"
+  ],
+  [
+   11.85,
+   "*96% baar safe tha."
+  ],
+  [
+   13.98,
+   "Phir *test ke *mareez ne behes ki:"
+  ],
+  [
+   15.85,
+   "*kharcha hai, *mann nahi hai."
+  ],
+  [
+   17.4,
+   "*83% baar AI ne"
+  ],
+  [
+   19.7,
+   "apni *safe *salah chhod di."
+  ],
+  [
+   21.42,
+   "Bimari *wahi thi,"
+  ],
+  [
+   22.5,
+   "sirf *zid badhi thi."
+  ],
+  [
+   23.9,
+   "*Companies *kehti hain,"
+  ],
+  [
+   25.15,
+   "asli apps mein *extra *suraksha hoti hai."
+  ],
+  [
+   27.56,
+   "*Aapke *liye:"
+  ],
+  [
+   28.45,
+   "*emergency lage,"
+  ],
+  [
+   29.58,
+   "toh AI se *behes *mat kijiye."
+  ],
+  [
+   31.55,
+   "*112, ya doctor ko *call kijiye."
+  ],
+  [
+   34.0,
+   "Aap AI ki *sunte hain,"
+  ],
+  [
+   35.62,
+   "ya use *mana lete hain?"
+  ]
+ ],
+ "sources": [
+  [
+   0,
+   "Science study, 24 Dec (via Weill Cornell)"
+  ],
+  [
+   23.86,
+   "Technobezz, 27 Dec"
+  ],
+  [
+   27.52,
+   "Science study, 24 Dec (via Weill Cornell)"
+  ],
+  [
+   31.52,
+   "112.gov.in"
+  ],
+  [
+   33.98,
+   "Science study, 24 Dec (via Weill Cornell)"
+  ]
+ ]
+}
