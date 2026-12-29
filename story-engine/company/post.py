@@ -1,4 +1,4 @@
-# draft of 29 Dec 2026, NOT YET APPROVED: proposed slot Thu 31 Dec 2026 15:30 IST = 10:00 UTC on Instagram, YouTube and X
+# approved and queued 29 Dec 2026: slot Thu 31 Dec 2026 15:30 IST = 10:00 UTC on Instagram, YouTube and X
 P=dict(slug='angrez-na-aate',src='/home/claude/company/out/angrez-na-aate.mp4',cover='/home/claude/company/out/angrez-na-aate-cover.jpg',at='2026-12-31T10:00:00Z',
  yt='अगर अंग्रेज़ भारत आते ही नहीं तो? 31 दिसंबर 1600 का वो काग़ज़ 📜 #shorts',
  yd='''31 दिसंबर 1600 को लंदन में एक चार्टर पर मुहर लगी और ईस्ट इंडिया कंपनी बनी। अगर वो काग़ज़ होता ही नहीं, तो भारत कैसा होता?

@@ -170,7 +170,7 @@
 - 45.5 s, same 3D map look as the Himalaya reel, new water renderer in `story-engine/samandar/`. Texts in `story-engine/samandar/post.py`.
 - Slug `barf-pighli-samandar`, queued for Tue 29 Dec 15:30 IST on Instagram, YouTube and X.
 
-## 2026-12-29: two "अगर… तो?" reels for 30 and 31 Dec (made, waiting for the owner's yes)
+## 2026-12-29: two "अगर… तो?" reels for 30 and 31 Dec (approved and QUEUED)
 - The owner wants the Himalaya "what if" type from now on: it got the best views (about 25K on Instagram).
-- `andaman-na-hota` (45.9 s, proposed Wed 30 Dec 15:30 IST) and `angrez-na-aate` (48.3 s, proposed Thu 31 Dec 15:30 IST), Instagram, YouTube and X. NOT queued until he says go ahead.
+- `andaman-na-hota` (45.9 s, proposed Wed 30 Dec 15:30 IST) and `angrez-na-aate` (48.3 s, proposed Thu 31 Dec 15:30 IST), Instagram, YouTube and X. Approved by the owner 29 Dec 14:59 IST; six rows queued, hosted files checked byte for byte.
 - Code, scenes and post texts: `story-engine/andaman/`, `story-engine/company/`. New in the map renderer: land that sinks (vn), a sea that drains to the real sea floor (dr), coloured zones that spread by date (za, zt), painted layers (ova).

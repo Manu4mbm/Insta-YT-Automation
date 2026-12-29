@@ -1,4 +1,4 @@
-# draft of 29 Dec 2026, NOT YET APPROVED: proposed slot Wed 30 Dec 2026 15:30 IST = 10:00 UTC on Instagram, YouTube and X
+# approved and queued 29 Dec 2026: slot Wed 30 Dec 2026 15:30 IST = 10:00 UTC on Instagram, YouTube and X
 P=dict(slug='andaman-na-hota',src='/home/claude/andaman/out/andaman-na-hota.mp4',cover='/home/claude/andaman/out/andaman-na-hota-cover.jpg',at='2026-12-30T10:00:00Z',
  yt='अगर अंडमान भारत का न होता तो? पानी हटाया तो निकले पहाड़! 🌊 #shorts',
  yd='''अगर अंडमान-निकोबार भारत के न होते, तो क्या होता? क़रीब 6 लाख वर्ग किलोमीटर समंदर, मलक्का के रास्ते पर नज़र और भारत का इकलौता सक्रिय ज्वालामुखी, सब हाथ से निकल जाता।
