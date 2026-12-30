@@ -184,3 +184,4 @@
 - Three wordings in his description were corrected (river age, 19,800 m³/s is the yearly mean, no SOURCES.md for viewers) and shown to him.
 - Told him: the maps draw the Assam foothill state border but not the India-Tibet border north of Arunachal.
 - Original 267 MB, hosted copy 99.8 MB (GitHub limit 100 MiB per file).
+- 30 Dec 17:41 IST: owner said "wait, will clear on this by tomorrow morning". Row set to status `hold` (the uploader only takes `queued`). When he clears it: apply his map/description answer, set status back to `queued`; upload starts 30 minutes before the slot, so by 12:45 IST for 13:30.
