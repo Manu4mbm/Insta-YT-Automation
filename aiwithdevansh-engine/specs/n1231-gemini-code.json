@@ -1,0 +1,339 @@
+{
+ "slug": "n1231-gemini-code",
+ "date": "31 DEC",
+ "cat": "alert",
+ "voice": "n1231-gemini-code.wav",
+ "voiceEnd": 34.04,
+ "endCard": 2.4,
+ "bed": "news-bed.mp3",
+ "bedVol": 0.14,
+ "shots": [
+  {
+   "a": 0,
+   "b": 2.5,
+   "scene": "codegrab",
+   "ground": "yellow",
+   "lines": [
+    "Gemini ka code",
+    "*chori!"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "items": [
+    "AI KA CODE"
+   ]
+  },
+  {
+   "a": 2.5,
+   "b": 4.02,
+   "scene": "mydata",
+   "ground": "red",
+   "lines": [
+    "Kya aapka",
+    "*data bhi gaya?"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "items": [
+    "Aapka data"
+   ]
+  },
+  {
+   "a": 4.02,
+   "b": 7.42,
+   "scene": "twodays",
+   "ground": "blue",
+   "lines": [
+    "Christmas par",
+    "*ghuspaith"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 1.12,
+   "pace": 2.0,
+   "items": [
+    "24",
+    "25",
+    "DEC 2026"
+   ],
+   "sub": "Google ke mutabik"
+  },
+  {
+   "a": 7.42,
+   "b": 9.97,
+   "scene": "breakin",
+   "ground": "ink",
+   "lines": [
+    "Testing system",
+    "*mein ghusa"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 1.95,
+   "items": [
+    "TESTING SYSTEM"
+   ]
+  },
+  {
+   "a": 9.97,
+   "b": 13.42,
+   "scene": "badge",
+   "ground": "violet",
+   "lines": [
+    "Raasta?",
+    "*Ek login"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 2.5,
+   "items": [
+    "EMPLOYEE",
+    "LOGIN"
+   ]
+  },
+  {
+   "a": 13.42,
+   "b": 19.36,
+   "scene": "copies",
+   "ground": "green",
+   "lines": [
+    "2 AI models ka",
+    "*code copy"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 2.45,
+   "pace": 4.35,
+   "items": [
+    "GEMINI 4",
+    "HYDROGEN",
+    "CARBON"
+   ],
+   "sub": "COPY"
+  },
+  {
+   "a": 19.36,
+   "b": 23.34,
+   "scene": "nosign",
+   "ground": "white",
+   "lines": [
+    "User data ka",
+    "*kya hua?"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 2.8,
+   "items": [
+    "USER DATA",
+    "Google ka kehna:",
+    "SANKET NAHI MILA"
+   ]
+  },
+  {
+   "a": 23.34,
+   "b": 26.2,
+   "scene": "blanks",
+   "ground": "ink",
+   "lines": [
+    "2 jawab",
+    "*abhi baaki"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 0.6,
+   "pace": 1.95,
+   "items": [
+    "HACKER?"
+   ]
+  },
+  {
+   "a": 26.2,
+   "b": 29.88,
+   "scene": "weights",
+   "ground": "violet",
+   "lines": [
+    "AI ka asli",
+    "*dimaag bhi?"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 1.85,
+   "items": [
+    "MODEL WEIGHTS?",
+    "Seekhi hui samajh = weights"
+   ]
+  },
+  {
+   "a": 29.88,
+   "b": 31.63,
+   "scene": "silent",
+   "ground": "yellow",
+   "lines": [
+    "Google ne",
+    "*nahi bataya"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 0.8,
+   "items": [
+    "GOOGLE KA BLOG",
+    "Model weights gaye?",
+    "JAWAB NAHI"
+   ]
+  },
+  {
+   "a": 31.63,
+   "b": 34.04,
+   "scene": "vote",
+   "ground": "ink",
+   "lines": [
+    "Itna kehna",
+    "*kaafi hai?"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "pairs": [
+    [
+     "HAAN",
+     "NAHI"
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  [
+   0,
+   "Google ke *Gemini ka"
+  ],
+  [
+   1.25,
+   "code *chori ho gaya."
+  ],
+  [
+   2.5,
+   "Kya *aapka *data bhi gaya?"
+  ],
+  [
+   4.05,
+   "Google ke mutabik,"
+  ],
+  [
+   5.15,
+   "*24 aur *25 December ko"
+  ],
+  [
+   7.42,
+   "ek hacker uske"
+  ],
+  [
+   8.5,
+   "*testing *system mein ghusa."
+  ],
+  [
+   9.98,
+   "*Raasta?"
+  ],
+  [
+   10.8,
+   "Ek employee ke *login se"
+  ],
+  [
+   12.15,
+   "judi *kamzori."
+  ],
+  [
+   13.44,
+   "Wo do *AI *models ka"
+  ],
+  [
+   14.78,
+   "code *copy kar gaya:"
+  ],
+  [
+   15.87,
+   "Gemini 4 *Hydrogen"
+  ],
+  [
+   17.36,
+   "aur Gemini 4 *Carbon."
+  ],
+  [
+   19.38,
+   "Google kehta hai,"
+  ],
+  [
+   20.33,
+   "*user *data tak"
+  ],
+  [
+   21.26,
+   "pahunchne ka koi"
+  ],
+  [
+   22.18,
+   "*sanket *nahi mila."
+  ],
+  [
+   23.36,
+   "Par *do *jawab"
+  ],
+  [
+   24.14,
+   "abhi baaki hain."
+  ],
+  [
+   25.3,
+   "*Hacker kaun tha?"
+  ],
+  [
+   26.22,
+   "Aur kya AI ka"
+  ],
+  [
+   27.22,
+   "*asli *dimaag,"
+  ],
+  [
+   28.07,
+   "yaani *model *weights,"
+  ],
+  [
+   29.1,
+   "bhi gaya?"
+  ],
+  [
+   29.9,
+   "Google ne ye"
+  ],
+  [
+   30.7,
+   "*nahi *bataya."
+  ],
+  [
+   31.66,
+   "Kya aapke liye"
+  ],
+  [
+   32.39,
+   "Google ka itna kehna"
+  ],
+  [
+   33.43,
+   "*kaafi hai?"
+  ]
+ ],
+ "sources": [
+  [
+   0,
+   "Google blog, 29 Dec"
+  ],
+  [
+   23.34,
+   "Google blog; TechRadar, 30 Dec"
+  ],
+  [
+   31.63,
+   ""
+  ]
+ ]
+}
