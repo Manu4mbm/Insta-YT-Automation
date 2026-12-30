@@ -185,3 +185,4 @@
 - Told him: the maps draw the Assam foothill state border but not the India-Tibet border north of Arunachal.
 - Original 267 MB, hosted copy 99.8 MB (GitHub limit 100 MiB per file).
 - 30 Dec 17:41 IST: owner said "wait, will clear on this by tomorrow morning". Row set to status `hold` (the uploader only takes `queued`). When he clears it: apply his map/description answer, set status back to `queued`; upload starts 30 minutes before the slot, so by 12:45 IST for 13:30.
+- 30 Dec 18:59 IST: owner sent a corrected video. Checked: foothill line gone, outer border now follows India's official boundary (all of J&K, Ladakh, Arunachal). A leftover Line of Control showed in the three widest shots (0:00-0:06, 0:35-0:43, 3:19-3:33); retouched out here. Hosted as `brahmaputra-u-turn-v2.mp4`, first version removed. Row still on `hold` until he says go ahead.
