@@ -178,3 +178,9 @@
 ## 2026-12-29: ISRO Mars video (YouTube only)
 - Slug `isro-mars-budget`, kind long, 2:19, English, owner's own video, title, description and thumbnail. Queued for Wed 30 Dec 15:00 IST on YouTube only, as he asked. Not on Instagram or X.
 - Original 362 MB, hosted copy 95 MB at the same 1080p size (GitHub limit is 100 MB per file).
+
+## 2026-12-30: Brahmaputra video (YouTube only)
+- Slug `brahmaputra-u-turn`, kind long, 3:34, Hindi, owner's own video, title and thumbnail. Queued for Thu 31 Dec 13:30 IST on YouTube only. Not on Instagram or X.
+- Three wordings in his description were corrected (river age, 19,800 m³/s is the yearly mean, no SOURCES.md for viewers) and shown to him.
+- Told him: the maps draw the Assam foothill state border but not the India-Tibet border north of Arunachal.
+- Original 267 MB, hosted copy 99.8 MB (GitHub limit 100 MiB per file).
