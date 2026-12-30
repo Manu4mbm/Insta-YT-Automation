@@ -1,0 +1,321 @@
+{
+ "slug": "n1230-paper",
+ "date": "30 DEC",
+ "cat": "badi",
+ "voice": "n1230-paper.wav",
+ "voiceEnd": 36.83,
+ "endCard": 2.4,
+ "bed": "news-bed.mp3",
+ "bedVol": 0.14,
+ "shots": [
+  {
+   "a": 0,
+   "b": 2.42,
+   "scene": "omr",
+   "ground": "yellow",
+   "lines": [
+    "Teacher ka paper",
+    "*AI ne banaya?"
+   ],
+   "hideDevu": true,
+   "size": 165
+  },
+  {
+   "a": 2.42,
+   "b": 6.52,
+   "scene": "halls",
+   "ground": "blue",
+   "lines": [
+    "UP TGT-PGT",
+    "*pareeksha"
+   ],
+   "hideDevu": true,
+   "size": 170,
+   "at": 2.55,
+   "sub": "ummeedvaar (kareeb), TGT + PGT"
+  },
+  {
+   "a": 6.52,
+   "b": 10.8,
+   "scene": "signs",
+   "ground": "violet",
+   "lines": [
+    "Ummeedvaaron",
+    "*ka aarop"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 0.95,
+   "pace": 2.95,
+   "items": [
+    "SAWAAL",
+    "AI SE?",
+    "SYLLABUS",
+    "SE BAAHAR?"
+   ]
+  },
+  {
+   "a": 10.8,
+   "b": 13.0,
+   "scene": "denied",
+   "ground": "white",
+   "lines": [
+    "Aayog ka",
+    "*jawaab"
+   ],
+   "hideDevu": true,
+   "size": 170,
+   "at": 1.25,
+   "items": [
+    "AI SE",
+    "PAPER?",
+    "NAHI!"
+   ]
+  },
+  {
+   "a": 13.0,
+   "b": 17.4,
+   "scene": "affidavit",
+   "ground": "green",
+   "lines": [
+    "High Court mein",
+    "*halafnaama"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 3.45,
+   "items": [
+    "HALAFNAAMA",
+    "Aayog ki taraf se"
+   ]
+  },
+  {
+   "a": 17.4,
+   "b": 20.15,
+   "scene": "empty",
+   "ground": "ink",
+   "lines": [
+    "Abhi kuch",
+    "*saabit nahi"
+   ],
+   "hideDevu": true,
+   "size": 175,
+   "at": 1.95,
+   "items": [
+    "SABOOT",
+    "SAABIT NAHI"
+   ]
+  },
+  {
+   "a": 20.15,
+   "b": 24.25,
+   "scene": "panel",
+   "ground": "yellow",
+   "lines": [
+    "3 professor",
+    "*karenge jaanch"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 0.6,
+   "items": [
+    "Har aapatti dekhi jayegi"
+   ]
+  },
+  {
+   "a": 24.25,
+   "b": 28.05,
+   "scene": "extend",
+   "ground": "red",
+   "lines": [
+    "TGT di thi?",
+    "*5 Jan tak"
+   ],
+   "hideDevu": true,
+   "size": 170,
+   "at": 1.3,
+   "pace": 2.85,
+   "items": [
+    "JAN 2027",
+    "Aapatti",
+    "BHEJO"
+   ]
+  },
+  {
+   "a": 28.05,
+   "b": 33.12,
+   "scene": "equal",
+   "ground": "blue",
+   "lines": [
+    "Sawaal galat?",
+    "*Sabko number"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "at": 1.85,
+   "pace": 3.35,
+   "items": [
+    "Sawaal"
+   ],
+   "sub": "Barabar ya ausat number: aayog"
+  },
+  {
+   "a": 33.12,
+   "b": 36.83,
+   "scene": "vote",
+   "ground": "ink",
+   "lines": [
+    "Paper AI se",
+    "*banna chahiye?"
+   ],
+   "hideDevu": true,
+   "size": 165,
+   "pairs": [
+    [
+     "HAAN",
+     "NAHI"
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  [
+   0,
+   "Kya teacher bharti ka"
+  ],
+  [
+   1.1,
+   "paper *AI *ne banaya?"
+  ],
+  [
+   2.45,
+   "UP ki *TGT-PGT pareeksha."
+  ],
+  [
+   4.6,
+   "Kareeb *11 *lakh ummeedvaar."
+  ],
+  [
+   6.55,
+   "Unka *aarop:"
+  ],
+  [
+   7.55,
+   "sawaal *AI *se bane hain,"
+  ],
+  [
+   9.3,
+   "aur *syllabus se *baahar hain."
+  ],
+  [
+   10.85,
+   "Aayog ka jawaab:"
+  ],
+  [
+   12.05,
+   "*bilkul *nahi!"
+  ],
+  [
+   13.05,
+   "High Court mein diya"
+  ],
+  [
+   14.05,
+   "*halafnaama kehta hai:"
+  ],
+  [
+   15.2,
+   "paper banane mein"
+  ],
+  [
+   16.45,
+   "*AI *mana hai."
+  ],
+  [
+   17.45,
+   "Toh *sach kya hai?"
+  ],
+  [
+   18.65,
+   "Abhi kuch *saabit *nahi hua."
+  ],
+  [
+   20.2,
+   "Par sawaalon ki *jaanch hogi."
+  ],
+  [
+   21.9,
+   "*Teen *professor"
+  ],
+  [
+   22.9,
+   "har *aapatti dekhenge."
+  ],
+  [
+   24.3,
+   "*TGT di thi?"
+  ],
+  [
+   25.5,
+   "*5 *January tak"
+  ],
+  [
+   26.5,
+   "online *aapatti darj karein."
+  ],
+  [
+   28.1,
+   "Aayog ke mutaabik,"
+  ],
+  [
+   29.3,
+   "sawaal *galat nikla,"
+  ],
+  [
+   30.6,
+   "toh sabko *barabar"
+  ],
+  [
+   31.88,
+   "ya *ausat number."
+  ],
+  [
+   33.15,
+   "Ab *aap bataiye:"
+  ],
+  [
+   34.2,
+   "kya pareeksha ka paper"
+  ],
+  [
+   35.5,
+   "*AI *se banna chahiye?"
+  ]
+ ],
+ "sources": [
+  [
+   0,
+   "India Today, 29 Dec"
+  ],
+  [
+   2.42,
+   "India Today, 29 Dec"
+  ],
+  [
+   13.0,
+   "India Today, NDTV, 29 Dec"
+  ],
+  [
+   24.25,
+   "Times of India, 29 Dec"
+  ],
+  [
+   28.05,
+   "NDTV, 29 Dec"
+  ],
+  [
+   33.12,
+   ""
+  ]
+ ]
+}
