@@ -1,4 +1,4 @@
-# prepared 31 Dec 2026, waiting for the owner's approval: slot Fri 1 Jan 2027 15:30 IST = 10:00 UTC on Instagram, YouTube and X
+# approved and queued 31 Dec 2026: slot Fri 1 Jan 2027 15:30 IST = 10:00 UTC on Instagram, YouTube and X
 P=dict(slug='ghats-na-hote',src='/home/claude/ghats/out/ghats-na-hote.mp4',cover='/home/claude/ghats/out/ghats-na-hote-cover.jpg',at='2027-01-01T10:00:00Z',
  yt='अगर पश्चिमी घाट ग़ायब हो जाएँ तो? भारत के साथ क्या होगा 😱 #shorts',
  yd='''अगर 1,600 किलोमीटर लंबे पश्चिमी घाट अचानक ग़ायब हो जाएँ, तो क्या होगा?
