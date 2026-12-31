@@ -26,6 +26,7 @@
 - **Brahmaputra thumbnail replaced 31 Dec 19:06 IST** (owner's yes): public/media/brahmaputra-u-turn-yt-thumb-v2.jpg, applied with /api/admin/yt-thumbnail?slug=brahmaputra-u-turn; the first one is still in public/media.
 - **ghats-na-hote (पश्चिमी घाट what-if, 47.6 s)**: made 31 Dec with the relief engine on a 500 m grid of southern India (`story-engine/ghats/`); meant for Fri 1 Jan 15:30 IST on all three; texts in story-engine/ghats/post.py. Approved by the owner 31 Dec 20:10 and queued on Instagram, YouTube Shorts and X.
 - **bharat-tapu (भारत एक टापू what-if, 44.8 s)**: made 31 Dec with the moving-continent engine (`story-engine/tapu/`, drift.cpp; Everest scene uses ever.cpp); texts in story-engine/tapu/post.py. Approved by the owner 31 Dec 22:05 and queued for Sat 2 Jan 15:30 IST on Instagram, YouTube Shorts and X.
+- **Andaman long video (Wed 6 Jan 19:00 IST, YouTube only)**: script of about 13 min written 31 Dec and sent to the owner as a claude.ai doc: https://claude.ai/artifact/1qGWKumAFF89PuW5h93D6f. Read that doc again before recording (he may edit it). Waiting for his word on chapter 10 (Coco Islands) and chapter 12 (Great Nicobar port): keep or cut. Re-check every figure on the full source page before the voice is made.
 - Next: webhook verify + comments field; add @protechsynergy & @visionguidersofficial (multi-account code); test post; brand placeholders; YouTube; App Review.
 - (old) Pending owner: Vercel secrets (CRON_SECRET, WEBHOOK_VERIFY_TOKEN, SUPABASE_SERVICE_ROLE_KEY, Meta vars), Vault `cron_secret`, brand placeholders.
 
