@@ -1,4 +1,4 @@
-# prepared 31 Dec 2026, waiting for the owner's approval: slot Sat 2 Jan 2027 15:30 IST = 10:00 UTC on Instagram, YouTube and X
+# prepared 31 Dec 2026, approved by the owner 31 Dec 22:05, queued for Sat 2 Jan 2027 15:30 IST = 10:00 UTC on Instagram, YouTube and X
 P=dict(slug='bharat-tapu',src='/home/claude/tapu/out/bharat-tapu.mp4',cover='/home/claude/tapu/out/bharat-tapu-cover.jpg',at='2027-01-02T10:00:00Z',
  yt='अगर भारत एशिया से टकराता ही नहीं, तो? भारत एक टापू होता! 🏝️ #shorts',
  yd='''अगर भारत एशिया से कभी टकराता ही नहीं, तो? तो आज भारत एक टापू होता: न हिमालय, न गंगा, और उत्तर के मैदान की जगह शायद समंदर!
