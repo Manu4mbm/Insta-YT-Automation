@@ -1,6 +1,6 @@
 # India by Bharat: plan for 1 to 10 January 2027
 
-Status, 31 December 2026: proposed, waiting for Mr. Dixit's go-ahead. Nothing is made or scheduled yet.
+Status, 31 December 2026: Mr. Dixit accepted the plan ("That's fine"). Each item is made, shown to him, and scheduled only after his yes. The Western Ghats reel is being made for 1 January.
 
 ## What the numbers say (31 December 2026)
 
@@ -20,6 +20,16 @@ Status, 31 December 2026: proposed, waiting for Mr. Dixit's go-ahead. Nothing is
 2. The topic changes each time (ISRO, Goa, Parliament seats, Navy), so YouTube cannot find a steady audience.
 3. They do not continue the Shorts that win.
 
+## Real figures from his YouTube Studio (last 28 days, long videos, 31 December)
+
+- Thumbnail impressions 9.8K, half of the previous 28 days. They come in one-day bursts on upload days (5, 19 and 30 December) and drop to almost zero the next day.
+- Click-through rate 2.3% on average, and about 1.7% to 1.9% on those upload days (read off the graph).
+- Average view duration 1:57, about 30% of the length.
+- That is about 15 watch hours in 28 days.
+- So the repairs are, in order: thumbnail and title, then the first two minutes, then length and topic.
+- 31 December: the Brahmaputra video got a brighter thumbnail with one question (his yes). Check impressions and click rate on 1 January evening.
+- Working targets for a new long video: click rate above 4% on day one, average viewing of 4:30 or more on 13 minutes.
+
 ## The model to study: Zing Geography
 
 Opened 30 November 2026. 14 videos, all long, 3D map, question titles. 13.2 lakh views and 2,380 subscribers in a month.
@@ -38,10 +48,10 @@ Opened 30 November 2026. 14 videos, all long, 3D map, question titles. 13.2 lakh
 | Watch hours in 365 days | 3,000 | 4,000 now, 8,000 from 1 February 2027 |
 | Or Shorts views in 90 days | 30 lakh | 1 crore now, 2 crore from 1 February 2027 |
 
-Estimates, assuming 13-minute videos of which people watch 40% (an assumption, to be replaced by our own figure):
+Estimates for 13-minute videos of which people watch 30% (our own figure for December):
 
-- 3,000 hours is about 35,000 long views. 8,000 hours is about 92,000.
-- At 3.5 minutes a video, 8,000 hours would need about 3.4 lakh views.
+- 3,000 hours is about 44,000 long views. 8,000 hours is about 1.2 lakh.
+- If the opening improves and people watch 40%, it is 35,000 and 92,000.
 - At Zing's rate, 500 subscribers is about 2.8 lakh long views and 1,000 is about 5.5 lakh. Subscribers are the harder half.
 
 ## Calendar
@@ -96,7 +106,7 @@ Its plan starts a weekly 18 to 22 minute film on 9 January. That and two long vi
 ## Limits
 
 - No view count can be promised. Most small channels' long "अगर हिमालय" videos have under 1,000 views.
-- Watch hours, click rate and view time are not visible to Claude; a YouTube Studio screenshot is needed.
+- Click rate and view time are not visible to Claude; a YouTube Studio screenshot is needed.
 - These channels surfaced because they succeeded. They show what is possible, not what is likely.
 
 ## Sources
