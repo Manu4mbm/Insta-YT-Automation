@@ -5,6 +5,7 @@ import { COURT } from "./court";
 import { DOCTOR } from "./doctor";
 import { EXAM } from "./exam";
 import { HEIST } from "./heist";
+import { KAMAL } from "./kamal";
 import { YEAR, NumHead } from "./year";
 export type NShot = { a: number; b: number; scene: string; ground?: string; lines?: string[]; text?: string; sub?: string; stamp?: string; items?: string[]; pairs?: [string, string][]; marks?: number[]; mood?: string; hideDevu?: boolean; at?: number; pace?: number; n?: number; size?: number; num?: string };
 const W = 960; // stage width, left edge 60
@@ -28,7 +29,7 @@ export const Scene: React.FC<P> = ({ sh, lt, t, cat }) => {
   const onInk = sh.ground === "ink"; const plate = sh.ground === "yellow" ? N.ink : sh.ground === "white" ? N.yellow : N.yellow; const plateFg = sh.ground === "yellow" ? N.yellow : N.ink;
   const Yr = YEAR[sh.scene];
   if (Yr) return <div style={{ position: "absolute", left: 60, top: 0, width: W }}>{sh.num ? <NumHead n={sh.num} lines={sh.lines ?? []} lt={lt} size={sh.size ?? 150} color={c} plate={plate} plateFg={plateFg} /> : <Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 170} color={c} plate={plate} plateFg={plateFg} />}<Yr lt={lt} t={t} at={at} pc={pc} c={c} sub={sh.sub} stamp={sh.stamp} items={items} marks={sh.marks ?? [0.6, 1.2]} /></div>;
-  const Pic = BANK[sh.scene] ?? COURT[sh.scene] ?? DOCTOR[sh.scene] ?? EXAM[sh.scene] ?? HEIST[sh.scene];
+  const Pic = BANK[sh.scene] ?? COURT[sh.scene] ?? DOCTOR[sh.scene] ?? EXAM[sh.scene] ?? HEIST[sh.scene] ?? KAMAL[sh.scene];
   if (Pic) return <div style={{ position: "absolute", left: 60, top: 0, width: W }}><Lines lines={sh.lines ?? []} lt={lt} size={sh.size ?? 170} color={c} plate={plate} plateFg={plateFg} /><Pic lt={lt} t={t} at={at} pc={pc} c={c} sub={sh.sub} stamp={sh.stamp} items={items} /></div>;
   switch (sh.scene) {
     case "head": return <div style={{ position: "absolute", left: 60, top: 0, width: W }}>

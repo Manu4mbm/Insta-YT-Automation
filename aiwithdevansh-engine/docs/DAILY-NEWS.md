@@ -5,7 +5,7 @@ The show is "Aaj Ka AI". The account stays "AI with Devansh" (IG @aiwithdevansh,
 
 ## Owner rules (never break)
 - Nothing is queued or posted until Mr. Dixit approves that reel's final video, caption and time.
-- State the ElevenLabs credit cost and get a yes BEFORE generating voice. One take per reel (generations_count 1).
+- State the ElevenLabs credit cost and get a yes BEFORE generating voice. Run estimate_only first: on 1 Jan 2027 eleven_v3 charged about 1 credit per character (558 for 97 words), double the earlier rate. One take per reel (generations_count 1).
 - No ReplyKaro. No follow, subscribe or "comment X for the guide in DM" lines. The end card carries the show name and time only; the caption may end "Kaam ki lagi? Save kar lijiye".
 - No neon 3D. Videos are drawn in code. Colours sharp, flat and moving.
 - Never copy another creator's video, script, artwork or footage. No likeness of real people, no company logos.
