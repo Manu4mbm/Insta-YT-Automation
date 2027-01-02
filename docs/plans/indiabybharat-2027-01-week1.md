@@ -56,22 +56,9 @@ Estimates for 13-minute videos of which people watch 30% (our own figure for Dec
 
 ## Calendar
 
-Reels and Shorts: 3:30 PM, on Instagram, YouTube and X. Long videos: 7 PM, YouTube only.
+Replaced on 2 January 2027. The current calendar, 3 to 17 January, is in `indiabybharat-content-types.md` (project doc `claude/indiabybharat-content-types.md`). It is proposed and awaits his yes. Mr. Dixit asked for 3 to 4 content types instead of maps every day.
 
-| Date | Item | Reason |
-| --- | --- | --- |
-| Fri 1 Jan | Reel: अगर पश्चिमी घाट न होते तो? | Western Ghats long video: 4.66 lakh in 3 days |
-| Sat 2 Jan | Reel: अगर भारत एशिया से टकराता ही नहीं तो? | India as an island; follows the Himalaya hit |
-| Sun 3 Jan | Reel: अगर अरब सागर का पानी हट जाए तो? | Same "drained sea" picture as Andaman |
-| Mon 4 Jan | Reel: 1926 में शादी का खर्च | Part 4 of the 1926 series: 4,489 on YouTube |
-| Tue 5 Jan | Reel: नर्मदा उल्टी क्यों बहती है? | His saved prelimsai reference; 6.53 lakh long video |
-| Wed 6 Jan | **Long 1: अगर अंडमान भारत का न होता तो? (12 to 14 min)** plus one Short cut from it | Our best Short; similar long videos at 1.29 lakh, 5.2 lakh and 18.97 lakh |
-| Thu 7 Jan | Reel: NH-44, कश्मीर से कन्याकुमारी एक ही सड़क | His saved NCERT reference |
-| Fri 8 Jan | Reel: भारत का सबसे बड़ा साम्राज्य कौन-सा था? (map and bar race) | His saved Kaipullai reference; own data |
-| Sat 9 Jan | Reel: अगर गंगा न होती तो? | What-if series |
-| Sun 10 Jan | **Long 2: अगर हिमालय न होता तो? (12 to 14 min)** plus one Short cut from it | Second-best Short. Crowded topic: switch to Western Ghats if the 1 January reel does better |
-
-Facts for every item are to be checked and cited before scripting.
+What moved: Narmada from 5 to 13 January; NH-44 from 7 to 16 January; Jodhpur 1947 and the Kailasa temple take their places. Already scheduled and unchanged: 2, 3 and 6 January.
 
 ## Rules for each long video
 
