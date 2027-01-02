@@ -196,7 +196,12 @@
 - 30 Dec 18:59 IST: owner sent a corrected video. Checked: foothill line gone, outer border now follows India's official boundary (all of J&K, Ladakh, Arunachal). A leftover Line of Control showed in the three widest shots (0:00-0:06, 0:35-0:43, 3:19-3:33); retouched out here. Hosted as `brahmaputra-u-turn-v2.mp4`, first version removed. Row still on `hold` until he says go ahead.
 - 30 Dec 19:52 IST: owner approved the corrected video. `brahmaputra-u-turn` is QUEUED for Thu 31 Dec 13:30 IST, YouTube only.
 
-## 2027-01-02: four content types (PROPOSED, awaiting his yes)
+## 2027-01-02 evening: reels for 4 and 5 January, long video for 13 January (sent for approval, NOT queued)
+- `shaadi` (52.6 s, Mon 4 Jan 15:30 IST) and `faisla` (55.6 s, Tue 5 Jan 15:30 IST): Instagram, YouTube Short, X. Files `/home/claude/shaadi/out/shaadi.mp4`, `cover.jpg`; `/home/claude/faisla/out/faisla.mp4`, `cover.jpg`. Code `story-engine/shaadi`, `story-engine/faisla`. Texts in `docs/plans/posts-2027-01-04-05-13.md`.
+- The first copy of `shaadi` said 669 for the groom's side (one bad scan). Corrected to 569, total 1,042, 6.5 years of wages, 49 tola, about 71 lakh; voice remade. Do not use the first copy.
+- `mohan-ki-shaadi` (his own long video, 14:45, Wed 13 Jan 19:00 IST, YouTube only): copy received is 720p (`preview-720p.mp4`, 132 MB, needs `/api/admin/yt-direct`); ask for 1080p. Thumbnail `/home/claude/mohan/t1.jpg`, layout code `story-engine/mohan-thumb`. Chapters and figures checked against the video.
+
+## 2027-01-02: four content types (ACCEPTED 15:46)
 - Mr. Dixit: too many map videos; wants 3 to 4 niches, better than his six attached references. Full plan: `docs/plans/indiabybharat-content-types.md`.
 - Types: कैसे बना? (3D build), अगर… तो? (map), 100 साल पहले (1926), एक फ़ैसला (story). Saturday is a test slot.
 - New tools: Blender as a Python module (`pip install bpy`, 5.3.1) works here; test scene `story-engine/build3d/kailasa_test.py`. Public Instagram play counts can be read without the insights permission (Firecrawl library, scrapecreators instagram/user-reels).

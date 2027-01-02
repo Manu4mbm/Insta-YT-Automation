@@ -1,6 +1,6 @@
 # India by Bharat: four content types
 
-Status: PROPOSED on 2 January 2027, after Mr. Dixit said the channel leans too heavily on maps and asked for 3 to 4 niches, with better quality than the six videos he attached. Awaiting his yes on the calendar.
+Status: ACCEPTED by Mr. Dixit on 2 January 2027, 15:46 ("Ok go ahead"). It was proposed the same day, after Mr. Dixit said the channel leans too heavily on maps and asked for 3 to 4 niches, with better quality than the six videos he attached. Each item is still shown to him before it is scheduled.
 
 One promise holds all four together: **भारत, जैसा पहले कभी नहीं देखा**. Same voice, same title style, same slot (3:30 PM). Only the type changes, and each type keeps its own weekday.
 
@@ -83,6 +83,7 @@ Long videos at 7:00 PM on YouTube. Everything else at 3:30 PM on Instagram, YouT
 | Mon 11 Jan | 100 साल पहले | 1926 में रेल का सफ़र |
 | Tue 12 Jan | कैसे बना? | जंजीरा: समंदर के बीच क़िला |
 | Wed 13 Jan | Map | नर्मदा उल्टी क्यों बहती है? (moved from 5 January) |
+| Wed 13 Jan, 7:00 PM | 100 साल पहले | Long: मोहन की शादी (his own video, 14:45; asked for on 2 January) |
 | Thu 14 Jan | एक फ़ैसला | अहिल्याबाई होलकर, 1767 |
 | Fri 15 Jan | कैसे बना? | जल महल, जयपुर |
 | Sat 16 Jan | Test | NH-44, 10-second loop (moved from 7 January, with the official map) |
@@ -94,6 +95,8 @@ Notes already found:
 
 - **Kailasa:** the amount of rock removed is given very differently (about 2 lakh tonnes is the common estimate; some say far more). Use it only as an estimate.
 - **Jodhpur 1947:** V.P. Menon's account and the national archive page tell the blank-paper story; at least one researcher disputes it. The reel must say "मेनन की किताब के मुताबिक" and show that it is disputed.
+
+- **Check every figure in two scans.** On 2 January one scan of Darling's book gave Rs 669 for the groom's side; two others print Rs 569. Mr. Dixit's own long video had it right, and the 4 January reel was remade.
 
 ## When to keep and when to drop
 

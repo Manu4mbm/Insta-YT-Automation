@@ -56,7 +56,7 @@ Estimates for 13-minute videos of which people watch 30% (our own figure for Dec
 
 ## Calendar
 
-Replaced on 2 January 2027. The current calendar, 3 to 17 January, is in `indiabybharat-content-types.md` (project doc `claude/indiabybharat-content-types.md`). It is proposed and awaits his yes. Mr. Dixit asked for 3 to 4 content types instead of maps every day.
+Replaced on 2 January 2027. The current calendar, 3 to 17 January, is in `indiabybharat-content-types.md` (project doc `claude/indiabybharat-content-types.md`). He accepted it the same day; each item still needs his yes before it is scheduled.
 
 What moved: Narmada from 5 to 13 January; NH-44 from 7 to 16 January; Jodhpur 1947 and the Kailasa temple take their places. Already scheduled and unchanged: 2, 3 and 6 January.
 

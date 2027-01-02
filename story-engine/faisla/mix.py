@@ -1,0 +1,16 @@
+import sys;sys.path.insert(0,'src')
+from mixlib import *
+from scenes import TL
+A='/home/claude/';BK=A+'bikaner/audio/';JH=A+'jhansi/audio/';JP=A+'jaipur/audio/';R=A+'ghats/audio/rain1.mp3';Q=A+'himalaya/audio/quake1.mp3';W=A+'himalaya/audio/wind1.mp3';m=Mix(TL[-1][2],'audio/music.mp3',mg=-1.0,duck=.48)
+th=lambda t,g=-12:m.put(JP+'thud.mp3',t-.02,1.0,g,.002,.6,.20)
+m.put(R,0,10.1,-25,.05,.5,3);m.put(Q,.05,1.9,-13,.01,1.4,1.0);m.put(BK+'quill.mp3',2.12,1.0,-10,.03,.1,3);th(2.16,-14);m.put(Q,2.60,1.4,-19,.01,1.0,1.0);th(4.42,-15);th(5.36,-12)
+m.put(Q,6.62,1.8,-17,.01,1.3,1.0);th(6.32,-13)
+m.put(W,10.1,7.8,-23,.4,.5,2);m.put(JP+'birds.mp3',10.3,5.6,-23,.3,1.0,.2);th(11.57,-14);th(13.83,-13);th(16.56,-13)
+m.put(A+'chola/audio/harbour.mp3',17.88,2.8,-15,.1,.15,4);th(19.39,-13);m.put(A+'company/audio/train.mp3',20.64,1.05,-9,.04,.12,.5);m.put(BK+'hiss.mp3',21.62,1.0,-15,.04,.12,3)
+m.put(R,22.6,1.9,-23,.1,.3,8);m.put(Q,23.75,1.2,-18,.01,.8,1.0)
+m.put(BK+'quill.mp3',24.6,3.7,-13,.05,.2,5);th(26.79,-11)
+m.put('click',34.22,.6,-5,.002,.2,.68);th(34.42,-9);th(37.44,-13)
+m.put(R,35.5,6.5,-30,.5,.6,12);th(39.62,-14);th(41.04,-9);m.put(Q,38.48,1.6,-20,.01,1.2,1.0)
+th(43.07,-14);th(48.46,-10)
+m.put(R,49.95,5.6,-23,.3,1.2,16);m.put(Q,50.15,1.6,-19,.01,1.2,1.0);th(51.08,-13);th(52.30,-13);m.put(Q,53.9,1.6,-20,.01,1.3,1.0)
+m.done(TL)
