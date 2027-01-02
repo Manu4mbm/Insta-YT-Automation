@@ -27,7 +27,7 @@ Status, 31 December 2026: Mr. Dixit accepted the plan ("That's fine"). Each item
 - Average view duration 1:57, about 30% of the length.
 - That is about 15 watch hours in 28 days.
 - So the repairs are, in order: thumbnail and title, then the first two minutes, then length and topic.
-- 31 December: the Brahmaputra video got a brighter thumbnail with one question (his yes). Check impressions and click rate on 1 January evening.
+- 31 December: the Brahmaputra video got a brighter thumbnail with one question (his yes). Checked 2 Jan 08:26, 42 hours after publishing: 1.3K impressions, **click rate 7.2%** (channel average was 2.3%), but average view duration 1:44. So the thumbnail repair works (one question, bright map); the opening two minutes are the next repair.
 - Working targets for a new long video: click rate above 4% on day one, average viewing of 4:30 or more on 13 minutes.
 
 ## The model to study: Zing Geography
