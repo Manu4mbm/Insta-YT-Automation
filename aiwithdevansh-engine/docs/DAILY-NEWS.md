@@ -1,3 +1,5 @@
+> **Superseded on 2 Jan 2027.** Mr. Dixit changed the channel from news to how-to. Plan with `HOWTO-DAILY.md` and `HOWTO-LOG.md`. The look, render and upload notes below still apply.
+
 # Aaj Ka AI: daily news routine for @aiwithdevansh
 
 Status: look, name and schedule PROPOSED on 24 Dec 2026. Check `docs/NEWS-LOG.md` for whether the owner has approved them.

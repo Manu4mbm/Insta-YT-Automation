@@ -1,6 +1,6 @@
 # @aiwithdevansh — reel pipeline (separate from India by Bharat)
 
-> **From 24 Dec 2026: daily news reels follow `docs/DAILY-NEWS.md`.** Where this file mentions ReplyKaro, a comment keyword, or a follow CTA, that is out of date for this account. Step 10 (upload and queue) still applies.
+> **From 3 Jan 2027: daily how-to reels follow `docs/HOWTO-DAILY.md` (24 Dec 2026 to 2 Jan 2027 was the news show, `docs/DAILY-NEWS.md`).** Where this file mentions ReplyKaro, a comment keyword, or a follow CTA, that is out of date for this account. Step 10 (upload and queue) still applies.
 
 1. **Pick the trick** from current, checked sources (tool features, dates, prices). Cite them in `docs/sources/<slug>.md`.
 2. **Script (Hinglish, 25–35 s)**: one trick per reel, young audience, CTA "Comment <KEYWORD>, follow, guide DM mein". → **owner approves the script.**
