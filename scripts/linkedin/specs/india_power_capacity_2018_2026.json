@@ -1,0 +1,158 @@
+{
+ "title": "What India's power plants run on",
+ "subtitle": "Share of installed power capacity (MW) by source, 2018 to 2026",
+ "source": "Source: Central Electricity Authority, monthly installed capacity reports",
+ "note": "Coal includes lignite. Other: hydro, gas, nuclear, bio-power, diesel.",
+ "centre_note": "as on 31 March",
+ "slices": [
+  {
+   "key": "coal",
+   "label": "Coal",
+   "color": "#64748B",
+   "icon": "coal"
+  },
+  {
+   "key": "solar",
+   "label": "Solar",
+   "color": "#F59E0B",
+   "icon": "sun"
+  },
+  {
+   "key": "wind",
+   "label": "Wind",
+   "color": "#0F766E",
+   "icon": "wind"
+  },
+  {
+   "key": "other",
+   "label": "Hydro, gas & other",
+   "color": "#6366F1",
+   "icon": "drop"
+  }
+ ],
+ "frames": [
+  {
+   "label": "2018",
+   "tick": "2018",
+   "values": {
+    "coal": 57.3,
+    "solar": 6.3,
+    "wind": 9.9,
+    "other": 26.5
+   },
+   "caption": "coal is more than half",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "2019",
+   "tick": "2019",
+   "values": {
+    "coal": 56.4,
+    "solar": 7.9,
+    "wind": 10.0,
+    "other": 25.7
+   },
+   "caption": "",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "2020",
+   "tick": "2020",
+   "values": {
+    "coal": 55.4,
+    "solar": 9.4,
+    "wind": 10.2,
+    "other": 25.0
+   },
+   "caption": "",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "2021",
+   "tick": "2021",
+   "values": {
+    "coal": 54.8,
+    "solar": 10.5,
+    "wind": 10.3,
+    "other": 24.5
+   },
+   "caption": "solar passes wind",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "2022",
+   "tick": "2022",
+   "values": {
+    "coal": 52.7,
+    "solar": 13.5,
+    "wind": 10.1,
+    "other": 23.6
+   },
+   "caption": "",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "2023",
+   "tick": "2023",
+   "values": {
+    "coal": 50.9,
+    "solar": 16.1,
+    "wind": 10.2,
+    "other": 22.8
+   },
+   "caption": "",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "2024",
+   "tick": "2024",
+   "values": {
+    "coal": 49.2,
+    "solar": 18.5,
+    "wind": 10.4,
+    "other": 21.9
+   },
+   "caption": "coal falls below half",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "2025",
+   "tick": "2025",
+   "values": {
+    "coal": 46.8,
+    "solar": 22.6,
+    "wind": 10.7,
+    "other": 19.9
+   },
+   "caption": "",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "2026",
+   "tick": "2026",
+   "values": {
+    "coal": 42.9,
+    "solar": 28.2,
+    "wind": 10.5,
+    "other": 18.4
+   },
+   "caption": "solar passes 150 GW",
+   "centre_note": "as on 31 March"
+  },
+  {
+   "label": "Nov 2026",
+   "tick": "Nov 26",
+   "values": {
+    "coal": 40.6,
+    "solar": 31.7,
+    "wind": 10.5,
+    "other": 17.1
+   },
+   "caption": "latest report",
+   "centre_note": "as on 30 November"
+  }
+ ],
+ "seconds_per_step": 2.3,
+ "intro_hold": 1.8,
+ "end_hold": 5
+}
