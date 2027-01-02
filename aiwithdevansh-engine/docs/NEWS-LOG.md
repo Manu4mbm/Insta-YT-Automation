@@ -18,3 +18,5 @@ Approvals: look, name, DP, banner and daily routine APPROVED by Mr. Dixit, 25 De
 
 Corrections owed
 - 23 Dec "Skydive vs Gemini" reel said Pro/Business Premium only and Mac only. OpenAI added Windows and a Plus/Business Standard trial on 18 Dec 2026. The 27 Dec recap (w2-week-recap) repeated it, so it was cancelled on IG and YT on 25 Dec. 27 Dec 13:30 was filled on 26 Dec with w2-newyear-prompt (moved from 26 Dec, owner approved).
+
+News show ended on 2 Jan 2027 (owner decision). n0102-metro went live on both, 2 Jan 13:30. How-to reels are logged in HOWTO-LOG.md.

@@ -6,6 +6,7 @@ import { BrandDP, BrandBanner } from "./Brand";
 import React from "react";
 import { FrameExplain } from "./FrameExplain";
 import { News, NewsDP, NewsBanner, Cover } from "./news/News";
+import { Howto, HowtoCover } from "./howto/Howto";
 import { Composition, continueRender, delayRender, staticFile } from "remotion";
 import { Reel, Spec } from "./Reel";
 import demo from "../specs/gemini-skills-devansh.json";
@@ -29,6 +30,10 @@ export const Root: React.FC = () => (
     <Composition id="News" component={News as any} fps={30} width={1080} height={1920} durationInFrames={900}
       defaultProps={{ spec: { slug: "", date: "", cat: "badi", voiceEnd: 1, endCard: 0, captions: [], shots: [{ a: 0, b: 1, scene: "head" }], sources: [] } }}
       calculateMetadata={({ props }: any) => ({ durationInFrames: Math.ceil((props.spec.voiceEnd + (props.spec.endCard ?? 2.5)) * 30) })} />
+    <Composition id="Howto" component={Howto as any} fps={30} width={1080} height={1920} durationInFrames={900}
+      defaultProps={{ spec: { slug: "", tool: "", end: 1, endCard: 1, shots: [{ a: 0, b: 1, scene: "note" }], sources: [] } }}
+      calculateMetadata={({ props }: any) => ({ durationInFrames: Math.round((props.spec.end + props.spec.endCard) * 30) })} />
+    <Composition id="HowtoCover" component={HowtoCover as any} fps={30} width={1080} height={1920} durationInFrames={1} defaultProps={{ c: { image: "", tool: "", lines: ["AI"] } }} />
     <Composition id="NewsDP" component={NewsDP} fps={30} width={800} height={800} durationInFrames={1} />
     <Composition id="NewsBanner" component={NewsBanner} fps={30} width={2048} height={1152} durationInFrames={1} />
     <Composition id="NewsCover" component={Cover as any} fps={30} width={1080} height={1920} durationInFrames={1} defaultProps={{ c: { date: "25 DEC", cat: "badi", ground: "yellow", lines: ["AI"] } }} />

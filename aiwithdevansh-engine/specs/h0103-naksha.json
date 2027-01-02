@@ -1,0 +1,187 @@
+{
+ "slug": "h0103-naksha",
+ "tool": "Claude",
+ "bed": "h0103-naksha/music.wav",
+ "bedVol": 1,
+ "end": 24.5,
+ "endCard": 2.0,
+ "shots": [
+  {
+   "a": 0,
+   "b": 2.5,
+   "scene": "clip",
+   "clip": "hook",
+   "n": 84,
+   "rate": 1.1,
+   "lines": [
+    "Naksha diya,",
+    "*3D ghar mila"
+   ],
+   "size": 190,
+   "cap": "Sirf ek naksha *ki *photo *se",
+   "capY": 1470,
+   "dy": 130
+  },
+  {
+   "a": 2.5,
+   "b": 5,
+   "scene": "photo",
+   "ground": "blue",
+   "step": 1,
+   "lines": [
+    "Naksha ki",
+    "*photo do"
+   ],
+   "size": 170,
+   "image": "h0103-naksha/plan.png",
+   "placeholder": "Ab bataiye, kya banana hai"
+  },
+  {
+   "a": 5,
+   "b": 8.5,
+   "scene": "prompt",
+   "ground": "violet",
+   "step": 2,
+   "lines": [
+    "Yeh prompt",
+    "*likho"
+   ],
+   "size": 170,
+   "thumb": "h0103-naksha/plan.png",
+   "type": [
+    0.4,
+    2.75,
+    "Is naksha ko furnished 3D ghar bana do. Andar sab dikhe. Din-raat ka button bhi do."
+   ]
+  },
+  {
+   "a": 8.5,
+   "b": 14,
+   "scene": "clip",
+   "clip": "build",
+   "n": 174,
+   "rate": 1.05,
+   "cam": "h0103-build",
+   "step": 3,
+   "lines": [
+    "Dekho,",
+    "*ghar bana"
+   ],
+   "size": 150,
+   "tags": [
+    [
+     3.0,
+     "HALL",
+     6,
+     24.5
+    ],
+    [
+     3.45,
+     "MASTER BEDROOM",
+     24,
+     18
+    ],
+    [
+     3.8,
+     "BEDROOM 2",
+     5.5,
+     5.5
+    ],
+    [
+     4.0,
+     "KITCHEN",
+     20.5,
+     5.5
+    ],
+    [
+     4.75,
+     "BALCONY",
+     24,
+     27.5
+    ]
+   ],
+   "count": [
+    57,
+    "cheezein,\njagah par",
+    1.9,
+    5.0
+   ],
+   "dy": 130
+  },
+  {
+   "a": 14,
+   "b": 17.5,
+   "scene": "clip",
+   "clip": "night",
+   "n": 108,
+   "rate": 1.02,
+   "lines": [
+    "Din se raat,",
+    "*ek button"
+   ],
+   "size": 160,
+   "slider": [
+    0.5,
+    3.5,
+    "DIN",
+    "RAAT"
+   ],
+   "dy": 95
+  },
+  {
+   "a": 17.5,
+   "b": 21,
+   "scene": "clip",
+   "clip": "sofa",
+   "n": 102,
+   "rate": 0.97,
+   "lines": [
+    "_Pasand nahi?",
+    "*Bol do"
+   ],
+   "size": 170,
+   "type": [
+    0.35,
+    1.5,
+    "sofa hara kar do"
+   ],
+   "typeY": 1410
+  },
+  {
+   "a": 21,
+   "b": 24.5,
+   "scene": "note",
+   "ground": "ink",
+   "lines": [
+    "Banane se",
+    "*pehle"
+   ],
+   "size": 170,
+   "still": "h0103-naksha/top/0000.jpg",
+   "items": [
+    [
+     "Free",
+     "Free plan mein bhi",
+     "Sonnet 5.6 milta hai. Result alag ho sakta hai."
+    ],
+    [
+     "Paid",
+     "Yeh Opus 5.6 se bana",
+     "Aur kuch sudhaar bhi karwaye."
+    ],
+    [
+     "Dhyan",
+     "Yeh design idea hai",
+     "Asli ghar ke liye architect se milo."
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  [
+   21.9,
+   24.5,
+   "Source: claude.com changelog, 21 Dec 2026"
+  ]
+ ]
+}

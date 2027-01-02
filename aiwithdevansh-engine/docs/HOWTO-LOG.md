@@ -4,7 +4,7 @@ Plan approved by Mr. Dixit on 2 Jan 2027: channel moves from news to how-to from
 
 | Date (IST) | Slug | Topic | Tool | Popular because (measured) | Status | Views |
 |---|---|---|---|---|---|---|
-| Sun 3 Jan 2027 | h0103-naksha | 2BHK floor plan to furnished 3D home | Claude | Hindi Short "floor plan to 3D ghar with Claude" 126K in 3 days (read 2 Jan) | topic approved 2 Jan; being made in the channel's main chat, do not plan this date | |
+| Sun 3 Jan 2027 | h0103-naksha | 2BHK floor plan to furnished 3D home | Claude | Hindi Short "floor plan to 3D ghar with Claude" 126K in 3 days (read 2 Jan) | topic approved 2 Jan; real 3D page, reel (26.5 s, no voice, 0 ElevenLabs credits), cover, title and caption made and sent 2 Jan in the channel's main chat; WAITING for final approval, do not plan this date. Facts: claude.com changelog 21 Dec 2026 (Sonnet 5.6 on Free, Opus 5.6 paid); support.claude.com 12138966 (artifacts on every plan) | |
 | Mon 4 Jan 2027 | | 2026 travel map video, with how to hide your home location | Claude or ChatGPT | "Google Maps Timeline Video 2026" 435K in 5 days; long video 142K in 4 days (read 2 Jan) | topic in the approved plan; needs its script, prompt and final approval. Check first that the trend is still moving | |
 | Tue 5 Jan 2027 | | Exam revision | ChatGPT | "4 ChatGPT secret codes every student" 34K (read 2 Jan) | topic in the approved plan; needs its script, prompt and final approval | |
 | Wed 6 Jan 2027 | | Free reel editing | Google Antigravity | "Antigravity se FREE reels editing" 50K (read 2 Jan) | topic in the approved plan; needs its script, prompt and a screen recording | |

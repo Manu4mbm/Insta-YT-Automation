@@ -1,0 +1,1 @@
+import {serve,open} from './cap.mjs'; const s=await serve(8801); const {b,p}=await open('http://localhost:8801/plan.html',1400,1466); await p.waitForFunction('window.ready'); await p.screenshot({path:'/tmp/home/plan.png'}); await b.close(); s.close();
