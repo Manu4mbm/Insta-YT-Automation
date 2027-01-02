@@ -106,7 +106,7 @@ After three posts of a type, read the views at least three days after the last o
 - Best of the three between 2,000 and 10,000: change the opening and try three more.
 - None above 2,000: drop it.
 
-Long videos stay with two types only, "अगर… तो?" and "कैसे बना?", so that YouTube can find a steady audience. Changing topics each time was one reason the earlier long videos failed.
+Long videos stay with two types only, "अगर… तो?" and "कैसे बना?", so that YouTube can find a steady audience. Changing topics each time was one reason the earlier long videos failed. Exception: मोहन की शादी on 13 January, at his request. It is a fair test of "100 साल पहले" as a long type, because our best earlier long video was also everyday history (Delhi in 1660).
 
 ## Limits
 
