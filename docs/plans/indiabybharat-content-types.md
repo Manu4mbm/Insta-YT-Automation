@@ -24,7 +24,7 @@ Saturday is a free test slot (bar race, 10-second loop, anything new).
 | Jitendra Joshi (YouTube) | 46 | 1.47 lakh | 12.1 crore (Kedarnath) |
 | learnhub (YouTube) | 48 | 1,800 | 1.31 crore (Kailasa) |
 
-- learnhub is the warning: the same subjects with weaker pictures mostly get under 3,000.
+- learnhub is the warning: the same subjects, yet most of its Shorts get under 3,000. The subject alone is not enough.
 - It works as long video too: "How was the Red Fort built" has 26.3 lakh in a month at 27 minutes, and 13.5 lakh at 20 minutes. Many others on the same subject have under 1,000.
 - Our Amer Short got 27 views on YouTube and 162 on Instagram. It was a tour with a technical title. The type needs a question and a problem to solve.
 

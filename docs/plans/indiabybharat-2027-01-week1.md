@@ -72,8 +72,8 @@ What moved: Narmada from 5 to 13 January; NH-44 from 7 to 16 January; Jodhpur 19
 ## What the saved references teach (28 to 30 December)
 
 - **Kaipullai:** map plus bar race of empires. Use for 8 January with our own data.
-- **Go back to NCERTs:** one road on a painted 3D map. Use for 7 January.
-- **prelimsai:** Narmada, with an exam-trap question at the start. Use for 5 January.
+- **Go back to NCERTs:** one road on a painted 3D map. Now the 16 January test.
+- **prelimsai:** Narmada, with an exam-trap question at the start. Use for 13 January.
 - **ankuruncovers (Dholavira):** one engineering question, numbers on screen, ends where it began.
 - **khoj_bharat_ki_ (Jhalawar) and maatigathaa (Bikaneri bhujia):** one everyday object leads into a royal story. Better for Dhora Tales.
 - **Ares:** news on a map. Take the map technique only; it uses politicians and news clippings.
